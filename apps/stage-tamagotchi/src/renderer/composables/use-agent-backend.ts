@@ -6,6 +6,7 @@ import { useChatOrchestratorStore } from '@proj-airi/stage-ui/stores/chat'
 import { useConsciousnessStore } from '@proj-airi/stage-ui/stores/modules/consciousness'
 import { useProvidersStore } from '@proj-airi/stage-ui/stores/providers'
 import { watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { toast } from 'vue-sonner'
 
 import {
@@ -48,11 +49,13 @@ export function useAgentBackend() {
   const getStatus = useElectronEventaInvoke(electronAgentBackendStatus)
   const stop = useElectronEventaInvoke(electronAgentBackendStop)
 
+  const { t } = useI18n()
   const providersStore = useProvidersStore()
   const consciousnessStore = useConsciousnessStore()
   const chatOrchestrator = useChatOrchestratorStore()
   let unsubscribeTurnComplete: (() => void) | undefined
   let stopProviderWatch: (() => void) | undefined
+  let initialSessionNotifiedKey: string | undefined
 
   function selectedBackendId(): string {
     return localStorage.getItem(BACKEND_KEY) || FALLBACK_BACKEND_ID
@@ -132,6 +135,12 @@ export function useAgentBackend() {
       if (status.running && status.backendId === backendId) {
         applyDefaultProvider(backendId)
         void providersStore.fetchModelsForProvider(backendId)
+        // Show the backend's session id on first start so it can be copied/resumed
+        // from the CLI without hunting through UI state.
+        if (status.sessionID && initialSessionNotifiedKey !== status.sessionID) {
+          initialSessionNotifiedKey = status.sessionID
+          toast.info(t('stage.agent-backend.initial-session', { backend: status.backendId, session: status.sessionID }))
+        }
       }
 
       stopProviderWatch ??= watch(() => consciousnessStore.activeProvider, async (providerId) => {
@@ -183,6 +192,7 @@ export function useAgentBackend() {
     unsubscribeTurnComplete = undefined
     stopProviderWatch?.()
     stopProviderWatch = undefined
+    initialSessionNotifiedKey = undefined
     try {
       await stop()
     }

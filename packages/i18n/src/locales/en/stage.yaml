@@ -10,6 +10,7 @@ agent-backend:
   session-copied: Session id copied
   folder: Folder
   desktop-only: Agent backends run in the desktop app only. On the web this choice is only saved.
+  initial-session: 'Agent {backend} session: {session}'
 chat:
   actions:
     retry: Retry

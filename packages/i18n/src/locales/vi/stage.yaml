@@ -10,6 +10,7 @@ agent-backend:
   session-copied: Đã chép id phiên
   folder: Thư mục
   desktop-only: Agent backend chỉ chạy trong app desktop. Trên web, lựa chọn này chỉ được lưu lại.
+  initial-session: 'Phiên agent {backend}: {session}'
 chat:
   actions:
     retry: Thử lại
