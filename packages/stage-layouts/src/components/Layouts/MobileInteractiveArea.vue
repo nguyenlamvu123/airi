@@ -2,6 +2,7 @@
 import type { ChatHistoryItem } from '@proj-airi/stage-ui/types/chat'
 import type { ChatProvider } from '@xsai-ext/providers/utils'
 
+import { errorMessageFrom } from '@moeru/std'
 import { isStageTamagotchi } from '@proj-airi/stage-shared'
 import { useThreeViewControl } from '@proj-airi/stage-ui-three'
 import { ChatHistory, HearingConfigDialog } from '@proj-airi/stage-ui/components'
@@ -12,6 +13,7 @@ import { useChatOrchestratorStore } from '@proj-airi/stage-ui/stores/chat'
 import { useChatMaintenanceStore } from '@proj-airi/stage-ui/stores/chat/maintenance'
 import { useChatSessionStore } from '@proj-airi/stage-ui/stores/chat/session-store'
 import { useChatStreamStore } from '@proj-airi/stage-ui/stores/chat/stream-store'
+import { useHistoryGameStore } from '@proj-airi/stage-ui/stores/history-game'
 import { useImageViewControl } from '@proj-airi/stage-ui/stores/image-view-control'
 import { useL2dViewControl } from '@proj-airi/stage-ui/stores/live2d'
 import { useConsciousnessStore } from '@proj-airi/stage-ui/stores/modules/consciousness'
@@ -71,6 +73,7 @@ const sessionsDrawerOpen = ref(false)
 const screenSafeArea = useScreenSafeArea()
 const providersStore = useProvidersStore()
 const { activeProvider, activeModel } = storeToRefs(useConsciousnessStore())
+const historyGameStore = useHistoryGameStore()
 
 useResizeObserver(document.documentElement, () => screenSafeArea.update())
 const { themeColorsHueDynamic } = storeToRefs(useSettings())
@@ -113,6 +116,11 @@ async function handleSend() {
   const textToSend = messageInput.value
   messageInput.value = ''
 
+  // The history game keyword (states.json `@command:history-game`) opens the game panel and
+  // must not reach the LLM; the game runs without a chat provider.
+  if (historyGameStore.tryEnterFromChat(textToSend))
+    return
+
   try {
     const providerConfig = providersStore.getProviderConfig(activeProvider.value)
 
@@ -127,7 +135,7 @@ async function handleSend() {
     messages.value.pop()
     messages.value.push({
       role: 'error',
-      content: (error as Error).message,
+      content: errorMessageFrom(error) ?? 'Failed to send message',
     })
   }
 }

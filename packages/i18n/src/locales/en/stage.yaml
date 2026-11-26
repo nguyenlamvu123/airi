@@ -11,6 +11,9 @@ agent-backend:
   folder: Folder
   desktop-only: Agent backends run in the desktop app only. On the web this choice is only saved.
   initial-session: 'Agent {backend} session: {session}'
+history-game:
+  title: History game
+  exit: Leave the game and return to chat
 chat:
   actions:
     retry: Retry

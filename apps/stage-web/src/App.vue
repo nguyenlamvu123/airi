@@ -6,6 +6,7 @@ import { isPosthogAvailableInBuild, useSharedAnalyticsStore } from '@proj-airi/s
 import { useCharacterOrchestratorStore } from '@proj-airi/stage-ui/stores/character'
 import { useChatSessionStore } from '@proj-airi/stage-ui/stores/chat/session-store'
 import { useDisplayModelsStore } from '@proj-airi/stage-ui/stores/display-models'
+import { useHistoryGameStore } from '@proj-airi/stage-ui/stores/history-game'
 import { useModsServerChannelStore } from '@proj-airi/stage-ui/stores/mods/api/channel-server'
 import { useContextBridgeStore } from '@proj-airi/stage-ui/stores/mods/api/context-bridge'
 import { useAiriCardStore } from '@proj-airi/stage-ui/stores/modules/airi-card'
@@ -41,6 +42,13 @@ const { isDark } = useTheme()
 const cardStore = useAiriCardStore()
 const analyticsStore = useSharedAnalyticsStore()
 const inferencePreload = useInferencePreload()
+const historyGameStore = useHistoryGameStore()
+
+// Direct game link `/?vao=<keyword>`, keyword from states.json `@command:history-game`.
+// Players arriving from a shared link go straight into the game, which needs no LLM provider,
+// so the first-run setup dialog is skipped for this visit only. Nothing is persisted: opening
+// AIRI without the link later still offers the setup.
+const enteredFromGameLink = historyGameStore.matchCommand(new URLSearchParams(window.location.search).get('vao') ?? '')
 
 const primaryColor = computed(() => {
   return isDark.value
@@ -88,7 +96,10 @@ onMounted(async () => {
   await displayModelsStore.initialize()
   cardStore.initialize()
 
-  if (onboardingStore.needsOnboarding) {
+  if (enteredFromGameLink) {
+    historyGameStore.enter()
+  }
+  else if (onboardingStore.needsOnboarding) {
     onboardingStore.showingSetup = true
   }
 

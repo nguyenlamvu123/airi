@@ -11,6 +11,9 @@ agent-backend:
   folder: Thư mục
   desktop-only: Agent backend chỉ chạy trong app desktop. Trên web, lựa chọn này chỉ được lưu lại.
   initial-session: 'Phiên agent {backend}: {session}'
+history-game:
+  title: Game lịch sử
+  exit: Thoát game, quay lại trò chuyện
 chat:
   actions:
     retry: Thử lại

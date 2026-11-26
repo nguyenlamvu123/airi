@@ -15,6 +15,7 @@ import { ViewControlSlider, WidgetStage } from '@proj-airi/stage-ui/components/s
 import { useAudioRecorder } from '@proj-airi/stage-ui/composables/audio/audio-recorder'
 import { useVAD } from '@proj-airi/stage-ui/stores/ai/models/vad'
 import { useChatOrchestratorStore } from '@proj-airi/stage-ui/stores/chat'
+import { useHistoryGameStore } from '@proj-airi/stage-ui/stores/history-game'
 import { useConsciousnessStore } from '@proj-airi/stage-ui/stores/modules/consciousness'
 import { useHearingSpeechInputPipeline } from '@proj-airi/stage-ui/stores/modules/hearing'
 import { useProvidersStore } from '@proj-airi/stage-ui/stores/providers'
@@ -24,6 +25,7 @@ import { storeToRefs } from 'pinia'
 import { computed, onMounted, onUnmounted, ref, useTemplateRef, watch } from 'vue'
 
 import AgentBackendIndicator from '../components/AgentBackendIndicator.vue'
+import HistoryGamePanel from '../components/HistoryGamePanel.vue'
 
 const paused = ref(false)
 
@@ -41,6 +43,15 @@ const { stageModelRenderer } = storeToRefs(useSettings())
 
 const { syncBackgroundTheme } = useBackgroundThemeColor({ backgroundSurface, selectedOption, sampledColor })
 onMounted(() => syncBackgroundTheme())
+
+// This page renders the history game panel, so the "gamelichsuviet" chat keyword may switch
+// into game mode here. Other hosts (desktop) leave `available` false and keep chat as is.
+const historyGameStore = useHistoryGameStore()
+const { active: historyGameActive } = storeToRefs(historyGameStore)
+historyGameStore.available = true
+onUnmounted(() => {
+  historyGameStore.available = false
+})
 
 // Audio + transcription pipeline (mirrors stage-tamagotchi)
 const settingsAudioDeviceStore = useSettingsAudioDevice()
@@ -188,8 +199,21 @@ const cursorPosition = computed(() => ({
             :paused="paused"
           />
         </div>
-        <InteractiveArea v-if="!isMobile" h="85dvh" absolute right-4 flex flex-1 flex-col max-w="500px" min-w="30%" />
-        <MobileInteractiveArea v-if="isMobile" @settings-open="handleSettingsOpen" />
+        <!-- Game mode takes the chat column; chat comes back on exit with its history intact. -->
+        <template v-if="historyGameActive">
+          <HistoryGamePanel
+            v-if="!isMobile"
+            :class="['absolute right-4 h-85dvh', 'w-[min(640px,45vw)] min-w-[30%]']"
+          />
+          <HistoryGamePanel
+            v-else
+            :class="['h-[50dvh] w-full', 'mx-auto shrink-0']"
+          />
+        </template>
+        <template v-else>
+          <InteractiveArea v-if="!isMobile" h="85dvh" absolute right-4 flex flex-1 flex-col max-w="500px" min-w="30%" />
+          <MobileInteractiveArea v-if="isMobile" @settings-open="handleSettingsOpen" />
+        </template>
       </div>
       <AgentBackendIndicator />
       <HoloCoupon />

@@ -5,5 +5,6 @@
   "duyệt file": "@command:file-browser",
   "duyet file": "@command:file-browser",
   "duyệt web": "@command:web-search",
-  "duyet web": "@command:web-search"
+  "duyet web": "@command:web-search",
+  "gamelichsuviet": "@command:history-game"
 }

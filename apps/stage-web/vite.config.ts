@@ -26,6 +26,18 @@ import { VitePWA } from 'vite-plugin-pwa'
 const stageUIAssetsRoot = resolve(join(import.meta.dirname, '..', '..', 'packages', 'stage-ui', 'src', 'assets'))
 const sharedCacheDir = resolve(join(import.meta.dirname, '..', '..', '.cache'))
 
+/**
+ * Same-origin path of the history game (`VITE_HISTORY_GAME_URL`, default `/game`), escaped for a RegExp.
+ *
+ * The Python game server serves this build at `/` and the game at this path. The service worker
+ * answers every navigation with `index.html`, and the game iframe load is a navigation, so without
+ * a denylist entry a returning visitor gets AIRI nested inside the game panel.
+ */
+const historyGamePathPattern = new URL(env.VITE_HISTORY_GAME_URL || '/game', 'http://localhost')
+  .pathname
+  .replace(/\/+$/, '')
+  .replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
 function hasFlagEnableMkcert(): boolean {
   if (process.argv.includes('--mkcert')) {
     return true
@@ -169,6 +181,11 @@ export default defineConfig({
     ...(env.TARGET_HUGGINGFACE_SPACE
       ? []
       : [VitePWA({
+          // `STAGE_WEB_DISABLE_PWA=true` builds without a service worker while keeping the
+          // `virtual:pwa-register` module (registerSW becomes a no-op), so `src/stores/pwa.ts` needs no
+          // guard. Used for the history game deployment behind ngrok: the precache would otherwise pull
+          // ~150 MB per visitor through a bandwidth-limited tunnel.
+          disable: env.STAGE_WEB_DISABLE_PWA === 'true',
           registerType: 'prompt',
           includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
           manifest: {
@@ -206,6 +223,7 @@ export default defineConfig({
               /^\/ui\//,
               /^\/remote-assets\//,
               /^\/api\//,
+              new RegExp(`^${historyGamePathPattern}(?:[/?#]|$)`),
             ],
           },
         })]),

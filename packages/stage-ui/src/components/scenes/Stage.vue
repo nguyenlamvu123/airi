@@ -7,11 +7,12 @@ import type { UnElevenLabsOptions } from 'unspeech'
 
 import type { EmotionPayload } from '../../constants/emotions'
 import type { SpeechTransport, StageTtsSession, StreamingSessionSnapshot } from '../../libs/speech/tts-session'
+import type { HistoryGameNarration } from '../../stores/history-game'
 
 import { sleep } from '@moeru/std'
 import { createLive2DLipSync } from '@proj-airi/model-driver-lipsync'
 import { wlipsyncProfile } from '@proj-airi/model-driver-lipsync/shared/wlipsync'
-import { createPlaybackManager, createSpeechPipeline, normalizeActPayload } from '@proj-airi/pipelines-audio'
+import { createPlaybackManager, createPriorityResolver, createSpeechPipeline, normalizeActPayload } from '@proj-airi/pipelines-audio'
 import { Live2DScene, useLive2dParams } from '@proj-airi/stage-ui-live2d'
 import { MMDScene } from '@proj-airi/stage-ui-mmd'
 import { SpineScene } from '@proj-airi/stage-ui-spine'
@@ -42,6 +43,7 @@ import { useAudioContext, useSpeakingStore } from '../../stores/audio'
 import { useBackgroundStore } from '../../stores/background'
 import { useCharacterStatesStore } from '../../stores/character-states'
 import { useChatOrchestratorStore } from '../../stores/chat'
+import { useHistoryGameStore } from '../../stores/history-game'
 import { useImageViewControl } from '../../stores/image-view-control'
 import { useKeywordReactionsStore } from '../../stores/keyword-reactions'
 import { useLlmStreamingControlStore } from '../../stores/llm-streaming-control'
@@ -879,6 +881,76 @@ watch(latestStopRequest, (request) => {
 
   stopSpeechOutput(request.reason)
 })
+
+// History game narration (stage-web game mode). The game iframe ships pre-rendered voice files,
+// so its lines go straight to the playback manager and never touch the TTS provider: the
+// player's own speech settings stay untouched and the game server needs no TTS engine.
+//
+// Fetch + decode run through one promise chain so lines play in the order the game sent them,
+// even when a later file decodes faster. Items carry no `ownerId` on purpose: the playback
+// manager interrupts per owner (`ownerOverflowPolicy: 'steal-oldest'`), while ownerless items
+// fall back to the global `overflowPolicy: 'queue'`, i.e. a new line never cuts the current one.
+//
+// `historyGameNarrationEpoch` bumps on stop/exit; a line that was still loading at that moment
+// belongs to the previous game state and is dropped instead of playing after the reset.
+const historyGameStore = useHistoryGameStore()
+const historyGamePriority = createPriorityResolver().resolve('normal')
+let historyGameNarrationChain: Promise<void> = Promise.resolve()
+let historyGameNarrationEpoch = 0
+
+async function playHistoryGameNarration(narration: HistoryGameNarration, epoch: number) {
+  if (!narration.voiceUrl)
+    return
+
+  try {
+    const response = await fetch(narration.voiceUrl)
+    if (!response.ok)
+      throw new Error(`HTTP ${response.status}`)
+    const audio = await audioContext.decodeAudioData(await response.arrayBuffer())
+    if (epoch !== historyGameNarrationEpoch)
+      return
+
+    // Captions append per played item; start a fresh caption when the narrator was silent so
+    // consecutive chapters do not pile up into one long line.
+    if (!nowSpeaking.value)
+      resetAssistantSpeechSurface('history-game-narrate')
+
+    setupAnalyser()
+    await setupLipSync()
+    // The lip-sync graph may take a moment to build on first use; re-check for a stop meanwhile.
+    if (epoch !== historyGameNarrationEpoch)
+      return
+
+    playbackManager.schedule({
+      id: `history-game:${narration.id}`,
+      streamId: 'history-game',
+      intentId: `history-game:${narration.id}`,
+      segmentId: narration.id,
+      sequence: 0,
+      priority: historyGamePriority,
+      text: narration.text,
+      special: null,
+      audio,
+      createdAt: Date.now(),
+    })
+  }
+  catch (error) {
+    // The line stays readable in the game panel, so a missing or broken voice file only costs audio.
+    console.warn('[Stage] History game narration skipped', { id: narration.id, voiceUrl: narration.voiceUrl, error })
+  }
+}
+
+chatHookCleanups.push(historyGameStore.onPlayback((event) => {
+  if (event.type === 'stop') {
+    historyGameNarrationEpoch++
+    playbackManager.stopAll(event.reason)
+    resetAssistantSpeechSurface(event.reason)
+    return
+  }
+
+  const epoch = historyGameNarrationEpoch
+  historyGameNarrationChain = historyGameNarrationChain.then(() => playHistoryGameNarration(event.narration, epoch))
+}))
 
 chatHookCleanups.push(onBeforeMessageComposed(async () => {
   officialAutoTtsTrackedForTurn = false

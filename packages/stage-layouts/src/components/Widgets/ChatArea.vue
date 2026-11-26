@@ -10,6 +10,7 @@ import { useAudioContext } from '@proj-airi/stage-ui/stores/audio'
 import { useCharacterStatesStore } from '@proj-airi/stage-ui/stores/character-states'
 import { useChatOrchestratorStore } from '@proj-airi/stage-ui/stores/chat'
 import { useChatSessionStore } from '@proj-airi/stage-ui/stores/chat/session-store'
+import { useHistoryGameStore } from '@proj-airi/stage-ui/stores/history-game'
 import { useKeywordReactionsStore } from '@proj-airi/stage-ui/stores/keyword-reactions'
 import { useConsciousnessStore } from '@proj-airi/stage-ui/stores/modules/consciousness'
 import { useProvidersStore } from '@proj-airi/stage-ui/stores/providers'
@@ -47,6 +48,7 @@ const chatOrchestrator = useChatOrchestratorStore()
 const chatSession = useChatSessionStore()
 const keywordReactionsStore = useKeywordReactionsStore()
 const characterStatesStore = useCharacterStatesStore()
+const historyGameStore = useHistoryGameStore()
 const { ingest, onAfterMessageComposed } = chatOrchestrator
 const { messages } = storeToRefs(chatSession)
 const { audioContext } = useAudioContext()
@@ -73,6 +75,11 @@ async function handleSend() {
 
   const textToSend = messageInput.value
   messageInput.value = ''
+
+  // The history game keyword (states.json `@command:history-game`) opens the game panel and
+  // must not reach the LLM; the game runs without a chat provider.
+  if (historyGameStore.tryEnterFromChat(textToSend))
+    return
 
   // Fire the keyword reaction early so the avatar reacts while the reply is streamed.
   void keywordReactionsStore.triggerForText(textToSend)
