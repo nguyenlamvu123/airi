@@ -1,0 +1,19 @@
+testcase28 — Gắn trò chơi vào văn phòng: gọi dung_server không kèm AIRI, bỏ route "/" của vir_pet
+==============================================================================================
+
+MỤC ĐÍCH
+    Chốt cua.chuan_bi_cua / gan_tro_choi: nạp gói lichsu từ thư mục vir_pet, gọi dung_server(thư mục, None)
+    (trò chơi đứng riêng, không còn nằm trong AIRI web), giữ /game, /voice, /amthanh, /chandung, và bỏ route "/"
+    mà dung_server tự thêm vì "/" là văn phòng.
+
+ĐẦU VÀO
+    goc = airi/van_phong_gau, vir_pet GIẢ cạnh bên; nicegui.app GIẢ có sẵn route "/" của văn phòng; env {}
+
+KỲ VỌNG
+    dung_server.json: [{goc: $INPUT/airi/vir_pet, airi_dist: null}]
+    routes.json     : "/" (trang_van_phong) vẫn đứng đầu, thêm /voice /amthanh /chandung /game; KHÔNG còn "/" ve_game
+    cua.json        : trò chơi kieu "trong", url /game
+
+VÌ SAO QUAN TRỌNG
+    Starlette chọn route khớp đầu tiên; để sót "/" của vir_pet thì chỉ cần đổi thứ tự đăng ký là trang chủ thành
+    trò chơi. airi_dist phải là None: trước kia trò chơi nằm trong AIRI web, giờ nó đứng sau cánh cửa.

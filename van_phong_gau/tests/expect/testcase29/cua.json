@@ -1,0 +1,13 @@
+{
+  "airi": {
+    "nhan": "AIRI",
+    "kieu": "url",
+    "url": "https://airi.moeru.ai"
+  },
+  "tro_choi": {
+    "nhan": "Trò chơi lịch sử",
+    "kieu": "chua_co",
+    "url": null,
+    "goi_y": "không nạp được trò chơi từ $INPUT/airi/vir_pet: ImportError: No module named 'requests'"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "airi": {
+    "nhan": "AIRI",
+    "kieu": "url",
+    "url": "https://airi.moeru.ai"
+  },
+  "tro_choi": {
+    "nhan": "Trò chơi lịch sử",
+    "kieu": "url",
+    "url": "https://example.com/game"
+  }
+}

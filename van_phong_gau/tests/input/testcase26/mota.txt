@@ -1,0 +1,16 @@
+testcase26 — Không có vir_pet cạnh bên, không khai gì: cửa trò chơi "chưa có"
+=============================================================================
+
+MỤC ĐÍCH
+    Chốt nhánh "chua_co" của cua.cau_hinh_cua: văn phòng vẫn chạy, cửa trò chơi chỉ hiện gợi ý cách khai.
+
+ĐẦU VÀO
+    goc = khong_vir_pet/van_phong_gau (không có khong_vir_pet/vir_pet); env {}
+
+KỲ VỌNG
+    tro_choi = {kieu "chua_co", url null, goi_y "chưa có trò chơi: khai GAME_DIR=<thư mục vir_pet> hoặc
+    GAME_URL=<địa chỉ trò chơi> trong .env"}; cửa AIRI vẫn là mặc định
+
+VÌ SAO QUAN TRỌNG
+    Worktree của airi không có vir_pet (vir_pet là repo riêng, bị loại khỏi git của airi). Thiếu trò chơi
+    không được làm văn phòng không khởi động được.

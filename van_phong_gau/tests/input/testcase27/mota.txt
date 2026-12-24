@@ -1,0 +1,17 @@
+testcase27 — vir_pet cạnh bên nhưng thiếu nội dung: coi như chưa có, nói rõ thiếu gì
+======================================================================================
+
+MỤC ĐÍCH
+    Chốt cách cau_hinh_cua kiểm thư mục vir_pet TỰ TÌM THẤY: thiếu file thì không báo lỗi (người dùng
+    không khai gì), chỉ ghi gợi ý có tên file thiếu.
+
+ĐẦU VÀO
+    goc = airi/van_phong_gau; airi/vir_pet có lichsu/web.py nhưng KHÔNG có noidung/chuong.json; env {}
+
+KỲ VỌNG
+    tro_choi chua_co, goi_y "chưa có trò chơi: $INPUT/airi/vir_pet thiếu noidung/chuong.json; khai
+    GAME_DIR=<thư mục vir_pet> hoặc GAME_URL=<địa chỉ trò chơi> trong .env"
+
+VÌ SAO QUAN TRỌNG
+    Thư mục vir_pet có thể đang dở (clone thiếu, đổi nhánh). Phân biệt với GAME_DIR khai sai (testcase25,
+    báo lỗi ngay) vì đây là đoán, không phải lệnh của người dùng.

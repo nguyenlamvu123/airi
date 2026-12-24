@@ -1,0 +1,18 @@
+testcase29 — Nạp trò chơi lỗi (thiếu thư viện): văn phòng vẫn chạy, cửa trò chơi báo lý do
+=========================================================================================
+
+MỤC ĐÍCH
+    Chốt nhánh lỗi của cua.chuan_bi_cua: import lichsu.web ném lỗi thì cửa trò chơi chuyển sang chua_co
+    với lý do, không gắn route nào, không làm hỏng app.
+
+ĐẦU VÀO
+    vir_pet GIẢ cạnh bên, lichsu/web.py ném ImportError("No module named 'requests'") khi import; env {}
+
+KỲ VỌNG
+    cua.json: tro_choi {kieu chua_co, url null, goi_y "không nạp được trò chơi từ $INPUT/airi/vir_pet:
+              ImportError: No module named 'requests'"}
+    routes.json: chỉ còn "/" của văn phòng; dung_server.json: []
+
+VÌ SAO QUAN TRỌNG
+    vir_pet là repo khác, có thể đòi thư viện mà venv của văn phòng không có. Lỗi đó chỉ được đóng một cánh cửa,
+    không được làm cả văn phòng không mở được.

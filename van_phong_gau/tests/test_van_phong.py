@@ -27,6 +27,12 @@ File này KHÔNG chứa test case nào. Test case nằm trong dữ liệu:
                                                      input, stdin, timeout, tep_truoc (tệp có sẵn trong cwd),
                                                      cau_hinh (nội dung opencode.json trong cwd nếu có)
     kind "bo_tri"          bo_tri.bo_tri(nhan_vat, viec) -> expect/bo_tri.json
+    kind "cua"             cua.cau_hinh_cua(env, goc) cho từng env; params: goc (thư mục van_phong_gau giả, tính từ
+                           input/testcaseN; vir_pet giả nằm cạnh nó), env [..] ("$INPUT" = input/testcaseN)
+                           -> expect/cua.json (cấu hình hai cánh cửa hoặc {loi}), đường dẫn ghi dạng $INPUT/...
+    kind "chuan_bi_cua"    cua.chuan_bi_cua(env, goc) với nicegui.app GIẢ (routes có sẵn "/" của văn phòng);
+                           lichsu/web.py của vir_pet giả ghi lời gọi dung_server và thêm route như bản thật
+                           -> expect/cua.json, routes.json ([path, name] sau khi gắn), dung_server.json
     kind "chon_nhan_vien"  nhan_vien.chon_nhan_vien(env) cho từng env -> expect/chon.json
                            ({ten, model?, effort?, max_usd?, timeout?} hoặc {loi}),
                            expect/tao_client.json (số lần dựng client Anthropic)
@@ -73,6 +79,16 @@ def dump(path, data):
 
 def doc_json(path, mac_dinh=None):
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else mac_dinh
+
+
+def thay_env(env, inp):
+    """"$INPUT" trong giá trị env -> đường dẫn thật của input/testcaseN."""
+    return {k: v.replace("$INPUT", str(inp)) for k, v in env.items()}
+
+
+def ve_input(du_lieu, inp):
+    """Đường dẫn thật của input/testcaseN -> "$INPUT", để expect không phụ thuộc máy."""
+    return json.loads(json.dumps(du_lieu, ensure_ascii=False).replace(str(inp), "$INPUT"))
 
 
 class ClientGia:
@@ -187,6 +203,23 @@ def run_case(name):
         elif params["kind"] == "bo_tri":
             from van_phong.bo_tri import bo_tri
             dump(out / "bo_tri.json", bo_tri(params["nhan_vat"], params["viec"]))
+        elif params["kind"] == "cua":
+            from van_phong.cua import cau_hinh_cua
+            kq = []
+            for env in params["env"]:
+                try:
+                    kq.append(cau_hinh_cua(thay_env(env, inp), inp / params["goc"]))
+                except ValueError as e:
+                    kq.append({"loi": str(e)})
+            dump(out / "cua.json", ve_input(kq, inp))
+        elif params["kind"] == "chuan_bi_cua":
+            from van_phong.cua import chuan_bi_cua
+            app_gia = SimpleNamespace(routes=[SimpleNamespace(path="/", name="trang_van_phong")], goi=[])
+            with patch("nicegui.app", app_gia):
+                cua = chuan_bi_cua(thay_env(params.get("env", {}), inp), inp / params["goc"])
+            dump(out / "cua.json", ve_input(cua, inp))
+            dump(out / "routes.json", [[r.path, r.name] for r in app_gia.routes])
+            dump(out / "dung_server.json", ve_input(app_gia.goi, inp))
         elif params["kind"] == "chon_nhan_vien":
             from van_phong.nhan_vien import chon_nhan_vien
             chon = []
