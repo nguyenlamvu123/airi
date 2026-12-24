@@ -8,3 +8,5 @@ du_lieu/
 mo_hinh/*.glb
 mo_hinh/*.gltf
 mo_hinh/*.vrm
+# ảnh chụp, script thử tay (CDP), không commit
+.thu/

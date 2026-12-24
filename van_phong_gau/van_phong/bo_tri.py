@@ -8,6 +8,8 @@ from .du_lieu import TRANG_THAI
 
 KHOANG_CACH = 3
 SO_COT = 3
+# chữ trạng thái -> hoạt ảnh gau.js chạy khi không có lệnh tay; Boss rảnh mà có báo cáo chờ thì doc_bao_cao
+HANH_DONG = {"Đang làm việc": "go_phim", "Chờ Boss duyệt": "chong_cam", "Có việc mới": "vay_tay", "Rảnh": "nghi"}
 
 
 def trang_thai_hien(so_viec):
@@ -35,17 +37,18 @@ def bo_tri(nhan_vat, viec):
     for i, nv in enumerate(boss):
         x = KHOANG_CACH * (i - (len(boss) - 1) / 2)
         tt = trang_thai_hien(dem[nv["id"]])
+        hd = HANH_DONG[tt]
         if tt == "Rảnh" and cho_duyet:
-            tt = f"{cho_duyet} báo cáo chờ duyệt"
-        ket_qua.append(_o(nv, x, -KHOANG_CACH, tt, dem[nv["id"]]))
+            tt, hd = f"{cho_duyet} báo cáo chờ duyệt", "doc_bao_cao"
+        ket_qua.append(_o(nv, x, -KHOANG_CACH, tt, hd, dem[nv["id"]]))
     for i, nv in enumerate(nhan_vien):
         hang, cot = divmod(i, SO_COT)
-        ket_qua.append(_o(nv, (cot - 1) * KHOANG_CACH, 1 + hang * KHOANG_CACH, trang_thai_hien(dem[nv["id"]]),
-                          dem[nv["id"]]))
+        tt = trang_thai_hien(dem[nv["id"]])
+        ket_qua.append(_o(nv, (cot - 1) * KHOANG_CACH, 1 + hang * KHOANG_CACH, tt, HANH_DONG[tt], dem[nv["id"]]))
     return ket_qua
 
 
-def _o(nv, x, y, trang_thai, so_viec):
+def _o(nv, x, y, trang_thai, hanh_dong, so_viec):
     x = int(x) if float(x).is_integer() else x
     return {"id": nv["id"], "ten": nv["ten"], "vai_tro": nv["vai_tro"], "mau": nv["mau"], "la_boss": nv["la_boss"],
-            "x": x, "y": y, "trang_thai": trang_thai, "so_viec": so_viec}
+            "x": x, "y": y, "trang_thai": trang_thai, "hanh_dong": hanh_dong, "so_viec": so_viec}

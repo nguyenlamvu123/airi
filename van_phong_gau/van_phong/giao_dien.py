@@ -1,63 +1,83 @@
 """
 Giao diện NiceGUI của văn phòng: cảnh 3D các bé gấu bên trái, bảng Nhân vật / Nhiệm vụ / Lịch sử bên phải.
 
-Phần này không có unittest (là lớp vẽ); mọi quyết định nằm ở du_lieu, nhan_vien, bo_tri đã có test.
-Bé gấu dựng từ khối cầu. Đặt file .glb vào thư mục mo_hinh/ và khai MO_HINH_GAU=<tên file> thì dùng mô hình đó
-thay khối cầu: NiceGUI báo click trên mesh con của glTF dưới tên của chính đối tượng glTF (find_object_with_id
-trong nicegui/elements/scene/src/index.mjs đi ngược lên cha), nên bấm vào mô hình vẫn chọn đúng bé gấu.
+Phần này không có unittest (là lớp vẽ); mọi quyết định nằm ở du_lieu, nhan_vien, tac_tu, bo_tri đã có test.
+Bé gấu là đối tượng 3D tự viết (hinh_gau.Gau + gau.js): hoạt ảnh chạy trong trình duyệt, Python chỉ ra lệnh.
+Gấu được giữ nguyên giữa các lần làm mới (chỉ đổi hành động, nhãn, vị trí) để hoạt ảnh và việc đi lại không
+bị cắt ngang. Đặt file .glb vào mo_hinh/ và khai MO_HINH_GAU=<tên file> thì gau.js nạp mô hình đó; click trên
+mesh con vẫn về đúng bé gấu (find_object_with_id trong nicegui/elements/scene/src/index.mjs đi ngược lên cha).
+
+Khung "Nhân viên làm bằng" chọn ai làm việc khi bấm "Làm việc": OpenCode (mặc định), Claude Code, Claude API,
+Giả lập. Nhân viên dựng lần đầu khi được dùng rồi giữ lại cho mọi tab.
 
 Nhiều tab trình duyệt dùng chung một file SQLite; mỗi tab tự dò thay đổi 2 giây một lần để vẽ lại.
 """
 import math
-import time
+import shutil
 from pathlib import Path
 
 from nicegui import app, run, ui
 
 from .bo_tri import bo_tri
 from .du_lieu import TEN_TRANG_THAI, TRANG_THAI, LoiVanPhong
-from .nhan_vien import lam_viec
+from .hinh_gau import DI_TOI, HANH_DONG_TAY, Gau
+from .nhan_vien import LOAI_NHAN_VIEN, chon_nhan_vien, lam_viec, thu_muc_viec_mac_dinh
 
 MAU_TRANG_THAI = {"moi": "blue-grey", "dang_thuc_hien": "orange", "cho_duyet": "purple", "hoan_thanh": "green",
                   "huy": "grey"}
 KIEU_NHAN = ("font-size: 12px; white-space: pre-line; text-align: center; background: rgba(255,255,255,.85);"
              " padding: 2px 6px; border-radius: 6px; color: #333")
+TEN_LOAI = {"opencode": "OpenCode", "claudecode": "Claude Code", "claude": "Claude API",
+            "gia_lap": "Giả lập (không tốn tiền)"}
+LENH_CLI = {"opencode": "opencode", "claudecode": "claude"}
+DIEM = {"sofa": [7.5, -1.0], "ca_phe": [-7.5, -1.2]}     # chỗ gấu đứng trước sofa / máy cà phê (toạ độ thế giới)
 
 
-def _sang_hon(mau, he_so=0.35):
-    r, g, b = (int(mau[i:i + 2], 16) for i in (1, 3, 5))
-    return "#" + "".join(f"{int(c + (255 - c) * he_so):02x}" for c in (r, g, b))
+def _nhan_loai(loai):
+    ten = TEN_LOAI[loai]
+    if loai in LENH_CLI and not shutil.which(LENH_CLI[loai]):
+        ten += " (chưa cài)"
+    return ten
 
 
-def _ve_gau_khoi_cau(scene, o, ten):
-    """Bé gấu bằng khối cầu, mặt quay về phía -y (phía camera) để thấy mặt mọi bé."""
-    huong = -1
-    mau = o["mau"]
-    scene.sphere(0.5).move(0, 0, 0.55).scale(1, 1, 1.1).material(mau).with_name(ten)        # thân
-    scene.sphere(0.38).move(0, 0, 1.3).material(mau).with_name(ten)                          # đầu
-    for x in (-0.28, 0.28):
-        scene.sphere(0.13).move(x, 0, 1.6).material(mau).with_name(ten)                     # tai
-    scene.sphere(0.15).move(0, huong * 0.32, 1.24).material(_sang_hon(mau)).with_name(ten)  # mõm
-    if o["la_boss"]:
-        scene.box(0.42, 0.05, 0.09).move(0, huong * 0.35, 1.38).material("#111111").with_name(ten)  # kính râm
-    else:
-        for x in (-0.13, 0.13):
-            scene.sphere(0.045).move(x, huong * 0.34, 1.38).material("#111111").with_name(ten)  # mắt
+def _ve_trang_tri(scene):
+    with scene.group().move(7.5, -0.3, 0):                                     # sofa
+        scene.box(2.6, 0.9, 0.45).move(0, 0, 0.225).material("#5c6bc0")
+        scene.box(2.6, 0.3, 0.9).move(0, 0.45, 0.45).material("#3f51b5")
+        for x in (-1.3, 1.3):
+            scene.box(0.3, 0.9, 0.65).move(x, 0, 0.325).material("#3f51b5")
+    with scene.group().move(-7.5, -0.3, 0):                                    # tủ + máy cà phê
+        scene.box(1.2, 0.7, 0.9).move(0, 0, 0.45).material("#8d6e63")
+        scene.box(0.5, 0.4, 0.6).move(0, 0, 1.2).material("#37474f")
+        scene.cylinder(0.08, 0.07, 0.16, 16).rotate(math.pi / 2, 0, 0).move(0.12, -0.25, 0.98).material("#ffffff")
+    for x, y in ((9, 4), (-9, 4)):                                             # chậu cây
+        with scene.group().move(x, y, 0):
+            scene.cylinder(0.35, 0.28, 0.6, 16).rotate(math.pi / 2, 0, 0).move(0, 0, 0.3).material("#a1887f")
+            scene.sphere(0.6).move(0, 0, 1.1).material("#66bb6a")
 
 
-def dung_trang(vp, nv, thu_muc_mo_hinh=None, mo_hinh_gau=None):
-    """Đăng ký trang '/'. nv: nhân viên làm việc (NhanVienGiaLap | NhanVienClaude)."""
-    url_glb = None
+def dung_trang(vp, env, thu_muc_viec=None, thu_muc_mo_hinh=None, mo_hinh_gau=None):
+    """Đăng ký trang '/'. env: biến môi trường cho chon_nhan_vien (NHAN_VIEN là lựa chọn mặc định của khung)."""
+    url_glb = ""
     if thu_muc_mo_hinh and mo_hinh_gau and (Path(thu_muc_mo_hinh) / mo_hinh_gau).is_file():
         app.add_static_files("/mo_hinh", thu_muc_mo_hinh)
         url_glb = f"/mo_hinh/{mo_hinh_gau}"
-    nhan_nv = f"Claude · {nv.model} · effort {nv.effort}" if nv.ten == "claude" else "Giả lập (không gọi Claude)"
+    thu_muc_viec = Path(thu_muc_viec or thu_muc_viec_mac_dinh())
+    mac_dinh = (env.get("NHAN_VIEN") or "").strip().lower() or "opencode"
+    da_tao = {}
+
+    def lay_nhan_vien(loai):
+        if loai not in da_tao:
+            da_tao[loai] = chon_nhan_vien({**env, "NHAN_VIEN": loai}, thu_muc_viec)
+        return da_tao[loai]
 
     @ui.page("/", title="Văn phòng gấu")
     def trang():
-        trang_thai = {"chon": None, "dau_van": None}
+        trang_thai = {"chon": None, "dau_van": None, "tu_song": True}
+        # nút bấm nằm trong khung được vẽ lại; sau await phải báo vào ngữ cảnh của cả trang, không phải của nút
+        trang_nay = ui.context.client
         dang_lam = set()          # id việc đang chờ nhân viên trả báo cáo (trong tab này)
-        nhom_gau = {}             # id nhân vật -> (group, x, y, có đang làm)
+        gau_map = {}              # id nhân vật -> {nhom, gau, nhan, vong, x, y, mau, la_boss, chu}
 
         def thu(ham, *a, bao=None, **kw):
             try:
@@ -112,29 +132,51 @@ def dung_trang(vp, nv, thu_muc_mo_hinh=None, mo_hinh_gau=None):
         async def cho_lam(viec_id):
             if viec_id in dang_lam:
                 return
+            loai = chon_loai.value
+            try:
+                nv = lay_nhan_vien(loai)
+            except Exception as e:          # env sai, hoặc SDK không dựng được client: hiện lên, không làm sập trang
+                ui.notify(f"Không dựng được nhân viên {TEN_LOAI[loai]}: {e}", type="negative", multi_line=True)
+                return
             dang_lam.add(viec_id)
             lam_moi()
             try:
                 v = await run.io_bound(lam_viec, vp, viec_id, nv)
-                ui.notify(f"{v['ma']}: {v['ten_nhan_vat']} đã nộp báo cáo, chờ Boss duyệt", type="positive")
+                with trang_nay:
+                    ui.notify(f"{v['ma']}: {v['ten_nhan_vat']} ({TEN_LOAI[loai]}) đã nộp báo cáo, chờ Boss duyệt",
+                              type="positive")
             except LoiVanPhong as e:
-                ui.notify(str(e), type="negative", multi_line=True)
+                with trang_nay:
+                    ui.notify(str(e), type="negative", multi_line=True)
             finally:
                 dang_lam.discard(viec_id)
-                lam_moi()
+                with trang_nay:
+                    lam_moi()
+
+        def duyet(v):
+            if thu(vp.duyet, v["id"], bao=f"Đã duyệt {v['ma']}") and v["nhan_vat_id"] in gau_map:
+                gau_map[v["nhan_vat_id"]]["gau"].lam("nhay_mung", 3)
+
+        def bat_tu_song(e):
+            trang_thai["tu_song"] = e.value
+            for g in gau_map.values():
+                g["gau"].dat_tu_song(e.value)
 
         # ------------------------------------------------------------ khung trang
-        with ui.header().classes("items-center bg-amber-900"):
+        with ui.header().classes("items-center bg-amber-900 gap-4"):
             ui.label("🐻 Văn phòng gấu · bản thử").classes("text-xl font-bold")
             ui.space()
-            ui.chip(f"Nhân viên: {nhan_nv}", icon="smart_toy").props("outline color=white")
+            chon_loai = ui.select({loai: _nhan_loai(loai) for loai in LOAI_NHAN_VIEN},
+                                  value=mac_dinh if mac_dinh in LOAI_NHAN_VIEN else "opencode",
+                                  label="Nhân viên làm bằng").props("dark dense outlined").classes("w-60")
+            ui.switch("Tự sinh hoạt", value=True, on_change=bat_tu_song).props("dark color=amber")
             nhan_tien = ui.label()
             ui.button("Giao việc", icon="add_task", on_click=lambda: mo_giao(trang_thai["chon"])) \
                 .props("color=white text-color=brown-10")
 
         with ui.row().classes("w-full no-wrap gap-4"):
             with ui.column().classes("w-3/5"):
-                scene = ui.scene(grid=(24, 24), background_color="#f5efe6").classes("w-full h-[78vh]")
+                scene = ui.scene(grid=(24, 24), background_color="#f5efe6", fps=30).classes("w-full h-[78vh]")
                 ui.label("Bấm vào một bé gấu để xem thông tin · Chuột trái xoay · Lăn chuột zoom · Chuột phải kéo") \
                     .classes("text-xs text-gray-500")
             with ui.column().classes("w-2/5"):
@@ -169,32 +211,49 @@ def dung_trang(vp, nv, thu_muc_mo_hinh=None, mo_hinh_gau=None):
                     with ui.tab_panel(tab_ls):
                         khung_ls = ui.column().classes("w-full")
 
-        # ------------------------------------------------------------ vẽ cảnh 3D
-        def ve_canh(bo):
-            scene.clear()
-            nhom_gau.clear()
-            with scene:
-                for o in bo:
-                    ten = f"nv:{o['id']}"
-                    huong = -1                        # bàn đặt trước mặt, phía camera
-                    with scene.group().move(o["x"], o["y"], 0) as g:
-                        scene.box(1.6, 0.8, 0.75).move(0, huong * 0.95, 0.375).material("#a47148").with_name(ten)
-                        scene.box(0.7, 0.05, 0.45).move(0, huong * 1.1, 0.98).material("#263238").with_name(ten)
-                        if url_glb:
-                            scene.gltf(url_glb).rotate(math.pi / 2, 0, 0).with_name(ten)   # glTF trục y lên -> z lên
-                        else:
-                            _ve_gau_khoi_cau(scene, o, ten)
-                        if o["id"] == trang_thai["chon"]:
-                            scene.ring(0.6, 0.75, 32).move(0, 0, 0.01).material("#ff6f00")
-                        scene.text(f"{o['ten']}\n{o['trang_thai']}", KIEU_NHAN).move(0, 0, 2.35)
-                    nhom_gau[o["id"]] = (g, o["x"], o["y"], o["so_viec"]["dang_thuc_hien"] > 0)
+        with scene:
+            _ve_trang_tri(scene)
 
-        def nhun_nhay():
-            """Bé gấu đang làm việc nhấp nhô nhẹ, như đang gõ phím."""
-            t = time.monotonic()
-            for i, (g, x, y, dang) in nhom_gau.items():
-                if dang:
-                    g.move(x, y, 0.06 * abs(math.sin(t * 4 + i)))
+        # ------------------------------------------------------------ cảnh 3D: giữ gấu, chỉ cập nhật phần đổi
+        def tao_gau(o):
+            ten, chu = f"nv:{o['id']}", f"{o['ten']}\n{o['trang_thai']}"
+            with scene:
+                with scene.group().move(o["x"], o["y"], 0) as nhom:
+                    scene.box(1.6, 0.8, 0.75).move(0, -0.95, 0.375).material("#a47148").with_name(ten)   # bàn
+                    scene.box(0.7, 0.05, 0.45).move(0, -1.1, 0.98).material("#263238").with_name(ten)    # màn hình
+                    gau = Gau(o["mau"], o["la_boss"], o["hanh_dong"], url_glb, DIEM, trang_thai["tu_song"]) \
+                        .with_name(ten)
+                    with gau:                       # con của gấu: đi theo gấu khi gấu đi lại
+                        vong = scene.ring(0.6, 0.75, 32).move(0, 0, 0.02).material("#ff6f00").with_name(ten)
+                        vong.visible(o["id"] == trang_thai["chon"])
+                        nhan = scene.text(chu, KIEU_NHAN).move(0, 0, 2.35)
+            return {"nhom": nhom, "gau": gau, "nhan": nhan, "vong": vong, "x": o["x"], "y": o["y"],
+                    "mau": o["mau"], "la_boss": o["la_boss"], "chu": chu}
+
+        def ve_canh(bo):
+            con = set()
+            for o in bo:
+                con.add(o["id"])
+                g = gau_map.get(o["id"])
+                if g and (g["mau"], g["la_boss"]) != (o["mau"], o["la_boss"]):
+                    g["nhom"].delete()
+                    g = None
+                if g is None:
+                    gau_map[o["id"]] = tao_gau(o)
+                    continue
+                if (g["x"], g["y"]) != (o["x"], o["y"]):
+                    g["nhom"].move(o["x"], o["y"], 0)
+                    g["x"], g["y"] = o["x"], o["y"]
+                g["gau"].dat_hanh_dong(o["hanh_dong"])
+                chu = f"{o['ten']}\n{o['trang_thai']}"
+                if chu != g["chu"]:
+                    g["nhan"].delete()
+                    with scene, g["gau"]:
+                        g["nhan"] = scene.text(chu, KIEU_NHAN).move(0, 0, 2.35)
+                    g["chu"] = chu
+                g["vong"].visible(o["id"] == trang_thai["chon"])
+            for nhan_vat_id in set(gau_map) - con:
+                gau_map.pop(nhan_vat_id)["nhom"].delete()
 
         def khi_bam(e):
             for hit in e.hits:
@@ -213,6 +272,7 @@ def dung_trang(vp, nv, thu_muc_mo_hinh=None, mo_hinh_gau=None):
                 chon = next((o for o in bo if o["id"] == trang_thai["chon"]), None)
                 if chon:
                     nv_day_du = vp.lay_nhan_vat(chon["id"])
+                    gau = gau_map[chon["id"]]["gau"]
                     with ui.card().classes("w-full"):
                         with ui.row().classes("items-center"):
                             ui.icon("circle").style(f"color: {chon['mau']}")
@@ -230,6 +290,18 @@ def dung_trang(vp, nv, thu_muc_mo_hinh=None, mo_hinh_gau=None):
                         with ui.row():
                             ui.button("Giao việc", icon="add_task", on_click=lambda c=chon: mo_giao(c["id"]))
                             ui.button("Xoá", icon="delete", on_click=lambda c=chon: xoa(c)).props("flat color=red")
+                        with ui.expansion("Hành động", icon="pets", value=True).classes("w-full"):
+                            with ui.row().classes("gap-1"):
+                                for hd, nhan, giay in HANH_DONG_TAY:
+                                    ui.button(nhan, on_click=lambda hd=hd, giay=giay, g=gau: g.lam(hd, giay)) \
+                                        .props("dense flat no-caps")
+                            with ui.row().classes("gap-1"):
+                                for diem, nhan, hd, giay in DI_TOI:
+                                    ui.button(nhan, icon="directions_walk",
+                                              on_click=lambda d=diem, hd=hd, giay=giay, g=gau: g.di_toi(d, hd, giay)) \
+                                        .props("dense outline no-caps")
+                                ui.button("Về bàn làm việc", icon="chair", on_click=lambda g=gau: g.ve_ban()) \
+                                    .props("dense outline no-caps")
                 else:
                     ui.label("Chưa chọn bé gấu nào. Bấm vào một bé gấu trong cảnh.").classes("text-gray-500")
 
@@ -241,7 +313,6 @@ def dung_trang(vp, nv, thu_muc_mo_hinh=None, mo_hinh_gau=None):
                         ui.label(f"{o['ten']} · {o['vai_tro']}").classes("grow")
                         ui.label(o["trang_thai"]).classes("text-xs text-gray-500")
                         ui.button(icon="visibility", on_click=lambda o=o: chon_nv(o["id"])).props("flat dense")
-
 
         def chon_nv(nhan_vat_id):
             trang_thai["chon"] = nhan_vat_id
@@ -276,6 +347,8 @@ def dung_trang(vp, nv, thu_muc_mo_hinh=None, mo_hinh_gau=None):
                         ui.label(v["tieu_de"]).classes("font-bold")
                         ui.label(f"{v['ten_nhan_vat']} · cập nhật {v['cap_nhat_luc'].replace('T', ' ')}"
                                  + (f" · {v['mo_hinh']}" if v["mo_hinh"] else "")).classes("text-xs text-gray-500")
+                        if (v["mo_hinh"] or "").startswith(("claude-code", "opencode")):
+                            ui.label(f"Thư mục: {thu_muc_viec / v['ma']}").classes("text-xs font-mono text-gray-500")
                         if v["mo_ta"]:
                             ui.label(v["mo_ta"]).classes("text-sm")
                         if v["bao_cao"]:
@@ -289,8 +362,7 @@ def dung_trang(vp, nv, thu_muc_mo_hinh=None, mo_hinh_gau=None):
                                 ui.button("Làm việc", icon="play_arrow",
                                           on_click=lambda v=v: cho_lam(v["id"])).props("dense")
                             if v["trang_thai"] == "cho_duyet":
-                                ui.button("Duyệt", icon="check", on_click=lambda v=v: thu(
-                                    vp.duyet, v["id"], bao=f"Đã duyệt {v['ma']}")).props("dense color=green")
+                                ui.button("Duyệt", icon="check", on_click=lambda v=v: duyet(v)).props("dense color=green")
                                 ui.button("Trả lại", icon="undo", on_click=lambda v=v: mo_tra(v)) \
                                     .props("dense color=purple")
                             if v["trang_thai"] in ("moi", "dang_thuc_hien", "cho_duyet") and v["id"] not in dang_lam:
@@ -332,7 +404,6 @@ def dung_trang(vp, nv, thu_muc_mo_hinh=None, mo_hinh_gau=None):
             if dau_van() != trang_thai["dau_van"]:
                 lam_moi()
 
-        scene.move_camera(x=0, y=-8.5, z=6.5, look_at_x=0, look_at_y=0.5, look_at_z=0.8, duration=0)
+        scene.move_camera(x=0, y=-11, z=8, look_at_x=0, look_at_y=0.5, look_at_z=0.8, duration=0)
         lam_moi()
         ui.timer(2.0, do_thay_doi)
-        ui.timer(0.2, nhun_nhay)

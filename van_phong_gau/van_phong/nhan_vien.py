@@ -1,8 +1,10 @@
 """
 Nhân viên làm việc được giao rồi nộp báo cáo cho Boss duyệt.
 
-    NhanVienGiaLap  báo cáo dựng sẵn, không gọi mạng, không tốn tiền (mặc định của bản thử)
-    NhanVienClaude  một lời gọi Messages API cho mỗi lần làm; chi phí tính từ usage
+    NhanVienOpenCode    tác tử OpenCode CLI (mặc định), xem tac_tu.py
+    NhanVienClaudeCode  tác tử Claude Code CLI, xem tac_tu.py
+    NhanVienClaude      một lời gọi Messages API cho mỗi lần làm; chi phí tính từ usage
+    NhanVienGiaLap      báo cáo dựng sẵn, không gọi mạng, không tốn tiền
 
 Call stack khi bấm "Làm việc" trên giao diện:
 
@@ -15,7 +17,9 @@ Vì sao tự gọi Messages API chứ không dùng Managed Agents: bản thử c
 một lượt hỏi–đáp không có công cụ, và trạng thái việc đã nằm trong SQLite của mình.
 """
 import logging
+import os
 from dataclasses import dataclass
+from pathlib import Path
 
 import anthropic
 
@@ -24,6 +28,7 @@ from .du_lieu import TEN_TRANG_THAI, LoiVanPhong
 log = logging.getLogger("van_phong.nhan_vien")
 
 MO_HINH_MAC_DINH = "claude-opus-5-6"
+LOAI_NHAN_VIEN = ("opencode", "claudecode", "claude", "gia_lap")
 EFFORT_HOP_LE = ("low", "medium", "high", "xhigh", "max")
 # USD / 1 triệu token (input, output), bảng giá Anthropic ngày 10/12/2026. Mô hình không có trong bảng thì chi phí = None.
 GIA_USD_MOI_TRIEU = {
@@ -105,13 +110,42 @@ def tinh_chi_phi(mo_hinh, usage):
     return round((usage.input_tokens * gia[0] + usage.output_tokens * gia[1]) / 1_000_000, 6)
 
 
-def chon_nhan_vien(env):
-    """NHAN_VIEN=gia_lap|claude (trống = gia_lap); CLAUDE_MODEL, CLAUDE_EFFORT trống = mặc định."""
-    loai = (env.get("NHAN_VIEN") or "").strip().lower() or "gia_lap"
+def thu_muc_viec_mac_dinh():
+    """Ngoài repo, để tác tử CLI không đọc CLAUDE.md / AGENTS.md của repo chứa bản thử."""
+    return Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local" / "share") / "van_phong_gau" / "viec"
+
+
+def _so_duong(env, khoa, mac_dinh, kieu, mo_ta):
+    gia_tri = (env.get(khoa) or "").strip()
+    if not gia_tri:
+        return mac_dinh
+    try:
+        so = kieu(gia_tri)
+    except ValueError:
+        so = 0
+    if so <= 0:
+        raise ValueError(f"{khoa} phải là {mo_ta}, nhận '{gia_tri}'")
+    return so
+
+
+def chon_nhan_vien(env, thu_muc_viec=None):
+    """NHAN_VIEN = opencode (trống = opencode) | claudecode | claude | gia_lap. Biến trống = giá trị mặc định.
+    claudecode: CLAUDE_CODE_MODEL, CLAUDE_CODE_MAX_USD (1); opencode: OPENCODE_MODEL ("provider/model");
+    cả hai: TAC_TU_TIMEOUT (900 giây), thư mục việc = thu_muc_viec hoặc thu_muc_viec_mac_dinh().
+    claude: CLAUDE_MODEL, CLAUDE_EFFORT."""
+    loai = (env.get("NHAN_VIEN") or "").strip().lower() or "opencode"
     if loai == "gia_lap":
         return NhanVienGiaLap()
+    if loai in ("opencode", "claudecode"):
+        from .tac_tu import NhanVienClaudeCode, NhanVienOpenCode     # tac_tu dùng KetQua của module này
+        chung = {"thu_muc_viec": thu_muc_viec or thu_muc_viec_mac_dinh(),
+                 "timeout": _so_duong(env, "TAC_TU_TIMEOUT", 900, int, "số giây nguyên dương")}
+        if loai == "opencode":
+            return NhanVienOpenCode(model=(env.get("OPENCODE_MODEL") or "").strip() or None, **chung)
+        return NhanVienClaudeCode(model=(env.get("CLAUDE_CODE_MODEL") or "").strip() or None,
+                                  max_usd=_so_duong(env, "CLAUDE_CODE_MAX_USD", 1.0, float, "số dương"), **chung)
     if loai != "claude":
-        raise ValueError(f"NHAN_VIEN lạ '{loai}' (hợp lệ: gia_lap, claude)")
+        raise ValueError(f"NHAN_VIEN lạ '{loai}' (hợp lệ: {', '.join(LOAI_NHAN_VIEN)})")
     effort = (env.get("CLAUDE_EFFORT") or "").strip() or "medium"
     if effort not in EFFORT_HOP_LE:
         raise ValueError(f"CLAUDE_EFFORT lạ '{effort}' (hợp lệ: {', '.join(EFFORT_HOP_LE)})")

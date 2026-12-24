@@ -5,8 +5,9 @@ Call stack:
 
     chay.py
       -> VanPhong(du_lieu/van_phong.db).tao_mau()   (lần đầu: 2 bé gấu Boss + SEO)
-      -> chon_nhan_vien(os.environ)                 (NHAN_VIEN=gia_lap mặc định | claude)
-      -> giao_dien.dung_trang                       (đăng ký trang /)
+      -> chon_nhan_vien(os.environ)                 (chỉ để kiểm env ngay lúc khởi động; sai thì dừng)
+      -> giao_dien.dung_trang                       (đăng ký trang /; khung chọn nhân viên, mặc định NHAN_VIEN
+                                                     hoặc opencode)
       -> nicegui.ui.run                             (uvicorn)
 
 Cấu hình qua .env cạnh file này hoặc biến môi trường (đều tuỳ chọn), xem README.md.
@@ -31,6 +32,8 @@ if __name__ in {"__main__", "__mp_main__"}:
     load_dotenv(GOC / ".env")
     vp = VanPhong(os.getenv("VAN_PHONG_DB") or GOC / "du_lieu" / "van_phong.db")
     vp.tao_mau()
-    dung_trang(vp, chon_nhan_vien(os.environ), GOC / "mo_hinh", os.getenv("MO_HINH_GAU"))
+    thu_muc_viec = Path(os.environ["THU_MUC_VIEC"]) if os.getenv("THU_MUC_VIEC") else None
+    chon_nhan_vien(os.environ, thu_muc_viec)
+    dung_trang(vp, dict(os.environ), thu_muc_viec, GOC / "mo_hinh", os.getenv("MO_HINH_GAU"))
     ui.run(host=os.getenv("HOST", "127.0.0.1"), port=int(os.getenv("PORT", "8080")), title="Văn phòng gấu",
            reload=False, show=False)
