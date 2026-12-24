@@ -28,7 +28,10 @@ File này KHÔNG chứa test case nào. Test case nằm trong dữ liệu:
                                                      cau_hinh (nội dung opencode.json trong cwd nếu có)
     kind "bo_tri"          bo_tri.bo_tri(nhan_vat, viec) -> expect/bo_tri.json
     kind "cua"             cua.cau_hinh_cua(env, goc) cho từng env; params: goc (thư mục van_phong_gau giả, tính từ
-                           input/testcaseN; vir_pet giả nằm cạnh nó), env [..] ("$INPUT" = input/testcaseN)
+                           input/testcaseN; vir_pet giả nằm cạnh nó), env [..] ("$INPUT" = input/testcaseN);
+                           vir_pet_gia: true = testcase cần thư mục vir_pet giả, thiếu thì fail rõ lý do.
+                           LƯU Ý: .git/info/exclude của máy dev có dòng "vir_pet/" (khớp mọi cấp) nên file vir_pet
+                           giả phải thêm bằng `git add -f`, nếu không sẽ lặng lẽ không vào commit.
                            -> expect/cua.json (cấu hình hai cánh cửa hoặc {loi}), đường dẫn ghi dạng $INPUT/...
     kind "chuan_bi_cua"    cua.chuan_bi_cua(env, goc) với nicegui.app GIẢ (routes có sẵn "/" của văn phòng);
                            lichsu/web.py của vir_pet giả ghi lời gọi dung_server và thêm route như bản thật
@@ -184,6 +187,10 @@ def chay_kich_ban(params, out, kich_ban, goi):
 def run_case(name):
     inp, out = INPUT / name, ACTUAL / name
     params = doc_json(inp / "params.json")
+    if params.get("vir_pet_gia"):
+        gia = (inp / params["goc"]).parent / "vir_pet" / "lichsu" / "web.py"
+        assert gia.is_file(), (f"thiếu vir_pet giả {gia}: nhiều khả năng bị dòng 'vir_pet/' trong .git/info/exclude "
+                               "chặn khi commit; thêm lại bằng git add -f")
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)

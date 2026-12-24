@@ -3,5 +3,6 @@
   "goc": "airi/van_phong_gau",
   "env": {
     "GAME_URL": "https://example.com/game"
-  }
+  },
+  "vir_pet_gia": true
 }
