@@ -1,0 +1,95 @@
+[
+  {
+    "argv": [
+      "opencode",
+      "run",
+      "--format",
+      "json",
+      "Bạn là SEO, Nhân viên SEO trong một văn phòng nhỏ. Nghiên cứu từ khoá, tối ưu nội dung web.\n\nNhiệm vụ: So sánh 3 đối thủ\n\nThư mục hiện tại dành riêng cho việc này: tệp kết quả (nếu có) lưu ở đây, không đọc hay sửa gì ngoài thư mục này.\nCâu trả lời cuối cùng của bạn là báo cáo ngắn bằng tiếng Việt để Boss duyệt: đã làm gì, kết quả, việc còn lại. Không bịa số liệu; thiếu thông tin thì nói rõ cần gì."
+    ],
+    "cwd": "viec/T261224-0001",
+    "input": null,
+    "stdin": "devnull",
+    "timeout": 900,
+    "tep_truoc": [
+      "opencode.json"
+    ],
+    "cau_hinh": {
+      "$schema": "https://opencode.ai/config.json",
+      "permissions": [
+        {
+          "action": "*",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "*.env",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "*.env.*",
+          "effect": "deny"
+        }
+      ]
+    }
+  },
+  {
+    "argv": [
+      "opencode",
+      "run",
+      "--format",
+      "json",
+      "Bạn là SEO, Nhân viên SEO trong một văn phòng nhỏ. Nghiên cứu từ khoá, tối ưu nội dung web.\n\nNhiệm vụ: So sánh 3 đối thủ\n\nBáo cáo lần trước:\nBản 1: A, B, C.\n\nTệp trong thư mục việc: doi_thu.md\n\nBoss trả lại với lý do: Thiếu nguồn\nHãy làm lại.\n\nThư mục hiện tại dành riêng cho việc này: tệp kết quả (nếu có) lưu ở đây, không đọc hay sửa gì ngoài thư mục này.\nCâu trả lời cuối cùng của bạn là báo cáo ngắn bằng tiếng Việt để Boss duyệt: đã làm gì, kết quả, việc còn lại. Không bịa số liệu; thiếu thông tin thì nói rõ cần gì."
+    ],
+    "cwd": "viec/T261224-0001",
+    "input": null,
+    "stdin": "devnull",
+    "timeout": 900,
+    "tep_truoc": [
+      "doi_thu.md",
+      "opencode.json"
+    ],
+    "cau_hinh": {
+      "$schema": "https://opencode.ai/config.json",
+      "permissions": [
+        {
+          "action": "*",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "*.env",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "*.env.*",
+          "effect": "deny"
+        }
+      ]
+    }
+  }
+]

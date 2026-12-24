@@ -1,0 +1,19 @@
+testcase19 — Claude Code chưa cài, rồi chạy quá thời gian
+=======================================================
+
+MỤC ĐÍCH
+    Chốt hai lỗi trước khi có kết quả: không tìm thấy lệnh `claude` (FileNotFoundError) và
+    quá TAC_TU_TIMEOUT giây (subprocess.TimeoutExpired).
+
+ĐẦU VÀO
+    nhan_vien = claudecode, env TAC_TU_TIMEOUT=60; them SEO; giao "Viết mô tả sản phẩm"
+    lam_viec #1 -> FileNotFoundError; lam_viec #1 -> TimeoutExpired
+
+KỲ VỌNG
+    ket_qua: lỗi "chưa cài Claude Code: không tìm thấy lệnh 'claude' (xem https://code.claude.com/docs)";
+             lỗi "Claude Code làm việc #1 quá 60 giây nên đã bị dừng; việc vẫn ở 'Đang thực hiện'"
+    lenh   : timeout 60 ở cả hai lần
+
+VÌ SAO QUAN TRỌNG
+    Máy khác chưa cài CLI thì phải báo rõ cách cài thay vì vết lỗi Python. Một tác tử treo không được
+    giữ thread mãi; quá giờ thì dừng và để người dùng bấm làm lại.

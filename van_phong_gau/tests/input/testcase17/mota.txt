@@ -1,0 +1,26 @@
+testcase17 — Claude Code làm việc: lệnh chạy an toàn, đọc JSON kết quả, liệt kê tệp tạo ra
+==========================================================================================
+
+MỤC ĐÍCH
+    Chốt NhanVienClaudeCode.lam: chạy `claude -p` trong thư mục riêng của việc, đề bài đưa qua stdin,
+    đọc JSON một dòng (--output-format json): result -> báo cáo, total_cost_usd -> chi phí,
+    khoá của modelUsage -> mô hình.
+
+ĐẦU VÀO
+    nhan_vien = claudecode; them SEO; giao "Nghiên cứu 5 từ khoá cho trang tuyển dụng" (mô tả "Thị trường Việt Nam")
+    09:10 lam_viec #1
+    tien_trinh.json: tiến trình giả "tạo" tu_khoa.md trong thư mục việc, in JSON success, cost 0.0831
+
+KỲ VỌNG
+    lenh.json : 1 lần chạy, cwd viec/T261224-0001, stdin là đề bài; argv có -p, --output-format json,
+                --permission-mode acceptEdits, --tools chỉ gồm Read,Glob,Grep,Write,Edit,WebSearch,WebFetch
+                (không có Bash), --allowedTools WebSearch,WebFetch, --strict-mcp-config,
+                --disable-slash-commands, --settings tắt hook và cấm đọc .env, --no-session-persistence,
+                --max-budget-usd 1; timeout 900
+    trang_thai: việc 'cho_duyet', báo cáo = result + dòng "Tệp trong thư mục việc: tu_khoa.md",
+                chi_phi_usd 0.0831, mo_hinh "claude-code:claude-opus-5-6"
+
+VÌ SAO QUAN TRỌNG
+    Claude Code chạy trên máy thật với quyền của người dùng. Bộ flag này (học từ AIRI stage-tamagotchi)
+    là thứ giữ nó trong thư mục việc: không shell, không MCP/connector, không hook, không đọc .env,
+    sửa tệp ngoài thư mục việc thì bị từ chối vì chế độ -p không có ai để hỏi.

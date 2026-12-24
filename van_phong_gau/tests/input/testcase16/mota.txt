@@ -2,21 +2,22 @@ testcase16 — Chọn nhân viên theo biến môi trường NHAN_VIEN / CLAUDE_
 =========================================================================================
 
 MỤC ĐÍCH
-    Chốt nhan_vien.chon_nhan_vien(env): mặc định giả lập; 'claude' dựng client Anthropic với
+    Chốt nhan_vien.chon_nhan_vien(env): mặc định opencode (từ 24/12/2026, trước đó là giả lập);
+    'claude' dựng client Anthropic với
     model/effort mặc định hoặc theo env; giá trị lạ báo lỗi trước khi dựng client.
 
 ĐẦU VÀO (7 env)
-    {}                                  -> gia_lap
-    {NHAN_VIEN: ""}                     -> gia_lap
+    {}                                  -> opencode (model null, timeout 900)
+    {NHAN_VIEN: ""}                     -> opencode
     {NHAN_VIEN: claude}                 -> claude, claude-opus-5-6, medium
     {NHAN_VIEN: " Claude ", CLAUDE_MODEL: claude-sonnet-5-6, CLAUDE_EFFORT: low} -> claude, sonnet-5-6, low
     {NHAN_VIEN: claude, CLAUDE_MODEL: "", CLAUDE_EFFORT: ""} -> giá trị mặc định
-    {NHAN_VIEN: robot}                  -> lỗi "NHAN_VIEN lạ 'robot' (hợp lệ: gia_lap, claude)"
+    {NHAN_VIEN: robot}                  -> lỗi "NHAN_VIEN lạ 'robot' (hợp lệ: opencode, claudecode, claude, gia_lap)"
     {NHAN_VIEN: claude, CLAUDE_EFFORT: siêu} -> lỗi "CLAUDE_EFFORT lạ 'siêu' (hợp lệ: low, medium, high, xhigh, max)"
 
 KỲ VỌNG
     chon.json theo đúng thứ tự trên; tao_client.json = 3 (chỉ 3 env hợp lệ dựng client)
 
 VÌ SAO QUAN TRỌNG
-    Gõ nhầm tên chế độ mà lặng lẽ rơi về gia_lap thì người dùng tưởng Claude đang làm;
-    rơi về claude thì tốn tiền ngoài ý muốn. Dòng trống trong .env không được coi là giá trị.
+    Gõ nhầm tên chế độ mà lặng lẽ rơi về một nhân viên khác thì người dùng tưởng nhân viên mình chọn
+    đang làm, hoặc tốn tiền ngoài ý muốn. Dòng trống trong .env không được coi là giá trị.

@@ -1,0 +1,21 @@
+testcase21 — OpenCode báo lỗi, trả rỗng, rồi chưa cài
+====================================================
+
+MỤC ĐÍCH
+    Chốt ba nhánh lỗi của NhanVienOpenCode: sự kiện error + mã thoát khác 0, chạy xong mà không có text,
+    và không tìm thấy lệnh `opencode`.
+
+ĐẦU VÀO
+    nhan_vien = opencode (không khai model); them SEO; giao "Viết bài blog"
+    lam_viec #1 -> NDJSON 1 sự kiện error (message "Model not found: abc/xyz"), mã thoát 1
+    lam_viec #1 -> chỉ có step_start/step_finish, mã thoát 0
+    lam_viec #1 -> FileNotFoundError
+
+KỲ VỌNG
+    ket_qua: "OpenCode báo lỗi khi làm việc #1 (mã thoát 1): Model not found: abc/xyz; việc vẫn ở 'Đang thực hiện'";
+             "OpenCode không trả lời chữ nào cho việc #1; việc vẫn ở 'Đang thực hiện'";
+             "chưa cài OpenCode: không tìm thấy lệnh 'opencode' (cài: curl -fsSL https://opencode.ai/v2/install | bash)"
+    lenh   : argv không có --model
+
+VÌ SAO QUAN TRỌNG
+    OpenCode là lựa chọn mặc định nhưng máy dev chưa cài; lần bấm đầu tiên sẽ đi vào nhánh thứ ba.
