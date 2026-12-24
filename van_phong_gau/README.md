@@ -1,6 +1,8 @@
 # Văn phòng gấu (bản thử)
 
 Bản thử (spike) để kiểm chứng: làm được một "văn phòng AI agent" kiểu Bear Office **chủ yếu bằng Python** không.
+
+> **Nhận việc tiếp:** đọc `docs/ban-giao.md` trước. **Cấu hình mô hình cho AIRI:** `docs/cau-hinh-mo-hinh-airi.md`.
 Bear Office có các bé gấu 3D, bấm vào để xem thông tin, giao việc, nhân viên báo cáo, Boss duyệt.
 
 - **Người đọc:** người làm tiếp dự án này.
@@ -8,7 +10,7 @@ Bear Office có các bé gấu 3D, bấm vào để xem thông tin, giao việc,
   - cảnh 3D có bé gấu cử động (một file JS duy nhất là `van_phong/gau.js`);
   - nhân vật và nhiệm vụ lưu SQLite;
   - nhân viên làm việc bằng OpenCode, Claude Code, Claude API hoặc giả lập;
-  - hai cánh cửa trên tường sau: một dẫn tới AIRI, một dẫn tới trò chơi lịch sử "Loạn thế phân tranh".
+  - ba cánh cửa trên tường sau: AIRI, trang tuyển dụng (dự án tuyendung), trò chơi lịch sử "Loạn thế phân tranh".
 - **Ngoài phạm vi:** đăng nhập, Boss tự giao việc bằng Claude.
 
 **Dùng khi** cần thử nhanh giao diện văn phòng agent trên một máy.
@@ -75,7 +77,7 @@ Hoạt ảnh chạy hoàn toàn trong trình duyệt. Python chỉ ra lệnh, kh
 - **Tự sinh hoạt** (công tắc ở thanh trên): gấu rảnh thỉnh thoảng tự vươn vai, uống nước, đi pha cà phê, ra sofa.
 - **Mô hình `.glb`:** chỉ đi lại, nhún, nhảy. Nếu file có animation clip thì `gau.js` chọn clip theo tên (walk, idle, wave…).
 
-### Hai cánh cửa
+### Ba cánh cửa
 
 Bấm vào cửa trên tường sau, hoặc hai nút biểu tượng trên thanh trên: cánh cửa mở ra rồi trang chuyển sang nơi cửa dẫn tới.
 Muốn quay lại văn phòng thì bấm nút Lùi của trình duyệt.
@@ -83,6 +85,9 @@ Muốn quay lại văn phòng thì bấm nút Lùi của trình duyệt.
 - **Cửa AIRI (tím):** dẫn tới `AIRI_URL`, mặc định là AIRI web chính thức https://airi.moeru.ai.
   - Văn phòng không tự phát AIRI web: `apps/stage-web` dùng `createWebHistory()` và không đặt `base`, nên AIRI phải chạy ở gốc tên miền riêng.
   - Muốn dùng bản AIRI của mình thì chạy nó ở cổng khác, rồi đặt `AIRI_URL`.
+- **Cửa Tuyển dụng (xanh dương, giữa):** dẫn tới `TUYENDUNG_URL`, mặc định `http://127.0.0.1:8000/`. Đó là trang tìm công ty của dự án tuyendung (Django + MongoDB, chạy riêng bằng `docker compose up -d` trong thư mục dự án).
+  - Văn phòng tự tìm thư mục `tuyendung` nằm cạnh thư mục airi, chỉ để ghi vào lời gợi ý.
+- **Cửa dẫn tới địa chỉ trên chính máy này** (localhost, 127.x, [::1]): văn phòng hỏi thử trang trước (chờ tối đa 1,5 giây). Trang chưa chạy thì hiện cách bật nó thay vì mở trang lỗi. Địa chỉ trên mạng LAN hay Internet thì không hỏi thử.
 - **Cửa trò chơi lịch sử (nâu):** trò chơi trước đây nằm trong AIRI web (`/game?embed=airi`, nhánh `feat/history-game-web`). Giờ nó đứng riêng sau cửa này và tự phát giọng đọc.
   - Có `GAME_URL`: cửa dẫn tới địa chỉ đó, ví dụ server riêng của vir_pet đang mở công khai qua ngrok.
   - Không có `GAME_URL`: văn phòng nạp gói `lichsu` từ `GAME_DIR` (repo vir_pet), hoặc từ thư mục `vir_pet` nằm cạnh `van_phong_gau`. Bản checkout chính của airi có sẵn thư mục này; worktree thì không. Văn phòng gắn `/game` vào chính tiến trình của mình (một tiến trình, một cổng) và bỏ route `/` mà `dung_server` của vir_pet tự thêm.
@@ -103,6 +108,7 @@ Xem đủ trong `.env.example`. Giá trị sai thì báo lỗi ngay lúc khởi 
 | `THU_MUC_VIEC` | `~/.local/share/van_phong_gau/viec` | thư mục việc của tác tử CLI |
 | `CLAUDE_MODEL`, `CLAUDE_EFFORT` | `claude-opus-5-6`, `medium` | cho Claude API |
 | `AIRI_URL` | `https://airi.moeru.ai` | cửa AIRI dẫn tới đâu (http/https) |
+| `TUYENDUNG_URL` | `http://127.0.0.1:8000/` | cửa Tuyển dụng dẫn tới đâu (http/https) |
 | `GAME_URL` | trống | trò chơi chạy ở nơi khác (http/https hoặc đường dẫn bắt đầu bằng `/`); có thì không nạp vir_pet |
 | `GAME_DIR` | thư mục `vir_pet` cạnh `van_phong_gau` | repo vir_pet để gắn `/game` vào văn phòng; khai sai thì báo lỗi lúc khởi động |
 | `HOST`, `PORT` | `127.0.0.1`, `8080` | chưa có đăng nhập nên mặc định chỉ nghe trên máy mình |
@@ -119,10 +125,12 @@ van_phong/tac_tu.py     NhanVienClaudeCode, NhanVienOpenCode: chạy CLI trong t
 van_phong/bo_tri.py     vị trí bàn, chữ trạng thái, hành động gốc của từng bé gấu (thuần Python, có test)
 van_phong/hinh_gau.py   lớp Gau (Object3D) gửi lệnh cho gau.js
 van_phong/gau.js        bé gấu có khớp và hoạt ảnh (three.js qua "nicegui-scene")
-van_phong/cua.py        cau_hinh_cua, gan_tro_choi, chuan_bi_cua: hai cánh cửa, gắn /game của vir_pet
+van_phong/cua.py        cau_hinh_cua, con_song, gan_tro_choi, chuan_bi_cua: ba cánh cửa, gắn /game của vir_pet
 van_phong/hinh_cua.py   lớp Cua (Object3D) gửi lệnh mở / đóng cho cua.js
 van_phong/cua.js        cánh cửa có bản lề, tấm sáng phía sau
 van_phong/giao_dien.py  NiceGUI: cảnh 3D + bảng Nhân vật / Nhiệm vụ / Lịch sử (không có unittest)
+tools/kiem_giao_dien.py kiểm giao diện bằng Chrome headless qua CDP (công cụ thử tay, xem docstring)
+docs/ban-giao.md        tài liệu bàn giao; docs/cau-hinh-mo-hinh-airi.md: cấu hình mô hình trong AIRI
 tests/                  golden-file: input/testcaseN, expect/testcaseN, runner test_van_phong.py
 ```
 
@@ -132,7 +140,7 @@ tests/                  golden-file: input/testcaseN, expect/testcaseN, runner t
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
-Có 30 testcase, mỗi testcase là một thư mục kèm `mota.txt` mô tả bằng tiếng Việt. Không gọi mạng, không chạy CLI thật:
+Có 33 testcase, mỗi testcase là một thư mục kèm `mota.txt` mô tả bằng tiếng Việt. Không gọi mạng, không chạy CLI thật:
 - client Anthropic được thay bằng client giả, chạy theo `responses.json`;
 - `subprocess.run` được thay bằng tiến trình giả, chạy theo `tien_trinh.json`;
 - vir_pet là bản giả nằm trong `tests/input/testcaseN/airi/vir_pet`, còn `nicegui.app` được thay bằng app giả.
@@ -155,6 +163,7 @@ Cách kiểm: Chrome headless điều khiển qua DevTools Protocol. Script bấ
     - Bấm cửa trò chơi: cánh cửa mở rồi trang sang `/game`, chơi được ván "Nhập môn"; `/` vẫn là văn phòng; repo vir_pet không đổi file nào.
     - Lùi về văn phòng, bấm cửa AIRI: sang `AIRI_URL` (lần kiểm trỏ tới một trang giả trên máy).
     - Không có vir_pet: `/game` trả 404, bấm cửa chỉ hiện gợi ý.
+    - Cửa Tuyển dụng: khi tuyendung chưa chạy thì hiện cách bật kèm thư mục `/media/vunl/craw/tuyendung`; khi có trang giả ở `127.0.0.1:8000` thì cửa mở sang đó.
 - **Chưa kiểm:**
   - **Chưa chạy `claude -p` và `opencode run` thật.** Cả hai chỉ chạy với tiến trình giả trong test.
     - Claude Code: dạng JSON lấy theo output thật của Claude Code 2.1.312 lưu trong AIRI.
