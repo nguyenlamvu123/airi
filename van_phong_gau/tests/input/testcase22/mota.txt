@@ -1,0 +1,22 @@
+testcase22 — OpenCode làm lại sau khi Boss trả lại: dùng lại thư mục việc, đề bài có góp ý
+=========================================================================================
+
+MỤC ĐÍCH
+    Chốt luồng trả lại với nhân viên CLI: lần 2 chạy trong CÙNG thư mục (tệp lần 1 còn đó), đề bài có
+    báo cáo cũ và lý do trả lại, chi phí cộng dồn, báo cáo cuối liệt kê cả tệp cũ lẫn tệp mới.
+
+ĐẦU VÀO
+    nhan_vien = opencode; them SEO; giao "So sánh 3 đối thủ"
+    09:10 lam_viec -> tạo doi_thu.md, text "Bản 1: A, B, C.", cost 0.01
+    09:20 tra_lai lý do "Thiếu nguồn"
+    09:30 lam_viec -> tạo nguon.md, text "Bản 2: thêm nguồn cho A, B, C.", cost 0.02
+    09:40 duyet
+
+KỲ VỌNG
+    lenh.json : lần 2 cùng cwd, tep_truoc = [doi_thu.md, opencode.json]; đề bài lần 2 có "Bản 1: A, B, C."
+                và "Thiếu nguồn"
+    trang_thai: 'hoan_thanh', chi_phi_usd 0.03, báo cáo cuối "...Tệp trong thư mục việc: doi_thu.md, nguon.md"
+
+VÌ SAO QUAN TRỌNG
+    Nhân viên CLI làm việc bằng tệp; làm lại mà mất tệp cũ, hoặc không biết vì sao bị trả lại,
+    thì Boss trả lại mãi.

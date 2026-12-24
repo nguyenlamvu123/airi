@@ -1,0 +1,19 @@
+testcase24 — Hành động của bé gấu theo việc: hai Boss, ưu tiên việc của chính mình
+==================================================================================
+
+MỤC ĐÍCH
+    Chốt trường hanh_dong mới của bo_tri.bo_tri (tên hoạt ảnh gau.js sẽ chạy): đang làm -> go_phim,
+    chờ duyệt -> chong_cam, có việc mới -> vay_tay, rảnh -> nghi, Boss rảnh có báo cáo chờ -> doc_bao_cao.
+
+ĐẦU VÀO
+    nhân vật: #1 Boss A (la_boss), #2 Boss B (la_boss), #3 SEO, #4 IT
+    việc: Boss A có 1 'dang_thuc_hien'; SEO có 1 'cho_duyet'; IT có 1 'moi'; Boss B không có việc
+
+KỲ VỌNG
+    Boss A: x -1.5, y -3, "Đang làm việc", go_phim (việc của mình được ưu tiên hơn việc duyệt)
+    Boss B: x 1.5, y -3, "1 báo cáo chờ duyệt", doc_bao_cao
+    SEO   : (-3, 1), "Chờ Boss duyệt", chong_cam;  IT: (0, 1), "Có việc mới", vay_tay
+
+VÌ SAO QUAN TRỌNG
+    Hoạt ảnh là cách văn phòng cho biết ai đang làm gì mà không cần đọc bảng. Hai Boss làm vị trí x
+    không còn là số nguyên, kiểm luôn nhánh đó.

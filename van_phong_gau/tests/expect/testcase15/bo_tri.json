@@ -14,7 +14,8 @@
       "cho_duyet": 0,
       "hoan_thanh": 0,
       "huy": 0
-    }
+    },
+    "hanh_dong": "nghi"
   },
   {
     "id": 5,
@@ -31,7 +32,8 @@
       "cho_duyet": 0,
       "hoan_thanh": 0,
       "huy": 0
-    }
+    },
+    "hanh_dong": "nghi"
   },
   {
     "id": 7,
@@ -48,7 +50,8 @@
       "cho_duyet": 0,
       "hoan_thanh": 0,
       "huy": 0
-    }
+    },
+    "hanh_dong": "vay_tay"
   },
   {
     "id": 9,
@@ -65,6 +68,7 @@
       "cho_duyet": 0,
       "hoan_thanh": 0,
       "huy": 1
-    }
+    },
+    "hanh_dong": "nghi"
   }
 ]

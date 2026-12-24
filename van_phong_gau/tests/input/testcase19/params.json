@@ -1,0 +1,33 @@
+{
+  "kind": "kich_ban",
+  "nhan_vien": "claudecode",
+  "env": {
+    "TAC_TU_TIMEOUT": "60"
+  },
+  "buoc": [
+    {
+      "t": "2026-12-24T09:00:00",
+      "lam": "them_nhan_vat",
+      "ten": "SEO",
+      "vai_tro": "Nhân viên SEO",
+      "mau": "#f2f2f2",
+      "mo_ta": "Nghiên cứu từ khoá, tối ưu nội dung web."
+    },
+    {
+      "lam": "giao_viec",
+      "nhan_vat_id": 1,
+      "tieu_de": "Viết mô tả sản phẩm",
+      "mo_ta": ""
+    },
+    {
+      "t": "2026-12-24T09:10:00",
+      "lam": "lam_viec",
+      "viec_id": 1
+    },
+    {
+      "t": "2026-12-24T09:20:00",
+      "lam": "lam_viec",
+      "viec_id": 1
+    }
+  ]
+}

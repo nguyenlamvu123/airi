@@ -1,0 +1,24 @@
+testcase20 — OpenCode làm việc: cấu hình quyền, đọc NDJSON, báo cáo là lượt trả lời cuối
+=======================================================================================
+
+MỤC ĐÍCH
+    Chốt NhanVienOpenCode.lam: ghi opencode.json (cấm shell, cấm thư mục ngoài, cấm đọc .env) vào thư mục
+    việc, chạy `opencode run --format json --model ... <đề bài>`, đọc từng dòng JSON: báo cáo = các text
+    của message cuối, chi phí = tổng part.cost của step_finish, bỏ qua dòng không phải JSON.
+
+ĐẦU VÀO
+    nhan_vien = opencode, env OPENCODE_MODEL=anthropic/claude-opus-5-6; them SEO; giao "Kiểm tra tốc độ trang"
+    tien_trinh: tạo bao_cao_seo.md; NDJSON gồm message 1 ("Để tôi xem thư mục.") + tool_use + step_finish 0.004,
+                message 2 (hai đoạn text) + step_finish 0.006, và một dòng chữ thường không phải JSON
+
+KỲ VỌNG
+    lenh.json : argv ["opencode","run","--format","json","--model","anthropic/claude-opus-5-6", đề bài];
+                stdin devnull; cau_hinh = opencode.json với permissions V2 (allow * rồi deny shell,
+                external_directory, đọc *.env)
+    trang_thai: báo cáo = 2 đoạn của message 2 + "Tệp trong thư mục việc: bao_cao_seo.md" (không liệt kê
+                opencode.json); chi_phi_usd 0.01; mo_hinh "opencode:anthropic/claude-opus-5-6"
+
+VÌ SAO QUAN TRỌNG
+    Mặc định của OpenCode V2 cho phép mọi thứ, kể cả shell và thư mục ngoài dự án. Định dạng sự kiện lấy từ
+    mã nguồn V2 (packages/cli/src/run/noninteractive.ts) vì máy dev chưa cài opencode; testcase này chốt
+    cách đọc để khi chạy thật mà lệch thì biết ngay chỗ lệch.

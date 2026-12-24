@@ -14,7 +14,8 @@
       "cho_duyet": 0,
       "hoan_thanh": 0,
       "huy": 0
-    }
+    },
+    "hanh_dong": "doc_bao_cao"
   },
   {
     "id": 2,
@@ -31,7 +32,8 @@
       "cho_duyet": 1,
       "hoan_thanh": 0,
       "huy": 0
-    }
+    },
+    "hanh_dong": "go_phim"
   },
   {
     "id": 3,
@@ -48,6 +50,7 @@
       "cho_duyet": 1,
       "hoan_thanh": 1,
       "huy": 0
-    }
+    },
+    "hanh_dong": "chong_cam"
   }
 ]

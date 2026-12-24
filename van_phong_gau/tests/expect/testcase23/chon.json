@@ -1,0 +1,33 @@
+[
+  {
+    "ten": "opencode",
+    "model": null,
+    "timeout": 900
+  },
+  {
+    "ten": "claudecode",
+    "model": null,
+    "max_usd": 1.0,
+    "timeout": 900
+  },
+  {
+    "ten": "claudecode",
+    "model": "opus",
+    "max_usd": 0.5,
+    "timeout": 300
+  },
+  {
+    "ten": "opencode",
+    "model": "anthropic/claude-sonnet-5-6",
+    "timeout": 900
+  },
+  {
+    "loi": "CLAUDE_CODE_MAX_USD phải là số dương, nhận 'không'"
+  },
+  {
+    "loi": "CLAUDE_CODE_MAX_USD phải là số dương, nhận '0'"
+  },
+  {
+    "loi": "TAC_TU_TIMEOUT phải là số giây nguyên dương, nhận '-5'"
+  }
+]

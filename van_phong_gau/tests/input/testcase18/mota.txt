@@ -1,0 +1,22 @@
+testcase18 — Claude Code báo lỗi, in rác, rồi làm được nhưng bị từ chối một quyền
+===================================================================================
+
+MỤC ĐÍCH
+    Chốt ba nhánh đọc kết quả của NhanVienClaudeCode: JSON is_error, stdout không phải JSON,
+    và permission_denials (vẫn nhận báo cáo nhưng ghi chú công cụ bị từ chối).
+
+ĐẦU VÀO
+    nhan_vien = claudecode; them SEO; giao "Kiểm tra thẻ meta"
+    lam_viec #1 -> JSON is_error=true, subtype "error_max_budget_usd", mã thoát 1
+    lam_viec #1 -> stdout "Error: Invalid API key · Please run /login" (không phải JSON), mã thoát 1, stderr trống
+    lam_viec #1 -> success, cost 0.02, permission_denials [WebFetch]
+
+KỲ VỌNG
+    ket_qua   : lỗi "Claude Code báo lỗi khi làm việc #1 (error_max_budget_usd); việc vẫn ở 'Đang thực hiện'";
+                lỗi "Claude Code không trả JSON cho việc #1 (mã thoát 1): Error: Invalid API key · Please run /login";
+                lần 3 việc 'cho_duyet', báo cáo có dòng "[Claude Code bị từ chối quyền: WebFetch]"
+    trang_thai: lịch sử chỉ 1 lần bắt đầu (lần 2, 3 không bắt đầu lại); chi_phi_usd 0.02
+
+VÌ SAO QUAN TRỌNG
+    Hết hạn mức --max-budget-usd hay chưa đăng nhập là lỗi hay gặp nhất; người dùng cần đọc được lý do
+    trên giao diện. Quyền bị từ chối thường làm báo cáo thiếu dữ liệu, Boss phải biết trước khi duyệt.

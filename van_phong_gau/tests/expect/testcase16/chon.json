@@ -1,9 +1,13 @@
 [
   {
-    "ten": "gia_lap"
+    "ten": "opencode",
+    "model": null,
+    "timeout": 900
   },
   {
-    "ten": "gia_lap"
+    "ten": "opencode",
+    "model": null,
+    "timeout": 900
   },
   {
     "ten": "claude",
@@ -21,7 +25,7 @@
     "effort": "medium"
   },
   {
-    "loi": "NHAN_VIEN lạ 'robot' (hợp lệ: gia_lap, claude)"
+    "loi": "NHAN_VIEN lạ 'robot' (hợp lệ: opencode, claudecode, claude, gia_lap)"
   },
   {
     "loi": "CLAUDE_EFFORT lạ 'siêu' (hợp lệ: low, medium, high, xhigh, max)"

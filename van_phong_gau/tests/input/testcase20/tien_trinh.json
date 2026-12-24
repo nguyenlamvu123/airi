@@ -1,0 +1,98 @@
+[
+  {
+    "tao_tep": {
+      "bao_cao_seo.md": "# Tốc độ\nTrang chủ 2,1 giây\n"
+    },
+    "stdout_dong": [
+      {
+        "type": "step_start",
+        "timestamp": 1766545800000,
+        "sessionID": "ses_gia",
+        "part": {
+          "type": "step-start"
+        }
+      },
+      {
+        "type": "text",
+        "timestamp": 1766545800000,
+        "sessionID": "ses_gia",
+        "part": {
+          "type": "text",
+          "messageID": "msg_1",
+          "text": "Để tôi xem thư mục."
+        }
+      },
+      {
+        "type": "tool_use",
+        "timestamp": 1766545800000,
+        "sessionID": "ses_gia",
+        "part": {
+          "type": "tool",
+          "tool": "glob",
+          "state": {
+            "status": "completed",
+            "input": {},
+            "output": "bao_cao_seo.md"
+          }
+        }
+      },
+      {
+        "type": "step_finish",
+        "timestamp": 1766545800000,
+        "sessionID": "ses_gia",
+        "part": {
+          "type": "step-finish",
+          "reason": "stop",
+          "cost": 0.004,
+          "tokens": {
+            "input": 900,
+            "output": 200
+          }
+        }
+      },
+      {
+        "type": "step_start",
+        "timestamp": 1766545800000,
+        "sessionID": "ses_gia",
+        "part": {
+          "type": "step-start"
+        }
+      },
+      {
+        "type": "text",
+        "timestamp": 1766545800000,
+        "sessionID": "ses_gia",
+        "part": {
+          "type": "text",
+          "messageID": "msg_2",
+          "text": "Đã kiểm tra 3 trang."
+        }
+      },
+      {
+        "type": "text",
+        "timestamp": 1766545800000,
+        "sessionID": "ses_gia",
+        "part": {
+          "type": "text",
+          "messageID": "msg_2",
+          "text": "Đề xuất: nén ảnh banner."
+        }
+      },
+      {
+        "type": "step_finish",
+        "timestamp": 1766545800000,
+        "sessionID": "ses_gia",
+        "part": {
+          "type": "step-finish",
+          "reason": "stop",
+          "cost": 0.006,
+          "tokens": {
+            "input": 900,
+            "output": 200
+          }
+        }
+      },
+      "~ dòng chữ thường, không phải JSON"
+    ]
+  }
+]

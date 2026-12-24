@@ -1,0 +1,64 @@
+[
+  {
+    "tao_tep": {
+      "doi_thu.md": "A, B, C\n"
+    },
+    "stdout_dong": [
+      {
+        "type": "text",
+        "timestamp": 1766545800000,
+        "sessionID": "ses_gia",
+        "part": {
+          "type": "text",
+          "messageID": "msg_1",
+          "text": "Bản 1: A, B, C."
+        }
+      },
+      {
+        "type": "step_finish",
+        "timestamp": 1766545800000,
+        "sessionID": "ses_gia",
+        "part": {
+          "type": "step-finish",
+          "reason": "stop",
+          "cost": 0.01,
+          "tokens": {
+            "input": 900,
+            "output": 200
+          }
+        }
+      }
+    ]
+  },
+  {
+    "tao_tep": {
+      "nguon.md": "nguồn\n"
+    },
+    "stdout_dong": [
+      {
+        "type": "text",
+        "timestamp": 1766545800000,
+        "sessionID": "ses_gia",
+        "part": {
+          "type": "text",
+          "messageID": "msg_9",
+          "text": "Bản 2: thêm nguồn cho A, B, C."
+        }
+      },
+      {
+        "type": "step_finish",
+        "timestamp": 1766545800000,
+        "sessionID": "ses_gia",
+        "part": {
+          "type": "step-finish",
+          "reason": "stop",
+          "cost": 0.02,
+          "tokens": {
+            "input": 900,
+            "output": 200
+          }
+        }
+      }
+    ]
+  }
+]

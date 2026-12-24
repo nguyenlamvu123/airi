@@ -1,0 +1,56 @@
+[
+  {
+    "argv": [
+      "claude",
+      "-p",
+      "--output-format",
+      "json",
+      "--permission-mode",
+      "acceptEdits",
+      "--tools",
+      "Read,Glob,Grep,Write,Edit,WebSearch,WebFetch",
+      "--allowedTools",
+      "WebSearch,WebFetch",
+      "--strict-mcp-config",
+      "--disable-slash-commands",
+      "--settings",
+      "{\"disableAllHooks\": true, \"permissions\": {\"deny\": [\"Read(**/.env)\", \"Read(**/.env.*)\"]}}",
+      "--no-session-persistence",
+      "--max-budget-usd",
+      "1"
+    ],
+    "cwd": "viec/T261224-0001",
+    "input": "Bạn là SEO, Nhân viên SEO trong một văn phòng nhỏ. Nghiên cứu từ khoá, tối ưu nội dung web.\n\nNhiệm vụ: Viết mô tả sản phẩm\n\nThư mục hiện tại dành riêng cho việc này: tệp kết quả (nếu có) lưu ở đây, không đọc hay sửa gì ngoài thư mục này.\nCâu trả lời cuối cùng của bạn là báo cáo ngắn bằng tiếng Việt để Boss duyệt: đã làm gì, kết quả, việc còn lại. Không bịa số liệu; thiếu thông tin thì nói rõ cần gì.",
+    "stdin": null,
+    "timeout": 60,
+    "tep_truoc": [],
+    "cau_hinh": null
+  },
+  {
+    "argv": [
+      "claude",
+      "-p",
+      "--output-format",
+      "json",
+      "--permission-mode",
+      "acceptEdits",
+      "--tools",
+      "Read,Glob,Grep,Write,Edit,WebSearch,WebFetch",
+      "--allowedTools",
+      "WebSearch,WebFetch",
+      "--strict-mcp-config",
+      "--disable-slash-commands",
+      "--settings",
+      "{\"disableAllHooks\": true, \"permissions\": {\"deny\": [\"Read(**/.env)\", \"Read(**/.env.*)\"]}}",
+      "--no-session-persistence",
+      "--max-budget-usd",
+      "1"
+    ],
+    "cwd": "viec/T261224-0001",
+    "input": "Bạn là SEO, Nhân viên SEO trong một văn phòng nhỏ. Nghiên cứu từ khoá, tối ưu nội dung web.\n\nNhiệm vụ: Viết mô tả sản phẩm\n\nThư mục hiện tại dành riêng cho việc này: tệp kết quả (nếu có) lưu ở đây, không đọc hay sửa gì ngoài thư mục này.\nCâu trả lời cuối cùng của bạn là báo cáo ngắn bằng tiếng Việt để Boss duyệt: đã làm gì, kết quả, việc còn lại. Không bịa số liệu; thiếu thông tin thì nói rõ cần gì.",
+    "stdin": null,
+    "timeout": 60,
+    "tep_truoc": [],
+    "cau_hinh": null
+  }
+]
