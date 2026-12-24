@@ -1,0 +1,15 @@
+testcase30 — Có GAME_URL thì không nạp vir_pet cạnh bên
+======================================================
+
+MỤC ĐÍCH
+    Chốt chuan_bi_cua khi trò chơi chạy ở nơi khác (GAME_URL): không import, không đăng ký route nào.
+
+ĐẦU VÀO
+    vir_pet GIẢ (bản ghi lời gọi) cạnh bên; env GAME_URL=https://example.com/game
+
+KỲ VỌNG
+    cua.json: tro_choi {kieu url, url https://example.com/game}; routes.json chỉ "/" văn phòng; dung_server.json []
+
+VÌ SAO QUAN TRỌNG
+    Nếu trò chơi vẫn chạy công khai bằng server riêng của vir_pet (ngrok), văn phòng chỉ cần trỏ cửa tới đó;
+    gắn thêm một bản trong văn phòng là chạy hai bản trò chơi.
