@@ -1,0 +1,25 @@
+{
+  "kind": "con_song",
+  "url": [
+    "http://127.0.0.1:8000/",
+    "http://127.0.0.1:8000/khong-co/",
+    "http://127.0.0.1:8001/",
+    "http://localhost:5173/"
+  ],
+  "kich_ban": [
+    {
+      "status": 200
+    },
+    {
+      "raise": "HTTPError",
+      "code": 404
+    },
+    {
+      "raise": "URLError",
+      "ly_do": "[Errno 111] Connection refused"
+    },
+    {
+      "raise": "TimeoutError"
+    }
+  ]
+}

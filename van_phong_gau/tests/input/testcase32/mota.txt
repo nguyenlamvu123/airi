@@ -1,0 +1,17 @@
+testcase32 — Kiểm trang có đang chạy trước khi mở cửa (con_song)
+==================================================================
+
+MỤC ĐÍCH
+    Chốt cua.con_song(url): máy chủ trả bất kỳ mã HTTP nào (kể cả 404) là đang chạy; bị từ chối kết nối
+    hay quá giờ là chưa chạy. Mỗi lần mở chờ tối đa 1,5 giây.
+
+ĐẦU VÀO
+    4 url trên máy này, urllib.request.urlopen GIẢ lần lượt: trả 200; HTTPError 404; URLError
+    "[Errno 111] Connection refused"; TimeoutError
+
+KỲ VỌNG
+    con_song.json = [true, true, false, false]; mo_url.json: đúng 4 url, timeout 1.5 mỗi lần
+
+VÌ SAO QUAN TRỌNG
+    Trang Django trả 404 hay 302 vẫn là "đang chạy"; coi nhầm là tắt thì cửa không bao giờ mở. Không có timeout
+    thì bấm cửa khi máy chủ treo sẽ làm treo luôn nút bấm.

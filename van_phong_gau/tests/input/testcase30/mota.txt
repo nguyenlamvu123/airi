@@ -13,3 +13,6 @@ KỲ VỌNG
 VÌ SAO QUAN TRỌNG
     Nếu trò chơi vẫn chạy công khai bằng server riêng của vir_pet (ngrok), văn phòng chỉ cần trỏ cửa tới đó;
     gắn thêm một bản trong văn phòng là chạy hai bản trò chơi.
+
+SỬA 24/12/2026 (cửa thứ ba)
+    cua.json có thêm cửa tuyen_dung mặc định; chuan_bi_cua không gắn route nào cho cửa này.
