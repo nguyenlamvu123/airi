@@ -1,0 +1,64 @@
+{
+  "kind": "kich_ban",
+  "buoc": [
+    {
+      "t": "2026-12-24T09:00:00",
+      "lam": "them_nhan_vat",
+      "ten": "  ",
+      "vai_tro": "x"
+    },
+    {
+      "lam": "them_nhan_vat",
+      "ten": "  SEO  ",
+      "vai_tro": "Nhân viên SEO",
+      "mau": "#FFFFFF"
+    },
+    {
+      "lam": "them_nhan_vat",
+      "ten": "seo",
+      "vai_tro": "x"
+    },
+    {
+      "lam": "them_nhan_vat",
+      "ten": "Social",
+      "vai_tro": "Mạng xã hội",
+      "mau": "vàng"
+    },
+    {
+      "lam": "giao_viec",
+      "nhan_vat_id": 1,
+      "tieu_de": "   "
+    },
+    {
+      "lam": "giao_viec",
+      "nhan_vat_id": 1,
+      "tieu_de": "Tối ưu trang chủ"
+    },
+    {
+      "lam": "bat_dau",
+      "viec_id": 1
+    },
+    {
+      "lam": "bao_cao",
+      "viec_id": 1,
+      "noi_dung": "  "
+    },
+    {
+      "lam": "bao_cao",
+      "viec_id": 1,
+      "noi_dung": "Đã tối ưu thẻ title",
+      "chi_phi_usd": -1
+    },
+    {
+      "t": "2026-12-24T09:15:00",
+      "lam": "bao_cao",
+      "viec_id": 1,
+      "noi_dung": "Đã tối ưu thẻ title"
+    },
+    {
+      "lam": "tra_lai",
+      "viec_id": 1,
+      "ly_do": ""
+    }
+  ]
+}

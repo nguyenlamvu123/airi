@@ -1,0 +1,93 @@
+[
+  {
+    "lam": "them_nhan_vat",
+    "loi": "tên nhân vật không được trống"
+  },
+  {
+    "lam": "them_nhan_vat",
+    "tra_ve": {
+      "id": 1,
+      "ten": "SEO",
+      "vai_tro": "Nhân viên SEO",
+      "mau": "#ffffff",
+      "mo_ta": "",
+      "la_boss": false,
+      "tao_luc": "2026-12-24T09:00:00"
+    }
+  },
+  {
+    "lam": "them_nhan_vat",
+    "loi": "đã có nhân vật tên 'SEO'"
+  },
+  {
+    "lam": "them_nhan_vat",
+    "loi": "màu phải dạng #rrggbb, nhận 'vàng'"
+  },
+  {
+    "lam": "giao_viec",
+    "loi": "tiêu đề việc không được trống"
+  },
+  {
+    "lam": "giao_viec",
+    "tra_ve": {
+      "id": 1,
+      "ma": "T261224-0001",
+      "nhan_vat_id": 1,
+      "ten_nhan_vat": "SEO",
+      "tieu_de": "Tối ưu trang chủ",
+      "mo_ta": "",
+      "trang_thai": "moi",
+      "bao_cao": null,
+      "chi_phi_usd": null,
+      "mo_hinh": null,
+      "tao_luc": "2026-12-24T09:00:00",
+      "cap_nhat_luc": "2026-12-24T09:00:00"
+    }
+  },
+  {
+    "lam": "bat_dau",
+    "tra_ve": {
+      "id": 1,
+      "ma": "T261224-0001",
+      "nhan_vat_id": 1,
+      "ten_nhan_vat": "SEO",
+      "tieu_de": "Tối ưu trang chủ",
+      "mo_ta": "",
+      "trang_thai": "dang_thuc_hien",
+      "bao_cao": null,
+      "chi_phi_usd": null,
+      "mo_hinh": null,
+      "tao_luc": "2026-12-24T09:00:00",
+      "cap_nhat_luc": "2026-12-24T09:00:00"
+    }
+  },
+  {
+    "lam": "bao_cao",
+    "loi": "nội dung báo cáo không được trống"
+  },
+  {
+    "lam": "bao_cao",
+    "loi": "chi phí không được âm"
+  },
+  {
+    "lam": "bao_cao",
+    "tra_ve": {
+      "id": 1,
+      "ma": "T261224-0001",
+      "nhan_vat_id": 1,
+      "ten_nhan_vat": "SEO",
+      "tieu_de": "Tối ưu trang chủ",
+      "mo_ta": "",
+      "trang_thai": "cho_duyet",
+      "bao_cao": "Đã tối ưu thẻ title",
+      "chi_phi_usd": null,
+      "mo_hinh": null,
+      "tao_luc": "2026-12-24T09:00:00",
+      "cap_nhat_luc": "2026-12-24T09:15:00"
+    }
+  },
+  {
+    "lam": "tra_lai",
+    "loi": "trả lại phải có lý do"
+  }
+]

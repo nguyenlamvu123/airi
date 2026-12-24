@@ -1,0 +1,29 @@
+{
+  "kind": "chon_nhan_vien",
+  "env": [
+    {},
+    {
+      "NHAN_VIEN": ""
+    },
+    {
+      "NHAN_VIEN": "claude"
+    },
+    {
+      "NHAN_VIEN": " Claude ",
+      "CLAUDE_MODEL": "claude-sonnet-5-6",
+      "CLAUDE_EFFORT": "low"
+    },
+    {
+      "NHAN_VIEN": "claude",
+      "CLAUDE_MODEL": "",
+      "CLAUDE_EFFORT": ""
+    },
+    {
+      "NHAN_VIEN": "robot"
+    },
+    {
+      "NHAN_VIEN": "claude",
+      "CLAUDE_EFFORT": "siêu"
+    }
+  ]
+}

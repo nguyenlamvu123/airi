@@ -1,0 +1,23 @@
+testcase6 — Kiểm tra đầu vào: tên trống/trùng, màu sai, tiêu đề trống, báo cáo trống, chi phí âm
+=============================================================================================
+
+MỤC ĐÍCH
+    Chốt các ràng buộc đầu vào của VanPhong trước khi ghi xuống SQLite.
+
+ĐẦU VÀO
+    them_nhan_vat "  "                        -> lỗi tên trống
+    them_nhan_vat "  SEO  " màu "#FFFFFF"     -> được; tên cắt khoảng trắng, màu viết thường
+    them_nhan_vat "seo"                       -> lỗi trùng tên (không phân biệt hoa thường)
+    them_nhan_vat "Social" màu "vàng"         -> lỗi màu
+    giao_viec tiêu đề "   "                   -> lỗi; giao_viec "Tối ưu trang chủ" -> được; bat_dau
+    bao_cao nội dung "  "                     -> lỗi; bao_cao chi phí -1 -> lỗi
+    bao_cao "Đã tối ưu thẻ title" (không chi phí) -> được, chi_phi_usd null
+    tra_lai lý do ""                          -> lỗi
+
+KỲ VỌNG
+    ket_qua   : 6 lỗi có thông điệp tiếng Việt, 4 bước thành công
+    trang_thai: 1 nhân vật SEO (#ffffff), việc #1 'cho_duyet', chi_phi_usd null
+
+VÌ SAO QUAN TRỌNG
+    Form trên giao diện gửi thẳng chữ người dùng gõ. Trùng tên làm cảnh 3D có hai bé gấu
+    cùng nhãn; màu sai làm three.js vẽ đen; chi phí âm làm sai tổng tiền.

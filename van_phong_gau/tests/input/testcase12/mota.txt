@@ -1,0 +1,19 @@
+testcase12 — Mất mạng khi gọi Claude, bấm làm lại thì thành công
+================================================================
+
+MỤC ĐÍCH
+    Chốt NhanVienClaude khi SDK ném APIConnectionError: đổi thành LoiVanPhong dễ đọc,
+    việc ở lại Đang thực hiện; lần lam_viec sau không bắt đầu lại lần nữa.
+
+ĐẦU VÀO
+    nhan_vien = claude; them SEO; giao "Kiểm tra tốc độ trang"
+    09:10 lam_viec #1 -> responses[0] ném APIConnectionError "mạng giả lập bị đứt"
+    09:20 lam_viec #1 -> responses[1] thành công, usage 200 / 100
+
+KỲ VỌNG
+    ket_qua   : lỗi "lỗi gọi Claude cho việc #1: APIConnectionError: mạng giả lập bị đứt", rồi việc 'cho_duyet'
+    trang_thai: chi_phi_usd 0.0028; lịch sử 3 dòng (giao, bắt đầu 09:10, báo cáo 09:20), không có bắt đầu lần 2
+    goi.json  : 2 lời gọi giống hệt nhau
+
+VÌ SAO QUAN TRỌNG
+    Lỗi mạng không được làm treo giao diện hay làm hỏng trạng thái; người dùng chỉ cần bấm lại.

@@ -1,0 +1,93 @@
+[
+  {
+    "lam": "them_nhan_vat",
+    "tra_ve": {
+      "id": 1,
+      "ten": "Content",
+      "vai_tro": "Viết nội dung",
+      "mau": "#9e9e9e",
+      "mo_ta": "",
+      "la_boss": false,
+      "tao_luc": "2026-12-24T09:00:00"
+    }
+  },
+  {
+    "lam": "giao_viec",
+    "tra_ve": {
+      "id": 1,
+      "ma": "T261224-0001",
+      "nhan_vat_id": 1,
+      "ten_nhan_vat": "Content",
+      "tieu_de": "Bài blog",
+      "mo_ta": "",
+      "trang_thai": "moi",
+      "bao_cao": null,
+      "chi_phi_usd": null,
+      "mo_hinh": null,
+      "tao_luc": "2026-12-24T09:00:00",
+      "cap_nhat_luc": "2026-12-24T09:00:00"
+    }
+  },
+  {
+    "lam": "bat_dau",
+    "tra_ve": {
+      "id": 1,
+      "ma": "T261224-0001",
+      "nhan_vat_id": 1,
+      "ten_nhan_vat": "Content",
+      "tieu_de": "Bài blog",
+      "mo_ta": "",
+      "trang_thai": "dang_thuc_hien",
+      "bao_cao": null,
+      "chi_phi_usd": null,
+      "mo_hinh": null,
+      "tao_luc": "2026-12-24T09:00:00",
+      "cap_nhat_luc": "2026-12-24T09:00:00"
+    }
+  },
+  {
+    "lam": "xoa_nhan_vat",
+    "loi": "không thể xoá Content: còn 1 việc chưa kết thúc (#1)"
+  },
+  {
+    "lam": "huy",
+    "tra_ve": {
+      "id": 1,
+      "ma": "T261224-0001",
+      "nhan_vat_id": 1,
+      "ten_nhan_vat": "Content",
+      "tieu_de": "Bài blog",
+      "mo_ta": "",
+      "trang_thai": "huy",
+      "bao_cao": null,
+      "chi_phi_usd": null,
+      "mo_hinh": null,
+      "tao_luc": "2026-12-24T09:00:00",
+      "cap_nhat_luc": "2026-12-24T09:20:00"
+    }
+  },
+  {
+    "lam": "xoa_nhan_vat",
+    "tra_ve": null
+  },
+  {
+    "lam": "xoa_nhan_vat",
+    "loi": "không có nhân vật #1"
+  },
+  {
+    "lam": "giao_viec",
+    "loi": "không có nhân vật #1"
+  },
+  {
+    "lam": "them_nhan_vat",
+    "tra_ve": {
+      "id": 2,
+      "ten": "Content",
+      "vai_tro": "Viết nội dung",
+      "mau": "#9e9e9e",
+      "mo_ta": "",
+      "la_boss": false,
+      "tao_luc": "2026-12-24T09:30:00"
+    }
+  }
+]

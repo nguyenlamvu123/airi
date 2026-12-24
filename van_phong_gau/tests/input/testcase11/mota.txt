@@ -1,0 +1,18 @@
+testcase11 — Claude từ chối (stop_reason refusal): việc giữ nguyên Đang thực hiện
+===================================================================================
+
+MỤC ĐÍCH
+    Chốt nhánh refusal của NhanVienClaude: không coi phản hồi từ chối là báo cáo,
+    báo lỗi có category, việc không chuyển sang Chờ duyệt.
+
+ĐẦU VÀO
+    nhan_vien = claude; them SEO; giao "Việc thử từ chối"; lam_viec #1
+    responses.json: HTTP 200, stop_reason "refusal", stop_details.category "gia_lap"
+    (category giả, chỉ để kiểm chuyện chuyền chữ, không phải danh mục thật của API)
+
+KỲ VỌNG
+    ket_qua   : lỗi "Claude từ chối việc #1 (category=gia_lap); việc vẫn ở 'Đang thực hiện'"
+    trang_thai: việc 'dang_thuc_hien', bao_cao null, chi_phi_usd null; lịch sử 2 dòng (giao, bắt đầu)
+
+VÌ SAO QUAN TRỌNG
+    Từ chối trả HTTP 200 nên rất dễ bị ghi nhầm thành báo cáo rỗng rồi Boss bấm duyệt.

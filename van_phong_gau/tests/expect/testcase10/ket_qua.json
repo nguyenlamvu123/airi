@@ -1,0 +1,48 @@
+[
+  {
+    "lam": "them_nhan_vat",
+    "tra_ve": {
+      "id": 1,
+      "ten": "SEO",
+      "vai_tro": "Nhân viên SEO",
+      "mau": "#f2f2f2",
+      "mo_ta": "Nghiên cứu từ khoá, tối ưu nội dung web.",
+      "la_boss": false,
+      "tao_luc": "2026-12-24T09:00:00"
+    }
+  },
+  {
+    "lam": "giao_viec",
+    "tra_ve": {
+      "id": 1,
+      "ma": "T261224-0001",
+      "nhan_vat_id": 1,
+      "ten_nhan_vat": "SEO",
+      "tieu_de": "Đề xuất 5 từ khoá cho trang tuyển dụng",
+      "mo_ta": "Thị trường Việt Nam",
+      "trang_thai": "moi",
+      "bao_cao": null,
+      "chi_phi_usd": null,
+      "mo_hinh": null,
+      "tao_luc": "2026-12-24T09:00:00",
+      "cap_nhat_luc": "2026-12-24T09:00:00"
+    }
+  },
+  {
+    "lam": "lam_viec",
+    "tra_ve": {
+      "id": 1,
+      "ma": "T261224-0001",
+      "nhan_vat_id": 1,
+      "ten_nhan_vat": "SEO",
+      "tieu_de": "Đề xuất 5 từ khoá cho trang tuyển dụng",
+      "mo_ta": "Thị trường Việt Nam",
+      "trang_thai": "cho_duyet",
+      "bao_cao": "1. việc làm IT\n2. tuyển dụng lập trình viên\n3. việc làm Hà Nội\n4. việc làm part-time\n5. tuyển dụng nhanh",
+      "chi_phi_usd": 0.014,
+      "mo_hinh": "claude-opus-5-6",
+      "tao_luc": "2026-12-24T09:00:00",
+      "cap_nhat_luc": "2026-12-24T09:10:00"
+    }
+  }
+]

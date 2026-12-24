@@ -1,0 +1,19 @@
+testcase3 — Boss trả lại báo cáo, nhân viên làm lại, chi phí cộng dồn
+======================================================================
+
+MỤC ĐÍCH
+    Chốt nhánh tra_lai: Chờ duyệt → Đang thực hiện kèm lý do, rồi báo cáo lần 2 và duyệt.
+
+ĐẦU VÀO
+    Social (Mạng xã hội, #f5c518); giao "Lên lịch đăng bài tuần 52"; bat_dau;
+    bao_cao "Lịch 5 bài" 0.01 USD; tra_lai lý do "Thiếu bài cho thứ Bảy";
+    bao_cao "Lịch 6 bài, thêm thứ Bảy" 0.005 USD; duyet. Mỗi bước cách nhau 10 phút.
+
+KỲ VỌNG
+    trang_thai: việc 'hoan_thanh', bao_cao là bản lần 2, chi_phi_usd 0.015 (cộng dồn 2 lần);
+                lich_su 6 dòng, dòng cho_duyet→dang_thuc_hien có ghi_chu "Thiếu bài cho thứ Bảy"
+
+VÌ SAO QUAN TRỌNG
+    Ảnh gốc có thẻ "Boss duyệt". Duyệt mà không trả lại được thì Boss chỉ còn cách huỷ.
+    Chi phí phải cộng dồn, nếu ghi đè thì mất tiền của lần gọi Claude đầu.
+    Lý do trả lại nằm trong lich_su để nhân viên Claude đọc khi làm lại (testcase13).

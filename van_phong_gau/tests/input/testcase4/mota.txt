@@ -1,0 +1,22 @@
+testcase4 — Chuyển trạng thái sai thứ tự và id không tồn tại đều bị từ chối
+==========================================================================
+
+MỤC ĐÍCH
+    Chốt bảng chuyển trạng thái: chỉ đi đúng mũi tên, mọi bước sai báo lỗi tiếng Việt
+    nói rõ việc đang ở đâu và cần ở trạng thái nào.
+
+ĐẦU VÀO
+    them_nhan_vat IT; giao_viec "Cài máy in" (việc #1 ở 'Nhiệm vụ mới')
+    duyet #1, bao_cao #1, tra_lai #1       -> sai (cần 'Chờ duyệt' / 'Đang thực hiện')
+    huy #1 lúc 09:30                       -> được
+    bat_dau #1, huy #1                     -> sai (việc đã huỷ)
+    giao_viec cho nhân vật #99, bat_dau #42 -> không tồn tại
+
+KỲ VỌNG
+    ket_qua: 3 bước thành công trả bản ghi; 7 bước còn lại có khoá "loi", ví dụ
+    "việc #1 đang 'Nhiệm vụ mới', không thể duyệt (cần 'Chờ duyệt')",
+    "không có nhân vật #99", "không có việc #42"
+
+VÌ SAO QUAN TRỌNG
+    Giao diện có nút cho từng trạng thái nhưng hai tab trình duyệt có thể bấm chồng lên nhau
+    (một tab đã huỷ, tab kia vẫn bấm Duyệt). Ràng buộc phải nằm ở tầng dữ liệu, không chỉ ở nút.

@@ -1,0 +1,19 @@
+testcase1 — Tạo dữ liệu mẫu (2 bé gấu) và gọi lại không nhân đôi
+=====================================================================
+
+MỤC ĐÍCH
+    Chốt VanPhong.tao_mau: DB trống thì tạo đúng 2 nhân vật mẫu (Boss + SEO),
+    DB đã có nhân vật thì không tạo thêm.
+
+ĐẦU VÀO
+    DB trống, đồng hồ giả 2026-12-24T08:00:00
+    buoc = tao_mau, rồi tao_mau lần nữa
+
+KỲ VỌNG
+    ket_qua   : lần 1 trả danh sách 2 nhân vật vừa tạo (Boss la_boss=true, màu nâu #6b4423;
+                SEO la_boss=false, màu trắng #f2f2f2); lần 2 trả danh sách rỗng
+    trang_thai: đúng 2 nhân vật, chưa có việc, chưa có lịch sử
+
+VÌ SAO QUAN TRỌNG
+    chay.py gọi tao_mau mỗi lần khởi động. Nếu nó không kiểm tra DB đã có người,
+    mỗi lần bật lại server sẽ thêm 2 bé gấu trùng tên.

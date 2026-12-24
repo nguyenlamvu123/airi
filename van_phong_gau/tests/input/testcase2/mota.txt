@@ -1,0 +1,23 @@
+testcase2 — Một việc đi trọn vòng: giao → làm → báo cáo → Boss duyệt
+=======================================================================
+
+MỤC ĐÍCH
+    Chốt đường đi chuẩn của một nhiệm vụ qua 4 trạng thái
+    Nhiệm vụ mới → Đang thực hiện → Chờ duyệt → Hoàn thành.
+
+ĐẦU VÀO
+    09:00 them_nhan_vat Content (Viết nội dung, #9e9e9e)
+    09:05 giao_viec cho #1 "Viết bài giới thiệu sản phẩm", mô tả "Khoảng 300 chữ"
+    09:10 bat_dau #1
+    10:00 bao_cao #1 "Đã viết xong bản nháp 310 chữ.", chi phí 0.0123 USD, mô hình claude-opus-5-6
+    10:30 duyet #1
+
+KỲ VỌNG
+    ket_qua   : mỗi bước trả bản ghi việc sau bước đó; mã việc T261224-0001 (ngày tạo + id)
+    trang_thai: việc #1 'hoan_thanh', giữ báo cáo, chi_phi_usd 0.0123, mo_hinh claude-opus-5-6,
+                cap_nhat_luc 10:30; lich_su 4 dòng (null→moi 09:05, moi→dang_thuc_hien 09:10,
+                dang_thuc_hien→cho_duyet 10:00, cho_duyet→hoan_thanh 10:30)
+
+VÌ SAO QUAN TRỌNG
+    Đây là luồng giống ảnh Bear Office (tab Nhiệm vụ mới / Đang thực hiện / Chờ duyệt / Hoàn thành).
+    Lịch sử có giờ của từng lần đổi trạng thái là thứ để sau này tính thời gian làm việc.

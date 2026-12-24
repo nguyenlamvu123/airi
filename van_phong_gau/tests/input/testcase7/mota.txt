@@ -1,0 +1,19 @@
+testcase7 — Dữ liệu còn nguyên sau khi đóng và mở lại file SQLite
+==================================================================
+
+MỤC ĐÍCH
+    Chốt VanPhong lưu xuống file: tắt server bật lại vẫn còn nhân vật, việc, lịch sử;
+    id mới nối tiếp chứ không đánh lại từ 1.
+
+ĐẦU VÀO
+    them Boss (la_boss) và IT; giao "Sao lưu máy chủ" cho IT; bat_dau #1
+    mo_lai (đóng kết nối, mở lại cùng file)
+    danh_sach_viec trạng thái 'dang_thuc_hien'; giao "Cập nhật phần mềm" cho IT
+
+KỲ VỌNG
+    ket_qua   : danh_sach_viec trả đúng việc #1; việc mới có id 2, mã T261225-0002 (ngày 25/12)
+    trang_thai: 2 nhân vật, 2 việc, lịch sử 3 dòng
+
+VÌ SAO QUAN TRỌNG
+    Lý do chọn SQLite thay vì giữ trong RAM là để không mất việc khi tắt máy.
+    Mã việc có ngày tạo nên kiểm luôn đồng hồ của lần mở sau.
