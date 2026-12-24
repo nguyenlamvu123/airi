@@ -1,0 +1,54 @@
+{
+  "kind": "kich_ban",
+  "buoc": [
+    {
+      "t": "2026-12-24T09:00:00",
+      "lam": "them_nhan_vat",
+      "ten": "IT",
+      "vai_tro": "Kỹ thuật",
+      "mau": "#c49a6c"
+    },
+    {
+      "lam": "giao_viec",
+      "nhan_vat_id": 1,
+      "tieu_de": "Việc A"
+    },
+    {
+      "lam": "giao_viec",
+      "nhan_vat_id": 1,
+      "tieu_de": "Việc B"
+    },
+    {
+      "lam": "giao_viec",
+      "nhan_vat_id": 1,
+      "tieu_de": "Việc C"
+    },
+    {
+      "lam": "bat_dau",
+      "viec_id": 2
+    },
+    {
+      "lam": "huy",
+      "viec_id": 3
+    },
+    {
+      "lam": "danh_sach_viec",
+      "trang_thai": "moi"
+    },
+    {
+      "lam": "danh_sach_viec",
+      "trang_thai": "dang_thuc_hien"
+    },
+    {
+      "lam": "danh_sach_viec",
+      "trang_thai": "huy"
+    },
+    {
+      "lam": "danh_sach_viec"
+    },
+    {
+      "lam": "danh_sach_viec",
+      "trang_thai": "xong"
+    }
+  ]
+}

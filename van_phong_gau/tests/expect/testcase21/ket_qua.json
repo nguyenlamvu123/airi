@@ -1,0 +1,43 @@
+[
+  {
+    "lam": "them_nhan_vat",
+    "tra_ve": {
+      "id": 1,
+      "ten": "SEO",
+      "vai_tro": "Nhân viên SEO",
+      "mau": "#f2f2f2",
+      "mo_ta": "Nghiên cứu từ khoá, tối ưu nội dung web.",
+      "la_boss": false,
+      "tao_luc": "2026-12-24T09:00:00"
+    }
+  },
+  {
+    "lam": "giao_viec",
+    "tra_ve": {
+      "id": 1,
+      "ma": "T261224-0001",
+      "nhan_vat_id": 1,
+      "ten_nhan_vat": "SEO",
+      "tieu_de": "Viết bài blog",
+      "mo_ta": "",
+      "trang_thai": "moi",
+      "bao_cao": null,
+      "chi_phi_usd": null,
+      "mo_hinh": null,
+      "tao_luc": "2026-12-24T09:00:00",
+      "cap_nhat_luc": "2026-12-24T09:00:00"
+    }
+  },
+  {
+    "lam": "lam_viec",
+    "loi": "OpenCode báo lỗi khi làm việc #1 (mã thoát 1): Model not found: abc/xyz; việc vẫn ở 'Đang thực hiện'"
+  },
+  {
+    "lam": "lam_viec",
+    "loi": "OpenCode không trả lời chữ nào cho việc #1; việc vẫn ở 'Đang thực hiện'"
+  },
+  {
+    "lam": "lam_viec",
+    "loi": "chưa cài OpenCode: không tìm thấy lệnh 'opencode' (cài: curl -fsSL https://opencode.ai/v2/install | bash)"
+  }
+]

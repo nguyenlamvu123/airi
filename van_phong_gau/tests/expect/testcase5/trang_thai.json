@@ -1,0 +1,55 @@
+{
+  "nhan_vat": [
+    {
+      "id": 2,
+      "ten": "Content",
+      "vai_tro": "Viết nội dung",
+      "mau": "#9e9e9e",
+      "mo_ta": "",
+      "la_boss": false,
+      "tao_luc": "2026-12-24T09:30:00"
+    }
+  ],
+  "viec": [
+    {
+      "id": 1,
+      "ma": "T261224-0001",
+      "nhan_vat_id": 1,
+      "ten_nhan_vat": "Content",
+      "tieu_de": "Bài blog",
+      "mo_ta": "",
+      "trang_thai": "huy",
+      "bao_cao": null,
+      "chi_phi_usd": null,
+      "mo_hinh": null,
+      "tao_luc": "2026-12-24T09:00:00",
+      "cap_nhat_luc": "2026-12-24T09:20:00"
+    }
+  ],
+  "lich_su": [
+    {
+      "id": 1,
+      "viec_id": 1,
+      "luc": "2026-12-24T09:00:00",
+      "tu": null,
+      "den": "moi",
+      "ghi_chu": ""
+    },
+    {
+      "id": 2,
+      "viec_id": 1,
+      "luc": "2026-12-24T09:00:00",
+      "tu": "moi",
+      "den": "dang_thuc_hien",
+      "ghi_chu": ""
+    },
+    {
+      "id": 3,
+      "viec_id": 1,
+      "luc": "2026-12-24T09:20:00",
+      "tu": "dang_thuc_hien",
+      "den": "huy",
+      "ghi_chu": ""
+    }
+  ]
+}

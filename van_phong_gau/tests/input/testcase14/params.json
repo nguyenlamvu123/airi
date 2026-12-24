@@ -1,0 +1,54 @@
+{
+  "kind": "bo_tri",
+  "nhan_vat": [
+    {
+      "id": 1,
+      "ten": "Boss",
+      "vai_tro": "vai trò Boss",
+      "mau": "#6b4423",
+      "mo_ta": "",
+      "la_boss": true,
+      "tao_luc": "2026-12-24T08:00:00"
+    },
+    {
+      "id": 2,
+      "ten": "SEO",
+      "vai_tro": "vai trò SEO",
+      "mau": "#f2f2f2",
+      "mo_ta": "",
+      "la_boss": false,
+      "tao_luc": "2026-12-24T08:00:00"
+    },
+    {
+      "id": 3,
+      "ten": "Content",
+      "vai_tro": "vai trò Content",
+      "mau": "#9e9e9e",
+      "mo_ta": "",
+      "la_boss": false,
+      "tao_luc": "2026-12-24T08:00:00"
+    }
+  ],
+  "viec": [
+    {
+      "id": 1,
+      "nhan_vat_id": 2,
+      "trang_thai": "dang_thuc_hien"
+    },
+    {
+      "id": 2,
+      "nhan_vat_id": 2,
+      "trang_thai": "cho_duyet"
+    },
+    {
+      "id": 3,
+      "nhan_vat_id": 3,
+      "trang_thai": "cho_duyet"
+    },
+    {
+      "id": 4,
+      "nhan_vat_id": 3,
+      "trang_thai": "hoan_thanh"
+    }
+  ]
+}

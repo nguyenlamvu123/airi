@@ -1,0 +1,18 @@
+testcase15 — Bố trí khi không có Boss, nhiều nhân viên xuống hàng, việc của người lạ bị bỏ qua
+============================================================================================
+
+MỤC ĐÍCH
+    Chốt bo_tri.bo_tri với đầu vào lộn xộn: không có Boss, nhân vật đưa vào không theo thứ tự id,
+    hàng 3 người rồi xuống hàng, việc 'huy' không đổi trạng thái, việc của nhân vật không có trong danh sách.
+
+ĐẦU VÀO
+    nhân vật theo thứ tự #5, #2, #9, #7 (không ai la_boss)
+    việc: #7 có 1 'moi'; #9 có 1 'huy'; nhân vật #99 (đã xoá) có 1 'dang_thuc_hien'
+
+KỲ VỌNG
+    Thứ tự theo id 2, 5, 7, 9 với vị trí (-3,1), (0,1), (3,1), (-3,4)
+    #7 "Có việc mới"; #9 "Rảnh" nhưng so_viec.huy = 1; #2, #5 "Rảnh"; không có dòng nào cho #99
+
+VÌ SAO QUAN TRỌNG
+    Sau khi xoá nhân vật (testcase5) việc cũ vẫn còn trong DB; bố trí không được vẽ bé gấu ma
+    hay chết vì KeyError.

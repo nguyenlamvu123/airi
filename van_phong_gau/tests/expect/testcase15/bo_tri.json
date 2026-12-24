@@ -1,0 +1,74 @@
+[
+  {
+    "id": 2,
+    "ten": "B",
+    "vai_tro": "vai trò B",
+    "mau": "#8b5a2b",
+    "la_boss": false,
+    "x": -3,
+    "y": 1,
+    "trang_thai": "Rảnh",
+    "so_viec": {
+      "moi": 0,
+      "dang_thuc_hien": 0,
+      "cho_duyet": 0,
+      "hoan_thanh": 0,
+      "huy": 0
+    },
+    "hanh_dong": "nghi"
+  },
+  {
+    "id": 5,
+    "ten": "E",
+    "vai_tro": "vai trò E",
+    "mau": "#8b5a2b",
+    "la_boss": false,
+    "x": 0,
+    "y": 1,
+    "trang_thai": "Rảnh",
+    "so_viec": {
+      "moi": 0,
+      "dang_thuc_hien": 0,
+      "cho_duyet": 0,
+      "hoan_thanh": 0,
+      "huy": 0
+    },
+    "hanh_dong": "nghi"
+  },
+  {
+    "id": 7,
+    "ten": "G",
+    "vai_tro": "vai trò G",
+    "mau": "#8b5a2b",
+    "la_boss": false,
+    "x": 3,
+    "y": 1,
+    "trang_thai": "Có việc mới",
+    "so_viec": {
+      "moi": 1,
+      "dang_thuc_hien": 0,
+      "cho_duyet": 0,
+      "hoan_thanh": 0,
+      "huy": 0
+    },
+    "hanh_dong": "vay_tay"
+  },
+  {
+    "id": 9,
+    "ten": "I",
+    "vai_tro": "vai trò I",
+    "mau": "#8b5a2b",
+    "la_boss": false,
+    "x": -3,
+    "y": 4,
+    "trang_thai": "Rảnh",
+    "so_viec": {
+      "moi": 0,
+      "dang_thuc_hien": 0,
+      "cho_duyet": 0,
+      "hoan_thanh": 0,
+      "huy": 1
+    },
+    "hanh_dong": "nghi"
+  }
+]

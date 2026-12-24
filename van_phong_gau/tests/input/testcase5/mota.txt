@@ -1,0 +1,22 @@
+testcase5 — Xoá nhân vật: chặn khi còn việc dở, cho phép sau khi việc kết thúc
+=============================================================================
+
+MỤC ĐÍCH
+    Chốt VanPhong.xoa_nhan_vat (xoá mềm): không cho xoá người đang có việc chưa kết thúc;
+    xoá rồi thì không giao việc được nữa nhưng việc cũ vẫn giữ tên người làm.
+
+ĐẦU VÀO
+    them Content (#1); giao "Bài blog" (#1); bat_dau #1
+    xoa_nhan_vat #1                 -> bị chặn
+    huy #1; xoa_nhan_vat #1         -> được
+    xoa_nhan_vat #1 lần nữa         -> không còn
+    giao_viec cho #1                -> không còn
+    them_nhan_vat "Content" lần nữa -> được (tên dùng lại được), id #2
+
+KỲ VỌNG
+    ket_qua   : lỗi "không thể xoá Content: còn 1 việc chưa kết thúc (#1)", rồi "không có nhân vật #1" (2 lần)
+    trang_thai: danh sách nhân vật chỉ còn #2; việc #1 vẫn hiện, ten_nhan_vat "Content", trạng thái 'huy'
+
+VÌ SAO QUAN TRỌNG
+    Ảnh gốc có "Quản lý nhân viên" (thêm, xoá). Xoá cứng sẽ làm việc cũ mất người làm
+    và lịch sử chi phí. Xoá khi đang có việc dở thì việc đó không ai báo cáo được nữa.

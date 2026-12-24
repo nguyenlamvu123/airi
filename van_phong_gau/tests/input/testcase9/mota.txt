@@ -1,0 +1,20 @@
+testcase9 — Nhân viên giả lập làm việc (không gọi Claude, không tốn tiền)
+=========================================================================
+
+MỤC ĐÍCH
+    Chốt nhan_vien.lam_viec với NhanVienGiaLap: việc 'moi' tự bắt đầu, có báo cáo giả lập,
+    chuyển sang Chờ duyệt; việc đã xong thì không làm lại.
+
+ĐẦU VÀO
+    nhan_vien = gia_lap; them SEO; giao "Nghiên cứu từ khoá 'vay tiêu dùng'"
+    09:10 lam_viec #1; 09:20 duyet #1; lam_viec #1 lần nữa
+
+KỲ VỌNG
+    ket_qua   : lần 1 trả việc 'cho_duyet', bao_cao "[SEO] Đã làm xong: ... (Báo cáo giả lập, không gọi Claude.)",
+                chi_phi_usd 0.0, mo_hinh "gia_lap"; lần 2 lỗi
+                "việc #1 đang 'Hoàn thành', không thể giao cho nhân viên làm (cần 'Nhiệm vụ mới' hoặc 'Đang thực hiện')"
+    goi.json  : [] (không có lời gọi Claude); tao_client.json: 0
+
+VÌ SAO QUAN TRỌNG
+    Chế độ mặc định của bản thử là gia_lap, để bấm thử giao diện mà không cần tài khoản Claude
+    và không tốn tiền. Testcase này bảo đảm chế độ đó không lén dựng client Anthropic.

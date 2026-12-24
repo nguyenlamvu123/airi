@@ -1,0 +1,31 @@
+{
+  "kind": "chon_nhan_vien",
+  "env": [
+    {},
+    {
+      "NHAN_VIEN": "claudecode"
+    },
+    {
+      "NHAN_VIEN": " ClaudeCode ",
+      "CLAUDE_CODE_MODEL": "opus",
+      "CLAUDE_CODE_MAX_USD": "0.5",
+      "TAC_TU_TIMEOUT": "300"
+    },
+    {
+      "NHAN_VIEN": "opencode",
+      "OPENCODE_MODEL": "anthropic/claude-sonnet-5-6"
+    },
+    {
+      "NHAN_VIEN": "claudecode",
+      "CLAUDE_CODE_MAX_USD": "không"
+    },
+    {
+      "NHAN_VIEN": "claudecode",
+      "CLAUDE_CODE_MAX_USD": "0"
+    },
+    {
+      "NHAN_VIEN": "opencode",
+      "TAC_TU_TIMEOUT": "-5"
+    }
+  ]
+}

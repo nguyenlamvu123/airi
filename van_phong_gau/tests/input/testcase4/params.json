@@ -1,0 +1,53 @@
+{
+  "kind": "kich_ban",
+  "buoc": [
+    {
+      "t": "2026-12-24T09:00:00",
+      "lam": "them_nhan_vat",
+      "ten": "IT",
+      "vai_tro": "Kỹ thuật",
+      "mau": "#c49a6c"
+    },
+    {
+      "lam": "giao_viec",
+      "nhan_vat_id": 1,
+      "tieu_de": "Cài máy in"
+    },
+    {
+      "lam": "duyet",
+      "viec_id": 1
+    },
+    {
+      "lam": "bao_cao",
+      "viec_id": 1,
+      "noi_dung": "x"
+    },
+    {
+      "lam": "tra_lai",
+      "viec_id": 1,
+      "ly_do": "y"
+    },
+    {
+      "t": "2026-12-24T09:30:00",
+      "lam": "huy",
+      "viec_id": 1
+    },
+    {
+      "lam": "bat_dau",
+      "viec_id": 1
+    },
+    {
+      "lam": "huy",
+      "viec_id": 1
+    },
+    {
+      "lam": "giao_viec",
+      "nhan_vat_id": 99,
+      "tieu_de": "Việc ma"
+    },
+    {
+      "lam": "bat_dau",
+      "viec_id": 42
+    }
+  ]
+}

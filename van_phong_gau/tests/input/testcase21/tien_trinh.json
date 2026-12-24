@@ -1,0 +1,45 @@
+[
+  {
+    "stdout_dong": [
+      {
+        "type": "error",
+        "timestamp": 1766545800000,
+        "sessionID": "",
+        "error": {
+          "type": "unknown",
+          "message": "Model not found: abc/xyz"
+        }
+      }
+    ],
+    "returncode": 1
+  },
+  {
+    "stdout_dong": [
+      {
+        "type": "step_start",
+        "timestamp": 1766545800000,
+        "sessionID": "ses_gia",
+        "part": {
+          "type": "step-start"
+        }
+      },
+      {
+        "type": "step_finish",
+        "timestamp": 1766545800000,
+        "sessionID": "ses_gia",
+        "part": {
+          "type": "step-finish",
+          "reason": "stop",
+          "cost": 0.0,
+          "tokens": {
+            "input": 900,
+            "output": 200
+          }
+        }
+      }
+    ]
+  },
+  {
+    "raise": "FileNotFoundError"
+  }
+]

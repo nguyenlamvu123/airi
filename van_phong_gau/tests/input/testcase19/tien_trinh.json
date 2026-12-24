@@ -1,0 +1,8 @@
+[
+  {
+    "raise": "FileNotFoundError"
+  },
+  {
+    "raise": "TimeoutExpired"
+  }
+]

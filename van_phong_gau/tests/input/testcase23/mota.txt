@@ -1,0 +1,25 @@
+testcase23 — Chọn nhân viên CLI: mặc định OpenCode, tham số Claude Code / OpenCode / timeout
+=========================================================================================
+
+MỤC ĐÍCH
+    Chốt phần mới của nhan_vien.chon_nhan_vien: NHAN_VIEN trống = opencode; claudecode đọc
+    CLAUDE_CODE_MODEL, CLAUDE_CODE_MAX_USD (mặc định 1 USD); opencode đọc OPENCODE_MODEL;
+    cả hai đọc TAC_TU_TIMEOUT (mặc định 900 giây); giá trị sai báo lỗi.
+
+ĐẦU VÀO (7 env)
+    {} ; {NHAN_VIEN: claudecode} ;
+    {NHAN_VIEN: " ClaudeCode ", CLAUDE_CODE_MODEL: opus, CLAUDE_CODE_MAX_USD: "0.5", TAC_TU_TIMEOUT: "300"} ;
+    {NHAN_VIEN: opencode, OPENCODE_MODEL: anthropic/claude-sonnet-5-6} ;
+    {NHAN_VIEN: claudecode, CLAUDE_CODE_MAX_USD: "không"} ; {NHAN_VIEN: claudecode, CLAUDE_CODE_MAX_USD: "0"} ;
+    {NHAN_VIEN: opencode, TAC_TU_TIMEOUT: "-5"}
+
+KỲ VỌNG
+    chon.json: opencode (model null, timeout 900); claudecode (model null, max_usd 1.0, timeout 900);
+               claudecode (opus, 0.5, 300); opencode (anthropic/claude-sonnet-5-6, 900);
+               lỗi "CLAUDE_CODE_MAX_USD phải là số dương, nhận 'không'"; lỗi tương tự với '0';
+               lỗi "TAC_TU_TIMEOUT phải là số giây nguyên dương, nhận '-5'"
+    tao_client.json: 0 (nhân viên CLI không dựng client Anthropic)
+
+VÌ SAO QUAN TRỌNG
+    Người dùng yêu cầu mặc định là OpenCode. Hạn mức tiền và thời gian là hai cái phanh của tác tử CLI;
+    gõ sai mà lặng lẽ bỏ qua thì mất phanh.

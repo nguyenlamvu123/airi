@@ -1,0 +1,22 @@
+testcase10 — Nhân viên Claude làm việc: lời gọi API đúng tham số, chi phí tính từ usage
+=========================================================================================
+
+MỤC ĐÍCH
+    Chốt NhanVienClaude.lam: một lời gọi client.beta.messages.create với model claude-opus-5-6,
+    effort medium, fallback phía server ("default"), system prompt có vai trò nhân vật;
+    báo cáo lấy từ khối text; chi phí = input × 4 + output × 20 USD / 1 triệu token.
+
+ĐẦU VÀO
+    nhan_vien = claude (model mặc định); them SEO; giao "Đề xuất 5 từ khoá cho trang tuyển dụng",
+    mô tả "Thị trường Việt Nam"; lam_viec #1
+    responses.json: 1 phản hồi end_turn, usage 1000 input / 500 output
+
+KỲ VỌNG
+    goi.json      : 1 lời gọi; betas ["server-side-fallback-2026-07-01"], fallbacks "default",
+                    output_config {"effort": "medium"}, không có thinking (Opus 5.6 tự bật adaptive)
+    trang_thai    : việc 'cho_duyet', bao_cao là text của phản hồi, chi_phi_usd 0.014, mo_hinh claude-opus-5-6
+    tao_client    : 1
+
+VÌ SAO QUAN TRỌNG
+    Đây là chỗ duy nhất tốn tiền thật. Sai tham số (ví dụ gửi thinking disabled, hay
+    tool_choice ép buộc) là lỗi 400 trên Opus 5.6. Chi phí hiện ở thẻ việc như ảnh gốc ($0.0465).

@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1,
+    "ten": "Boss",
+    "vai_tro": "vai trò Boss",
+    "mau": "#6b4423",
+    "la_boss": true,
+    "x": 0,
+    "y": -3,
+    "trang_thai": "2 báo cáo chờ duyệt",
+    "so_viec": {
+      "moi": 0,
+      "dang_thuc_hien": 0,
+      "cho_duyet": 0,
+      "hoan_thanh": 0,
+      "huy": 0
+    },
+    "hanh_dong": "doc_bao_cao"
+  },
+  {
+    "id": 2,
+    "ten": "SEO",
+    "vai_tro": "vai trò SEO",
+    "mau": "#f2f2f2",
+    "la_boss": false,
+    "x": -3,
+    "y": 1,
+    "trang_thai": "Đang làm việc",
+    "so_viec": {
+      "moi": 0,
+      "dang_thuc_hien": 1,
+      "cho_duyet": 1,
+      "hoan_thanh": 0,
+      "huy": 0
+    },
+    "hanh_dong": "go_phim"
+  },
+  {
+    "id": 3,
+    "ten": "Content",
+    "vai_tro": "vai trò Content",
+    "mau": "#9e9e9e",
+    "la_boss": false,
+    "x": 0,
+    "y": 1,
+    "trang_thai": "Chờ Boss duyệt",
+    "so_viec": {
+      "moi": 0,
+      "dang_thuc_hien": 0,
+      "cho_duyet": 1,
+      "hoan_thanh": 1,
+      "huy": 0
+    },
+    "hanh_dong": "chong_cam"
+  }
+]

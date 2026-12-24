@@ -1,0 +1,41 @@
+{
+  "kind": "kich_ban",
+  "buoc": [
+    {
+      "t": "2026-12-24T09:00:00",
+      "lam": "them_nhan_vat",
+      "ten": "Boss",
+      "vai_tro": "Trưởng phòng",
+      "mau": "#6b4423",
+      "la_boss": true
+    },
+    {
+      "lam": "them_nhan_vat",
+      "ten": "IT",
+      "vai_tro": "Kỹ thuật",
+      "mau": "#c49a6c"
+    },
+    {
+      "lam": "giao_viec",
+      "nhan_vat_id": 2,
+      "tieu_de": "Sao lưu máy chủ"
+    },
+    {
+      "lam": "bat_dau",
+      "viec_id": 1
+    },
+    {
+      "lam": "mo_lai"
+    },
+    {
+      "t": "2026-12-25T08:00:00",
+      "lam": "danh_sach_viec",
+      "trang_thai": "dang_thuc_hien"
+    },
+    {
+      "lam": "giao_viec",
+      "nhan_vat_id": 2,
+      "tieu_de": "Cập nhật phần mềm"
+    }
+  ]
+}

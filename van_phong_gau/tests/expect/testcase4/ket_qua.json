@@ -1,0 +1,76 @@
+[
+  {
+    "lam": "them_nhan_vat",
+    "tra_ve": {
+      "id": 1,
+      "ten": "IT",
+      "vai_tro": "Kỹ thuật",
+      "mau": "#c49a6c",
+      "mo_ta": "",
+      "la_boss": false,
+      "tao_luc": "2026-12-24T09:00:00"
+    }
+  },
+  {
+    "lam": "giao_viec",
+    "tra_ve": {
+      "id": 1,
+      "ma": "T261224-0001",
+      "nhan_vat_id": 1,
+      "ten_nhan_vat": "IT",
+      "tieu_de": "Cài máy in",
+      "mo_ta": "",
+      "trang_thai": "moi",
+      "bao_cao": null,
+      "chi_phi_usd": null,
+      "mo_hinh": null,
+      "tao_luc": "2026-12-24T09:00:00",
+      "cap_nhat_luc": "2026-12-24T09:00:00"
+    }
+  },
+  {
+    "lam": "duyet",
+    "loi": "việc #1 đang 'Nhiệm vụ mới', không thể duyệt (cần 'Chờ duyệt')"
+  },
+  {
+    "lam": "bao_cao",
+    "loi": "việc #1 đang 'Nhiệm vụ mới', không thể báo cáo (cần 'Đang thực hiện')"
+  },
+  {
+    "lam": "tra_lai",
+    "loi": "việc #1 đang 'Nhiệm vụ mới', không thể trả lại (cần 'Chờ duyệt')"
+  },
+  {
+    "lam": "huy",
+    "tra_ve": {
+      "id": 1,
+      "ma": "T261224-0001",
+      "nhan_vat_id": 1,
+      "ten_nhan_vat": "IT",
+      "tieu_de": "Cài máy in",
+      "mo_ta": "",
+      "trang_thai": "huy",
+      "bao_cao": null,
+      "chi_phi_usd": null,
+      "mo_hinh": null,
+      "tao_luc": "2026-12-24T09:00:00",
+      "cap_nhat_luc": "2026-12-24T09:30:00"
+    }
+  },
+  {
+    "lam": "bat_dau",
+    "loi": "việc #1 đang 'Đã huỷ', không thể bắt đầu (cần 'Nhiệm vụ mới')"
+  },
+  {
+    "lam": "huy",
+    "loi": "việc #1 đang 'Đã huỷ', không thể huỷ (cần 'Nhiệm vụ mới' hoặc 'Đang thực hiện' hoặc 'Chờ duyệt')"
+  },
+  {
+    "lam": "giao_viec",
+    "loi": "không có nhân vật #99"
+  },
+  {
+    "lam": "bat_dau",
+    "loi": "không có việc #42"
+  }
+]
