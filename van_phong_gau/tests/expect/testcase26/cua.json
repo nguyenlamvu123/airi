@@ -10,6 +10,13 @@
       "kieu": "chua_co",
       "url": null,
       "goi_y": "chưa có trò chơi: khai GAME_DIR=<thư mục vir_pet> hoặc GAME_URL=<địa chỉ trò chơi> trong .env"
+    },
+    "tuyen_dung": {
+      "nhan": "Tuyển dụng",
+      "kieu": "url",
+      "url": "http://127.0.0.1:8000/",
+      "kiem_tra": true,
+      "goi_y_khi_tat": "chưa thấy trang tuyển dụng ở http://127.0.0.1:8000/: chạy `docker compose up -d` (hoặc `.venv/bin/python manage.py runserver`) trong thư mục dự án tuyendung, hoặc sửa TUYENDUNG_URL trong .env"
     }
   }
 ]

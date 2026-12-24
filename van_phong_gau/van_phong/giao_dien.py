@@ -10,9 +10,10 @@ mesh con vẫn về đúng bé gấu (find_object_with_id trong nicegui/elements
 Khung "Nhân viên làm bằng" chọn ai làm việc khi bấm "Làm việc": OpenCode (mặc định), Claude Code, Claude API,
 Giả lập. Nhân viên dựng lần đầu khi được dùng rồi giữ lại cho mọi tab.
 
-Bức tường sau có hai cánh cửa (cua.py, hinh_cua.Cua + cua.js): bấm vào thì cửa mở rồi chuyển trang sang AIRI hoặc
-trò chơi lịch sử (/game, gắn vào cùng tiến trình). Cửa "chua_co" chỉ hiện gợi ý cách khai. Hai nút trên thanh trên
-làm việc y như bấm cửa, phòng khi xoay camera không thấy cửa.
+Bức tường sau có ba cánh cửa (cua.py, hinh_cua.Cua + cua.js): bấm vào thì cửa mở rồi chuyển trang sang AIRI, trang
+tuyển dụng, hoặc trò chơi lịch sử (/game, gắn vào cùng tiến trình). Cửa "chua_co" chỉ hiện gợi ý cách khai; cửa có
+kiem_tra (địa chỉ trên máy này) được hỏi thử bằng con_song trước, chưa chạy thì hiện goi_y_khi_tat. Ba nút trên thanh
+trên làm việc y như bấm cửa, phòng khi xoay camera không thấy cửa.
 
 Nhiều tab trình duyệt dùng chung một file SQLite; mỗi tab tự dò thay đổi 2 giây một lần để vẽ lại.
 """
@@ -23,6 +24,7 @@ from pathlib import Path
 from nicegui import app, run, ui
 
 from .bo_tri import bo_tri
+from .cua import con_song
 from .du_lieu import TEN_TRANG_THAI, TRANG_THAI, LoiVanPhong
 from .hinh_cua import Cua
 from .hinh_gau import DI_TOI, HANH_DONG_TAY, Gau
@@ -37,7 +39,8 @@ TEN_LOAI = {"opencode": "OpenCode", "claudecode": "Claude Code", "claude": "Clau
 LENH_CLI = {"opencode": "opencode", "claudecode": "claude"}
 DIEM = {"sofa": [7.5, -1.0], "ca_phe": [-7.5, -1.2]}     # chỗ gấu đứng trước sofa / máy cà phê (toạ độ thế giới)
 # cửa: (khoá trong cấu hình cửa, x trên tường sau, màu cánh, màu tấm sáng phía sau, biểu tượng nút)
-CUA = (("airi", -4.5, "#7e57c2", "#f3e5f5", "face_3"), ("tro_choi", 4.5, "#8d6e63", "#f4ecdc", "castle"))
+CUA = (("airi", -4.5, "#7e57c2", "#f3e5f5", "face_3"), ("tuyen_dung", 0, "#1e88e5", "#e3f2fd", "work"),
+       ("tro_choi", 4.5, "#8d6e63", "#f4ecdc", "castle"))
 TUONG_Y = 7.5
 
 
@@ -169,14 +172,19 @@ def dung_trang(vp, env, thu_muc_viec=None, thu_muc_mo_hinh=None, mo_hinh_gau=Non
 
         cua_3d = {}
 
-        def qua_cua(ten):
+        async def qua_cua(ten):
             c = cua[ten]
             if c["kieu"] == "chua_co":
                 ui.notify(f"Cửa {c['nhan']}: {c['goi_y']}", type="warning", multi_line=True)
                 return
-            cua_3d[ten].mo()
-            ui.notify(f"Mở cửa {c['nhan']}…")
-            ui.timer(0.9, lambda: ui.navigate.to(c["url"]), once=True)   # chờ cánh cửa mở xong
+            if c.get("kiem_tra") and not await run.io_bound(con_song, c["url"]):
+                with trang_nay:
+                    ui.notify(f"Cửa {c['nhan']}: {c['goi_y_khi_tat']}", type="warning", multi_line=True)
+                return
+            with trang_nay:
+                cua_3d[ten].mo()
+                ui.notify(f"Mở cửa {c['nhan']}…")
+                ui.timer(0.9, lambda: ui.navigate.to(c["url"]), once=True)   # chờ cánh cửa mở xong
 
         def bat_tu_song(e):
             trang_thai["tu_song"] = e.value
@@ -289,10 +297,10 @@ def dung_trang(vp, env, thu_muc_viec=None, thu_muc_mo_hinh=None, mo_hinh_gau=Non
             for nhan_vat_id in set(gau_map) - con:
                 gau_map.pop(nhan_vat_id)["nhom"].delete()
 
-        def khi_bam(e):
+        async def khi_bam(e):
             for hit in e.hits:
                 if (hit.object_name or "").startswith("cua:"):
-                    qua_cua(hit.object_name[4:])
+                    await qua_cua(hit.object_name[4:])
                     return
                 if (hit.object_name or "").startswith("nv:"):
                     trang_thai["chon"] = int(hit.object_name[3:])

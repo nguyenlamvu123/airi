@@ -1,0 +1,107 @@
+[
+  {
+    "airi": {
+      "nhan": "AIRI",
+      "kieu": "url",
+      "url": "http://127.0.0.1:5173/",
+      "kiem_tra": true,
+      "goi_y_khi_tat": "chưa thấy AIRI ở http://127.0.0.1:5173/: chạy AIRI web ở địa chỉ đó trước, hoặc sửa AIRI_URL trong .env"
+    },
+    "tro_choi": {
+      "nhan": "Trò chơi lịch sử",
+      "kieu": "chua_co",
+      "url": null,
+      "goi_y": "chưa có trò chơi: khai GAME_DIR=<thư mục vir_pet> hoặc GAME_URL=<địa chỉ trò chơi> trong .env"
+    },
+    "tuyen_dung": {
+      "nhan": "Tuyển dụng",
+      "kieu": "url",
+      "url": "http://127.0.0.1:8000/",
+      "kiem_tra": true,
+      "goi_y_khi_tat": "chưa thấy trang tuyển dụng ở http://127.0.0.1:8000/: chạy `docker compose up -d` (hoặc `.venv/bin/python manage.py runserver`) trong thư mục dự án tuyendung, hoặc sửa TUYENDUNG_URL trong .env"
+    }
+  },
+  {
+    "airi": {
+      "nhan": "AIRI",
+      "kieu": "url",
+      "url": "http://[::1]:5173/",
+      "kiem_tra": true,
+      "goi_y_khi_tat": "chưa thấy AIRI ở http://[::1]:5173/: chạy AIRI web ở địa chỉ đó trước, hoặc sửa AIRI_URL trong .env"
+    },
+    "tro_choi": {
+      "nhan": "Trò chơi lịch sử",
+      "kieu": "chua_co",
+      "url": null,
+      "goi_y": "chưa có trò chơi: khai GAME_DIR=<thư mục vir_pet> hoặc GAME_URL=<địa chỉ trò chơi> trong .env"
+    },
+    "tuyen_dung": {
+      "nhan": "Tuyển dụng",
+      "kieu": "url",
+      "url": "http://127.0.0.1:8000/",
+      "kiem_tra": true,
+      "goi_y_khi_tat": "chưa thấy trang tuyển dụng ở http://127.0.0.1:8000/: chạy `docker compose up -d` (hoặc `.venv/bin/python manage.py runserver`) trong thư mục dự án tuyendung, hoặc sửa TUYENDUNG_URL trong .env"
+    }
+  },
+  {
+    "airi": {
+      "nhan": "AIRI",
+      "kieu": "url",
+      "url": "http://192.168.1.10:5173/"
+    },
+    "tro_choi": {
+      "nhan": "Trò chơi lịch sử",
+      "kieu": "chua_co",
+      "url": null,
+      "goi_y": "chưa có trò chơi: khai GAME_DIR=<thư mục vir_pet> hoặc GAME_URL=<địa chỉ trò chơi> trong .env"
+    },
+    "tuyen_dung": {
+      "nhan": "Tuyển dụng",
+      "kieu": "url",
+      "url": "http://127.0.0.1:8000/",
+      "kiem_tra": true,
+      "goi_y_khi_tat": "chưa thấy trang tuyển dụng ở http://127.0.0.1:8000/: chạy `docker compose up -d` (hoặc `.venv/bin/python manage.py runserver`) trong thư mục dự án tuyendung, hoặc sửa TUYENDUNG_URL trong .env"
+    }
+  },
+  {
+    "airi": {
+      "nhan": "AIRI",
+      "kieu": "url",
+      "url": "https://airi.moeru.ai"
+    },
+    "tro_choi": {
+      "nhan": "Trò chơi lịch sử",
+      "kieu": "url",
+      "url": "http://127.0.0.1:8000/game",
+      "kiem_tra": true,
+      "goi_y_khi_tat": "chưa thấy trò chơi ở http://127.0.0.1:8000/game: chạy server riêng của vir_pet (chay_game.py) trước, hoặc sửa GAME_URL trong .env"
+    },
+    "tuyen_dung": {
+      "nhan": "Tuyển dụng",
+      "kieu": "url",
+      "url": "http://127.0.0.1:8000/",
+      "kiem_tra": true,
+      "goi_y_khi_tat": "chưa thấy trang tuyển dụng ở http://127.0.0.1:8000/: chạy `docker compose up -d` (hoặc `.venv/bin/python manage.py runserver`) trong thư mục dự án tuyendung, hoặc sửa TUYENDUNG_URL trong .env"
+    }
+  },
+  {
+    "airi": {
+      "nhan": "AIRI",
+      "kieu": "url",
+      "url": "https://airi.moeru.ai"
+    },
+    "tro_choi": {
+      "nhan": "Trò chơi lịch sử",
+      "kieu": "chua_co",
+      "url": null,
+      "goi_y": "chưa có trò chơi: khai GAME_DIR=<thư mục vir_pet> hoặc GAME_URL=<địa chỉ trò chơi> trong .env"
+    },
+    "tuyen_dung": {
+      "nhan": "Tuyển dụng",
+      "kieu": "url",
+      "url": "http://127.0.0.2:8000/",
+      "kiem_tra": true,
+      "goi_y_khi_tat": "chưa thấy trang tuyển dụng ở http://127.0.0.2:8000/: chạy `docker compose up -d` (hoặc `.venv/bin/python manage.py runserver`) trong thư mục dự án tuyendung, hoặc sửa TUYENDUNG_URL trong .env"
+    }
+  }
+]

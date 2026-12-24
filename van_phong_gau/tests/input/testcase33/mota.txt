@@ -1,0 +1,20 @@
+testcase33 — Địa chỉ nào được kiểm trước khi mở cửa: chỉ địa chỉ trên chính máy này
+====================================================================================
+
+MỤC ĐÍCH
+    Chốt quy tắc kiem_tra của cau_hinh_cua cho cả ba cửa: localhost, 127.x.x.x, [::1] được kiểm (máy chủ
+    văn phòng hỏi thử được); địa chỉ mạng LAN hay Internet thì không (để trình duyệt tự mở).
+
+ĐẦU VÀO
+    goc = x/van_phong_gau (không có vir_pet, không có tuyendung cạnh bên)
+    5 env: AIRI_URL http://127.0.0.1:5173/ ; AIRI_URL http://[::1]:5173/ ; AIRI_URL http://192.168.1.10:5173/ ;
+    GAME_URL http://127.0.0.1:8000/game ; TUYENDUNG_URL http://127.0.0.2:8000/
+
+KỲ VỌNG
+    AIRI 127.0.0.1 và [::1] -> kiem_tra + goi_y_khi_tat; 192.168.1.10 -> không
+    GAME_URL 127.0.0.1 -> kiem_tra, gợi ý chạy server riêng của vir_pet (chay_game.py)
+    TUYENDUNG_URL 127.0.0.2 -> kiem_tra (cả dải 127.x là máy này)
+
+VÌ SAO QUAN TRỌNG
+    Máy chủ văn phòng hỏi thử địa chỉ Internet là gửi yêu cầu ra ngoài mỗi lần bấm cửa; địa chỉ LAN có thể
+    khác mạng giữa máy chủ và trình duyệt. Chỉ địa chỉ trên chính máy này là kiểm chắc chắn đúng.

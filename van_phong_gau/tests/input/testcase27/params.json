@@ -3,5 +3,6 @@
   "goc": "airi/van_phong_gau",
   "env": [
     {}
-  ]
+  ],
+  "vir_pet_gia": true
 }

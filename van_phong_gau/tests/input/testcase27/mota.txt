@@ -15,3 +15,6 @@ KỲ VỌNG
 VÌ SAO QUAN TRỌNG
     Thư mục vir_pet có thể đang dở (clone thiếu, đổi nhánh). Phân biệt với GAME_DIR khai sai (testcase25,
     báo lỗi ngay) vì đây là đoán, không phải lệnh của người dùng.
+
+SỬA 24/12/2026 (cửa thứ ba)
+    Mỗi kết quả có thêm cửa tuyen_dung mặc định (http://127.0.0.1:8000/, kiem_tra true);

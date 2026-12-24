@@ -1,0 +1,21 @@
+{
+  "kind": "cua",
+  "goc": "x/van_phong_gau",
+  "env": [
+    {
+      "AIRI_URL": "http://127.0.0.1:5173/"
+    },
+    {
+      "AIRI_URL": "http://[::1]:5173/"
+    },
+    {
+      "AIRI_URL": "http://192.168.1.10:5173/"
+    },
+    {
+      "GAME_URL": "http://127.0.0.1:8000/game"
+    },
+    {
+      "TUYENDUNG_URL": "http://127.0.0.2:8000/"
+    }
+  ]
+}

@@ -10,19 +10,35 @@
       "kieu": "trong",
       "url": "/game",
       "thu_muc": "$INPUT/airi/vir_pet"
+    },
+    "tuyen_dung": {
+      "nhan": "Tuyển dụng",
+      "kieu": "url",
+      "url": "http://127.0.0.1:8000/",
+      "kiem_tra": true,
+      "goi_y_khi_tat": "chưa thấy trang tuyển dụng ở http://127.0.0.1:8000/: chạy `docker compose up -d` (hoặc `.venv/bin/python manage.py runserver`) trong thư mục dự án tuyendung, hoặc sửa TUYENDUNG_URL trong .env"
     }
   },
   {
     "airi": {
       "nhan": "AIRI",
       "kieu": "url",
-      "url": "http://localhost:5173"
+      "url": "http://localhost:5173",
+      "kiem_tra": true,
+      "goi_y_khi_tat": "chưa thấy AIRI ở http://localhost:5173: chạy AIRI web ở địa chỉ đó trước, hoặc sửa AIRI_URL trong .env"
     },
     "tro_choi": {
       "nhan": "Trò chơi lịch sử",
       "kieu": "trong",
       "url": "/game",
       "thu_muc": "$INPUT/airi/vir_pet"
+    },
+    "tuyen_dung": {
+      "nhan": "Tuyển dụng",
+      "kieu": "url",
+      "url": "http://127.0.0.1:8000/",
+      "kiem_tra": true,
+      "goi_y_khi_tat": "chưa thấy trang tuyển dụng ở http://127.0.0.1:8000/: chạy `docker compose up -d` (hoặc `.venv/bin/python manage.py runserver`) trong thư mục dự án tuyendung, hoặc sửa TUYENDUNG_URL trong .env"
     }
   },
   {
@@ -35,6 +51,13 @@
       "nhan": "Trò chơi lịch sử",
       "kieu": "url",
       "url": "https://example.com/game"
+    },
+    "tuyen_dung": {
+      "nhan": "Tuyển dụng",
+      "kieu": "url",
+      "url": "http://127.0.0.1:8000/",
+      "kiem_tra": true,
+      "goi_y_khi_tat": "chưa thấy trang tuyển dụng ở http://127.0.0.1:8000/: chạy `docker compose up -d` (hoặc `.venv/bin/python manage.py runserver`) trong thư mục dự án tuyendung, hoặc sửa TUYENDUNG_URL trong .env"
     }
   },
   {
@@ -48,6 +71,13 @@
       "kieu": "trong",
       "url": "/game",
       "thu_muc": "$INPUT/airi/vir_pet"
+    },
+    "tuyen_dung": {
+      "nhan": "Tuyển dụng",
+      "kieu": "url",
+      "url": "http://127.0.0.1:8000/",
+      "kiem_tra": true,
+      "goi_y_khi_tat": "chưa thấy trang tuyển dụng ở http://127.0.0.1:8000/: chạy `docker compose up -d` (hoặc `.venv/bin/python manage.py runserver`) trong thư mục dự án tuyendung, hoặc sửa TUYENDUNG_URL trong .env"
     }
   },
   {
@@ -69,6 +99,13 @@
       "nhan": "Trò chơi lịch sử",
       "kieu": "url",
       "url": "/game-rieng"
+    },
+    "tuyen_dung": {
+      "nhan": "Tuyển dụng",
+      "kieu": "url",
+      "url": "http://127.0.0.1:8000/",
+      "kiem_tra": true,
+      "goi_y_khi_tat": "chưa thấy trang tuyển dụng ở http://127.0.0.1:8000/: chạy `docker compose up -d` (hoặc `.venv/bin/python manage.py runserver`) trong thư mục dự án tuyendung, hoặc sửa TUYENDUNG_URL trong .env"
     }
   }
 ]

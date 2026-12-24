@@ -1,0 +1,16 @@
+{
+  "kind": "cua",
+  "goc": "craw/airi/van_phong_gau",
+  "env": [
+    {},
+    {
+      "TUYENDUNG_URL": "http://localhost:8001/"
+    },
+    {
+      "TUYENDUNG_URL": "https://tuyendung.example.com/"
+    },
+    {
+      "TUYENDUNG_URL": "tuyendung.local"
+    }
+  ]
+}
