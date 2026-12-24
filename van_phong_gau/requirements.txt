@@ -1,0 +1,4 @@
+# Bản thử Văn phòng gấu (chay.py). NiceGUI cùng bản với vir_pet/requirements-game.txt.
+nicegui==4.1.0
+anthropic==2.25.0
+python-dotenv==1.2.4

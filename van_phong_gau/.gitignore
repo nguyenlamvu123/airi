@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+tests/actual/
+du_lieu/
+*.db
+.env
+# mô hình 3D tự tải về: giấy phép mỗi file một khác, không commit
+mo_hinh/*.glb
+mo_hinh/*.gltf
+mo_hinh/*.vrm
