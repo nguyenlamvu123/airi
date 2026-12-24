@@ -1,0 +1,63 @@
+[
+  {
+    "airi": {
+      "nhan": "AIRI",
+      "kieu": "url",
+      "url": "https://airi.moeru.ai"
+    },
+    "tro_choi": {
+      "nhan": "Trò chơi lịch sử",
+      "kieu": "chua_co",
+      "url": null,
+      "goi_y": "chưa có trò chơi: khai GAME_DIR=<thư mục vir_pet> hoặc GAME_URL=<địa chỉ trò chơi> trong .env"
+    },
+    "tuyen_dung": {
+      "nhan": "Tuyển dụng",
+      "kieu": "url",
+      "url": "http://127.0.0.1:8000/",
+      "kiem_tra": true,
+      "goi_y_khi_tat": "chưa thấy trang tuyển dụng ở http://127.0.0.1:8000/: chạy `docker compose up -d` (hoặc `.venv/bin/python manage.py runserver`) trong $INPUT/craw/tuyendung, hoặc sửa TUYENDUNG_URL trong .env"
+    }
+  },
+  {
+    "airi": {
+      "nhan": "AIRI",
+      "kieu": "url",
+      "url": "https://airi.moeru.ai"
+    },
+    "tro_choi": {
+      "nhan": "Trò chơi lịch sử",
+      "kieu": "chua_co",
+      "url": null,
+      "goi_y": "chưa có trò chơi: khai GAME_DIR=<thư mục vir_pet> hoặc GAME_URL=<địa chỉ trò chơi> trong .env"
+    },
+    "tuyen_dung": {
+      "nhan": "Tuyển dụng",
+      "kieu": "url",
+      "url": "http://localhost:8001/",
+      "kiem_tra": true,
+      "goi_y_khi_tat": "chưa thấy trang tuyển dụng ở http://localhost:8001/: chạy `docker compose up -d` (hoặc `.venv/bin/python manage.py runserver`) trong $INPUT/craw/tuyendung, hoặc sửa TUYENDUNG_URL trong .env"
+    }
+  },
+  {
+    "airi": {
+      "nhan": "AIRI",
+      "kieu": "url",
+      "url": "https://airi.moeru.ai"
+    },
+    "tro_choi": {
+      "nhan": "Trò chơi lịch sử",
+      "kieu": "chua_co",
+      "url": null,
+      "goi_y": "chưa có trò chơi: khai GAME_DIR=<thư mục vir_pet> hoặc GAME_URL=<địa chỉ trò chơi> trong .env"
+    },
+    "tuyen_dung": {
+      "nhan": "Tuyển dụng",
+      "kieu": "url",
+      "url": "https://tuyendung.example.com/"
+    }
+  },
+  {
+    "loi": "TUYENDUNG_URL phải bắt đầu bằng http:// hoặc https://, nhận 'tuyendung.local'"
+  }
+]

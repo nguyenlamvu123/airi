@@ -17,3 +17,6 @@ KỲ VỌNG
 VÌ SAO QUAN TRỌNG
     Starlette chọn route khớp đầu tiên; để sót "/" của vir_pet thì chỉ cần đổi thứ tự đăng ký là trang chủ thành
     trò chơi. airi_dist phải là None: trước kia trò chơi nằm trong AIRI web, giờ nó đứng sau cánh cửa.
+
+SỬA 24/12/2026 (cửa thứ ba)
+    cua.json có thêm cửa tuyen_dung mặc định; chuan_bi_cua không gắn route nào cho cửa này.

@@ -1,0 +1,21 @@
+testcase31 — Cửa Tuyển dụng: mặc định, đè bằng TUYENDUNG_URL, tự thấy thư mục dự án tuyendung
+=======================================================================================
+
+MỤC ĐÍCH
+    Chốt cửa thứ ba của cua.cau_hinh_cua: dẫn tới trang tìm công ty của dự án tuyendung (Django, chạy riêng
+    bằng docker compose, nghe 127.0.0.1:8000). Gợi ý khi trang chưa chạy nêu đúng thư mục dự án nếu tìm thấy.
+
+ĐẦU VÀO
+    goc = craw/airi/van_phong_gau; cạnh airi có craw/tuyendung/manage.py GIẢ (như /media/vunl/craw/tuyendung)
+    4 env: {} ; TUYENDUNG_URL http://localhost:8001/ ; TUYENDUNG_URL https://tuyendung.example.com/ ;
+    TUYENDUNG_URL "tuyendung.local"
+
+KỲ VỌNG
+    {} -> url http://127.0.0.1:8000/, kiem_tra true, goi_y_khi_tat có "$INPUT/craw/tuyendung"
+    localhost:8001 -> vẫn kiem_tra (trên máy này); example.com -> không có kiem_tra / goi_y_khi_tat
+    "tuyendung.local" -> lỗi "TUYENDUNG_URL phải bắt đầu bằng http:// hoặc https://, nhận 'tuyendung.local'"
+    (không có vir_pet cạnh bên nên cửa trò chơi chua_co, AIRI mặc định)
+
+VÌ SAO QUAN TRỌNG
+    tuyendung là một ứng dụng chạy riêng (cần MongoDB), thường không bật sẵn. Cửa phải nói được bật nó ở đâu
+    thay vì đưa người dùng tới trang lỗi của trình duyệt.

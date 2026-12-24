@@ -33,6 +33,9 @@ File này KHÔNG chứa test case nào. Test case nằm trong dữ liệu:
                            LƯU Ý: .git/info/exclude của máy dev có dòng "vir_pet/" (khớp mọi cấp) nên file vir_pet
                            giả phải thêm bằng `git add -f`, nếu không sẽ lặng lẽ không vào commit.
                            -> expect/cua.json (cấu hình hai cánh cửa hoặc {loi}), đường dẫn ghi dạng $INPUT/...
+    kind "con_song"        cua.con_song(url) cho từng url với urllib.request.urlopen GIẢ theo params.kich_ban
+                           [{status} | {raise: "HTTPError", code} | {raise: "URLError", ly_do} | {raise: "TimeoutError"}]
+                           -> expect/con_song.json [true|false], expect/mo_url.json (url, timeout từng lần mở)
     kind "chuan_bi_cua"    cua.chuan_bi_cua(env, goc) với nicegui.app GIẢ (routes có sẵn "/" của văn phòng);
                            lichsu/web.py của vir_pet giả ghi lời gọi dung_server và thêm route như bản thật
                            -> expect/cua.json, routes.json ([path, name] sau khi gắn), dung_server.json
@@ -57,6 +60,7 @@ import logging
 import shutil
 import subprocess
 import sys
+import urllib.error
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
@@ -219,6 +223,24 @@ def run_case(name):
                 except ValueError as e:
                     kq.append({"loi": str(e)})
             dump(out / "cua.json", ve_input(kq, inp))
+        elif params["kind"] == "con_song":
+            from van_phong import cua as mo_dun_cua
+            kich, mo_url = list(params["kich_ban"]), []
+
+            def urlopen_gia(url, timeout=None):
+                mo_url.append({"url": url, "timeout": timeout})
+                spec = kich.pop(0)
+                if spec.get("raise") == "HTTPError":
+                    raise urllib.error.HTTPError(url, spec["code"], "lỗi giả", {}, None)
+                if spec.get("raise") == "URLError":
+                    raise urllib.error.URLError(spec["ly_do"])
+                if spec.get("raise") == "TimeoutError":
+                    raise TimeoutError("timed out")
+                return SimpleNamespace(status=spec.get("status", 200), close=lambda: None)
+
+            with patch("van_phong.cua.urllib.request.urlopen", urlopen_gia):
+                dump(out / "con_song.json", [mo_dun_cua.con_song(u) for u in params["url"]])
+            dump(out / "mo_url.json", mo_url)
         elif params["kind"] == "chuan_bi_cua":
             from van_phong.cua import chuan_bi_cua
             app_gia = SimpleNamespace(routes=[SimpleNamespace(path="/", name="trang_van_phong")], goi=[])

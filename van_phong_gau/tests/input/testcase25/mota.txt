@@ -22,3 +22,6 @@ KỲ VỌNG
 VÌ SAO QUAN TRỌNG
     Mở cửa ra một địa chỉ sai thì người dùng rời văn phòng mà không tới đâu. Khai sai thì phải báo ngay
     lúc khởi động. Mặc định tự thấy vir_pet cạnh bên để bản checkout chính của airi chạy được không cần khai gì.
+
+SỬA 24/12/2026 (cửa thứ ba)
+    Mỗi kết quả có thêm cửa tuyen_dung mặc định (http://127.0.0.1:8000/, kiem_tra true); AIRI_URL trên máy này (localhost:5173) có thêm kiem_tra + goi_y_khi_tat.

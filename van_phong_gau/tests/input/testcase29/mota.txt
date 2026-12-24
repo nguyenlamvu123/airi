@@ -16,3 +16,6 @@ KỲ VỌNG
 VÌ SAO QUAN TRỌNG
     vir_pet là repo khác, có thể đòi thư viện mà venv của văn phòng không có. Lỗi đó chỉ được đóng một cánh cửa,
     không được làm cả văn phòng không mở được.
+
+SỬA 24/12/2026 (cửa thứ ba)
+    cua.json có thêm cửa tuyen_dung mặc định; chuan_bi_cua không gắn route nào cho cửa này.

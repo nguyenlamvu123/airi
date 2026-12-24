@@ -14,3 +14,6 @@ KỲ VỌNG
 VÌ SAO QUAN TRỌNG
     Worktree của airi không có vir_pet (vir_pet là repo riêng, bị loại khỏi git của airi). Thiếu trò chơi
     không được làm văn phòng không khởi động được.
+
+SỬA 24/12/2026 (cửa thứ ba)
+    Mỗi kết quả có thêm cửa tuyen_dung mặc định (http://127.0.0.1:8000/, kiem_tra true);
