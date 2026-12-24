@@ -1,0 +1,13 @@
+{
+  "airi": {
+    "nhan": "AIRI",
+    "kieu": "url",
+    "url": "https://airi.moeru.ai"
+  },
+  "tro_choi": {
+    "nhan": "Trò chơi lịch sử",
+    "kieu": "trong",
+    "url": "/game",
+    "thu_muc": "$INPUT/airi/vir_pet"
+  }
+}

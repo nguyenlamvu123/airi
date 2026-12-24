@@ -1,0 +1,29 @@
+{
+  "kind": "cua",
+  "goc": "airi/van_phong_gau",
+  "env": [
+    {},
+    {
+      "AIRI_URL": " http://localhost:5173 "
+    },
+    {
+      "GAME_URL": "https://example.com/game",
+      "GAME_DIR": "$INPUT/khac/vir_pet"
+    },
+    {
+      "GAME_DIR": "$INPUT/airi/vir_pet"
+    },
+    {
+      "AIRI_URL": "airi.local"
+    },
+    {
+      "GAME_URL": "ftp://x/game"
+    },
+    {
+      "GAME_DIR": "$INPUT/khong_co"
+    },
+    {
+      "GAME_URL": "/game-rieng"
+    }
+  ]
+}

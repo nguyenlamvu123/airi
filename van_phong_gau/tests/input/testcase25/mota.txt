@@ -1,0 +1,24 @@
+testcase25 — Cấu hình hai cánh cửa: mặc định, đè bằng env, thứ tự ưu tiên, giá trị sai
+=====================================================================================
+
+MỤC ĐÍCH
+    Chốt cua.cau_hinh_cua(env, goc): cửa AIRI dẫn tới AIRI_URL (mặc định AIRI web chính thức
+    https://airi.moeru.ai); cửa trò chơi lấy GAME_URL > GAME_DIR > thư mục vir_pet nằm cạnh van_phong_gau.
+
+ĐẦU VÀO
+    goc = airi/van_phong_gau, cạnh đó là airi/vir_pet GIẢ đủ lichsu/web.py và noidung/chuong.json
+    8 env: {} ; AIRI_URL " http://localhost:5173 " ; GAME_URL https://example.com/game + GAME_DIR sai ;
+    GAME_DIR = vir_pet giả ; AIRI_URL "airi.local" ; GAME_URL "ftp://x/game" ; GAME_DIR thư mục không có ;
+    GAME_URL "/game-rieng"
+
+KỲ VỌNG
+    {} -> AIRI mặc định, trò chơi kieu "trong" (gắn vào văn phòng, url /game, thu_muc vir_pet cạnh bên)
+    AIRI_URL cắt khoảng trắng; GAME_URL thắng GAME_DIR (GAME_DIR sai cũng không báo lỗi khi đã có GAME_URL);
+    GAME_DIR đúng -> "trong"; "/game-rieng" hợp lệ (đường dẫn cùng máy chủ)
+    lỗi: "AIRI_URL phải bắt đầu bằng http:// hoặc https://, nhận 'airi.local'";
+         "GAME_URL phải bắt đầu bằng http://, https:// hoặc /, nhận 'ftp://x/game'";
+         "GAME_DIR=$INPUT/khong_co không phải thư mục trò chơi vir_pet (thiếu lichsu/web.py, noidung/chuong.json)"
+
+VÌ SAO QUAN TRỌNG
+    Mở cửa ra một địa chỉ sai thì người dùng rời văn phòng mà không tới đâu. Khai sai thì phải báo ngay
+    lúc khởi động. Mặc định tự thấy vir_pet cạnh bên để bản checkout chính của airi chạy được không cần khai gì.

@@ -1,0 +1,74 @@
+[
+  {
+    "airi": {
+      "nhan": "AIRI",
+      "kieu": "url",
+      "url": "https://airi.moeru.ai"
+    },
+    "tro_choi": {
+      "nhan": "Trò chơi lịch sử",
+      "kieu": "trong",
+      "url": "/game",
+      "thu_muc": "$INPUT/airi/vir_pet"
+    }
+  },
+  {
+    "airi": {
+      "nhan": "AIRI",
+      "kieu": "url",
+      "url": "http://localhost:5173"
+    },
+    "tro_choi": {
+      "nhan": "Trò chơi lịch sử",
+      "kieu": "trong",
+      "url": "/game",
+      "thu_muc": "$INPUT/airi/vir_pet"
+    }
+  },
+  {
+    "airi": {
+      "nhan": "AIRI",
+      "kieu": "url",
+      "url": "https://airi.moeru.ai"
+    },
+    "tro_choi": {
+      "nhan": "Trò chơi lịch sử",
+      "kieu": "url",
+      "url": "https://example.com/game"
+    }
+  },
+  {
+    "airi": {
+      "nhan": "AIRI",
+      "kieu": "url",
+      "url": "https://airi.moeru.ai"
+    },
+    "tro_choi": {
+      "nhan": "Trò chơi lịch sử",
+      "kieu": "trong",
+      "url": "/game",
+      "thu_muc": "$INPUT/airi/vir_pet"
+    }
+  },
+  {
+    "loi": "AIRI_URL phải bắt đầu bằng http:// hoặc https://, nhận 'airi.local'"
+  },
+  {
+    "loi": "GAME_URL phải bắt đầu bằng http://, https:// hoặc /, nhận 'ftp://x/game'"
+  },
+  {
+    "loi": "GAME_DIR=$INPUT/khong_co không phải thư mục trò chơi vir_pet (thiếu lichsu/web.py, noidung/chuong.json)"
+  },
+  {
+    "airi": {
+      "nhan": "AIRI",
+      "kieu": "url",
+      "url": "https://airi.moeru.ai"
+    },
+    "tro_choi": {
+      "nhan": "Trò chơi lịch sử",
+      "kieu": "url",
+      "url": "/game-rieng"
+    }
+  }
+]

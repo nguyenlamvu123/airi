@@ -1,0 +1,15 @@
+[
+  {
+    "airi": {
+      "nhan": "AIRI",
+      "kieu": "url",
+      "url": "https://airi.moeru.ai"
+    },
+    "tro_choi": {
+      "nhan": "Trò chơi lịch sử",
+      "kieu": "chua_co",
+      "url": null,
+      "goi_y": "chưa có trò chơi: khai GAME_DIR=<thư mục vir_pet> hoặc GAME_URL=<địa chỉ trò chơi> trong .env"
+    }
+  }
+]
