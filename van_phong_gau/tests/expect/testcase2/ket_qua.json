@@ -1,0 +1,82 @@
+[
+  {
+    "lam": "them_nhan_vat",
+    "tra_ve": {
+      "id": 1,
+      "ten": "Content",
+      "vai_tro": "Viết nội dung",
+      "mau": "#9e9e9e",
+      "mo_ta": "",
+      "la_boss": false,
+      "tao_luc": "2026-12-24T09:00:00"
+    }
+  },
+  {
+    "lam": "giao_viec",
+    "tra_ve": {
+      "id": 1,
+      "ma": "T261224-0001",
+      "nhan_vat_id": 1,
+      "ten_nhan_vat": "Content",
+      "tieu_de": "Viết bài giới thiệu sản phẩm",
+      "mo_ta": "Khoảng 300 chữ",
+      "trang_thai": "moi",
+      "bao_cao": null,
+      "chi_phi_usd": null,
+      "mo_hinh": null,
+      "tao_luc": "2026-12-24T09:05:00",
+      "cap_nhat_luc": "2026-12-24T09:05:00"
+    }
+  },
+  {
+    "lam": "bat_dau",
+    "tra_ve": {
+      "id": 1,
+      "ma": "T261224-0001",
+      "nhan_vat_id": 1,
+      "ten_nhan_vat": "Content",
+      "tieu_de": "Viết bài giới thiệu sản phẩm",
+      "mo_ta": "Khoảng 300 chữ",
+      "trang_thai": "dang_thuc_hien",
+      "bao_cao": null,
+      "chi_phi_usd": null,
+      "mo_hinh": null,
+      "tao_luc": "2026-12-24T09:05:00",
+      "cap_nhat_luc": "2026-12-24T09:10:00"
+    }
+  },
+  {
+    "lam": "bao_cao",
+    "tra_ve": {
+      "id": 1,
+      "ma": "T261224-0001",
+      "nhan_vat_id": 1,
+      "ten_nhan_vat": "Content",
+      "tieu_de": "Viết bài giới thiệu sản phẩm",
+      "mo_ta": "Khoảng 300 chữ",
+      "trang_thai": "cho_duyet",
+      "bao_cao": "Đã viết xong bản nháp 310 chữ.",
+      "chi_phi_usd": 0.0123,
+      "mo_hinh": "claude-opus-5-6",
+      "tao_luc": "2026-12-24T09:05:00",
+      "cap_nhat_luc": "2026-12-24T10:00:00"
+    }
+  },
+  {
+    "lam": "duyet",
+    "tra_ve": {
+      "id": 1,
+      "ma": "T261224-0001",
+      "nhan_vat_id": 1,
+      "ten_nhan_vat": "Content",
+      "tieu_de": "Viết bài giới thiệu sản phẩm",
+      "mo_ta": "Khoảng 300 chữ",
+      "trang_thai": "hoan_thanh",
+      "bao_cao": "Đã viết xong bản nháp 310 chữ.",
+      "chi_phi_usd": 0.0123,
+      "mo_hinh": "claude-opus-5-6",
+      "tao_luc": "2026-12-24T09:05:00",
+      "cap_nhat_luc": "2026-12-24T10:30:00"
+    }
+  }
+]

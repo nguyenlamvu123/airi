@@ -1,0 +1,17 @@
+testcase8 — Lọc danh sách việc theo trạng thái (dùng cho các tab)
+=================================================================
+
+MỤC ĐÍCH
+    Chốt VanPhong.danh_sach_viec(trang_thai): mỗi tab giao diện chỉ thấy đúng việc của nó.
+
+ĐẦU VÀO
+    1 nhân vật, 3 việc; bat_dau #2; huy #3
+    lọc 'moi', 'dang_thuc_hien', 'huy', không lọc, và trạng thái lạ 'xong'
+
+KỲ VỌNG
+    ket_qua: [#1], [#2], [#3], [#1, #2, #3] (theo id), rồi lỗi
+    "trạng thái lạ 'xong' (hợp lệ: moi, dang_thuc_hien, cho_duyet, hoan_thanh, huy)"
+
+VÌ SAO QUAN TRỌNG
+    Tab "Danh sách" và các tab theo trạng thái trên ảnh gốc đều đọc từ hàm này.
+    Trạng thái lạ phải báo lỗi, nếu không tab sẽ trống mà không ai biết vì sao.

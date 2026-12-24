@@ -1,0 +1,50 @@
+{
+  "kind": "kich_ban",
+  "buoc": [
+    {
+      "t": "2026-12-24T09:00:00",
+      "lam": "them_nhan_vat",
+      "ten": "Content",
+      "vai_tro": "Viết nội dung",
+      "mau": "#9e9e9e"
+    },
+    {
+      "lam": "giao_viec",
+      "nhan_vat_id": 1,
+      "tieu_de": "Bài blog"
+    },
+    {
+      "lam": "bat_dau",
+      "viec_id": 1
+    },
+    {
+      "lam": "xoa_nhan_vat",
+      "nhan_vat_id": 1
+    },
+    {
+      "t": "2026-12-24T09:20:00",
+      "lam": "huy",
+      "viec_id": 1
+    },
+    {
+      "lam": "xoa_nhan_vat",
+      "nhan_vat_id": 1
+    },
+    {
+      "lam": "xoa_nhan_vat",
+      "nhan_vat_id": 1
+    },
+    {
+      "lam": "giao_viec",
+      "nhan_vat_id": 1,
+      "tieu_de": "Bài mới"
+    },
+    {
+      "t": "2026-12-24T09:30:00",
+      "lam": "them_nhan_vat",
+      "ten": "Content",
+      "vai_tro": "Viết nội dung",
+      "mau": "#9e9e9e"
+    }
+  ]
+}

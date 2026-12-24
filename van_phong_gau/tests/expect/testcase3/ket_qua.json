@@ -1,0 +1,116 @@
+[
+  {
+    "lam": "them_nhan_vat",
+    "tra_ve": {
+      "id": 1,
+      "ten": "Social",
+      "vai_tro": "Mạng xã hội",
+      "mau": "#f5c518",
+      "mo_ta": "",
+      "la_boss": false,
+      "tao_luc": "2026-12-24T09:00:00"
+    }
+  },
+  {
+    "lam": "giao_viec",
+    "tra_ve": {
+      "id": 1,
+      "ma": "T261224-0001",
+      "nhan_vat_id": 1,
+      "ten_nhan_vat": "Social",
+      "tieu_de": "Lên lịch đăng bài tuần 52",
+      "mo_ta": "",
+      "trang_thai": "moi",
+      "bao_cao": null,
+      "chi_phi_usd": null,
+      "mo_hinh": null,
+      "tao_luc": "2026-12-24T09:10:00",
+      "cap_nhat_luc": "2026-12-24T09:10:00"
+    }
+  },
+  {
+    "lam": "bat_dau",
+    "tra_ve": {
+      "id": 1,
+      "ma": "T261224-0001",
+      "nhan_vat_id": 1,
+      "ten_nhan_vat": "Social",
+      "tieu_de": "Lên lịch đăng bài tuần 52",
+      "mo_ta": "",
+      "trang_thai": "dang_thuc_hien",
+      "bao_cao": null,
+      "chi_phi_usd": null,
+      "mo_hinh": null,
+      "tao_luc": "2026-12-24T09:10:00",
+      "cap_nhat_luc": "2026-12-24T09:20:00"
+    }
+  },
+  {
+    "lam": "bao_cao",
+    "tra_ve": {
+      "id": 1,
+      "ma": "T261224-0001",
+      "nhan_vat_id": 1,
+      "ten_nhan_vat": "Social",
+      "tieu_de": "Lên lịch đăng bài tuần 52",
+      "mo_ta": "",
+      "trang_thai": "cho_duyet",
+      "bao_cao": "Lịch 5 bài",
+      "chi_phi_usd": 0.01,
+      "mo_hinh": "claude-opus-5-6",
+      "tao_luc": "2026-12-24T09:10:00",
+      "cap_nhat_luc": "2026-12-24T09:30:00"
+    }
+  },
+  {
+    "lam": "tra_lai",
+    "tra_ve": {
+      "id": 1,
+      "ma": "T261224-0001",
+      "nhan_vat_id": 1,
+      "ten_nhan_vat": "Social",
+      "tieu_de": "Lên lịch đăng bài tuần 52",
+      "mo_ta": "",
+      "trang_thai": "dang_thuc_hien",
+      "bao_cao": "Lịch 5 bài",
+      "chi_phi_usd": 0.01,
+      "mo_hinh": "claude-opus-5-6",
+      "tao_luc": "2026-12-24T09:10:00",
+      "cap_nhat_luc": "2026-12-24T09:40:00"
+    }
+  },
+  {
+    "lam": "bao_cao",
+    "tra_ve": {
+      "id": 1,
+      "ma": "T261224-0001",
+      "nhan_vat_id": 1,
+      "ten_nhan_vat": "Social",
+      "tieu_de": "Lên lịch đăng bài tuần 52",
+      "mo_ta": "",
+      "trang_thai": "cho_duyet",
+      "bao_cao": "Lịch 6 bài, thêm thứ Bảy",
+      "chi_phi_usd": 0.015,
+      "mo_hinh": "claude-opus-5-6",
+      "tao_luc": "2026-12-24T09:10:00",
+      "cap_nhat_luc": "2026-12-24T09:50:00"
+    }
+  },
+  {
+    "lam": "duyet",
+    "tra_ve": {
+      "id": 1,
+      "ma": "T261224-0001",
+      "nhan_vat_id": 1,
+      "ten_nhan_vat": "Social",
+      "tieu_de": "Lên lịch đăng bài tuần 52",
+      "mo_ta": "",
+      "trang_thai": "hoan_thanh",
+      "bao_cao": "Lịch 6 bài, thêm thứ Bảy",
+      "chi_phi_usd": 0.015,
+      "mo_hinh": "claude-opus-5-6",
+      "tao_luc": "2026-12-24T09:10:00",
+      "cap_nhat_luc": "2026-12-24T10:00:00"
+    }
+  }
+]

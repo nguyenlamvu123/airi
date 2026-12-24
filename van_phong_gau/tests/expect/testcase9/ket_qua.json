@@ -1,0 +1,69 @@
+[
+  {
+    "lam": "them_nhan_vat",
+    "tra_ve": {
+      "id": 1,
+      "ten": "SEO",
+      "vai_tro": "Nhân viên SEO",
+      "mau": "#f2f2f2",
+      "mo_ta": "Nghiên cứu từ khoá, tối ưu nội dung web.",
+      "la_boss": false,
+      "tao_luc": "2026-12-24T09:00:00"
+    }
+  },
+  {
+    "lam": "giao_viec",
+    "tra_ve": {
+      "id": 1,
+      "ma": "T261224-0001",
+      "nhan_vat_id": 1,
+      "ten_nhan_vat": "SEO",
+      "tieu_de": "Nghiên cứu từ khoá 'vay tiêu dùng'",
+      "mo_ta": "",
+      "trang_thai": "moi",
+      "bao_cao": null,
+      "chi_phi_usd": null,
+      "mo_hinh": null,
+      "tao_luc": "2026-12-24T09:00:00",
+      "cap_nhat_luc": "2026-12-24T09:00:00"
+    }
+  },
+  {
+    "lam": "lam_viec",
+    "tra_ve": {
+      "id": 1,
+      "ma": "T261224-0001",
+      "nhan_vat_id": 1,
+      "ten_nhan_vat": "SEO",
+      "tieu_de": "Nghiên cứu từ khoá 'vay tiêu dùng'",
+      "mo_ta": "",
+      "trang_thai": "cho_duyet",
+      "bao_cao": "[SEO] Đã làm xong: Nghiên cứu từ khoá 'vay tiêu dùng'. (Báo cáo giả lập, không gọi Claude.)",
+      "chi_phi_usd": 0.0,
+      "mo_hinh": "gia_lap",
+      "tao_luc": "2026-12-24T09:00:00",
+      "cap_nhat_luc": "2026-12-24T09:10:00"
+    }
+  },
+  {
+    "lam": "duyet",
+    "tra_ve": {
+      "id": 1,
+      "ma": "T261224-0001",
+      "nhan_vat_id": 1,
+      "ten_nhan_vat": "SEO",
+      "tieu_de": "Nghiên cứu từ khoá 'vay tiêu dùng'",
+      "mo_ta": "",
+      "trang_thai": "hoan_thanh",
+      "bao_cao": "[SEO] Đã làm xong: Nghiên cứu từ khoá 'vay tiêu dùng'. (Báo cáo giả lập, không gọi Claude.)",
+      "chi_phi_usd": 0.0,
+      "mo_hinh": "gia_lap",
+      "tao_luc": "2026-12-24T09:00:00",
+      "cap_nhat_luc": "2026-12-24T09:20:00"
+    }
+  },
+  {
+    "lam": "lam_viec",
+    "loi": "việc #1 đang 'Hoàn thành', không thể giao cho nhân viên làm (cần 'Nhiệm vụ mới' hoặc 'Đang thực hiện')"
+  }
+]

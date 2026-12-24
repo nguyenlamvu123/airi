@@ -1,0 +1,21 @@
+testcase13 — Mô hình dự phòng trả lời, Boss trả lại, Claude làm lại có đọc góp ý
+=================================================================================
+
+MỤC ĐÍCH
+    Chốt hai điều của NhanVienClaude: (1) giá tính theo mô hình THỰC SỰ trả lời (response.model),
+    không theo mô hình yêu cầu; (2) khi làm lại sau tra_lai, lời gọi gửi kèm báo cáo cũ và lý do trả lại.
+
+ĐẦU VÀO
+    nhan_vien = claude; them SEO; giao "So sánh 3 đối thủ"
+    lam_viec #1 -> phản hồi giả lập do claude-opus-4-8 trả lời (kịch bản giả định fallback), usage 1000/1000
+    tra_lai #1 lý do "Thiếu số liệu so sánh"
+    lam_viec #1 -> phản hồi claude-opus-5-6, usage 2000/500; duyet #1
+
+KỲ VỌNG
+    trang_thai: chi_phi_usd 0.048 = 0.03 (giá Opus 4.8: 5/25) + 0.018 (giá Opus 5.6: 4/20);
+                mo_hinh claude-opus-5-6 (lần trả lời cuối); 'hoan_thanh'
+    goi.json  : lời gọi 2 có "Bản 1" và "Thiếu số liệu so sánh" trong nội dung gửi đi
+
+VÌ SAO QUAN TRỌNG
+    Bật fallback thì mô hình trả lời có thể khác mô hình yêu cầu; tính theo giá yêu cầu là sai tiền.
+    Không gửi lý do trả lại thì Claude làm lại y như cũ và Boss trả lại mãi.

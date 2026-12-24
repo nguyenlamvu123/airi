@@ -1,0 +1,18 @@
+testcase14 — Bố trí cảnh 3D: Boss ngồi trước, nhân viên xếp hàng, nhãn trạng thái theo việc
+==========================================================================================
+
+MỤC ĐÍCH
+    Chốt bo_tri.bo_tri: vị trí bàn của từng bé gấu và chữ trạng thái hiện trên đầu.
+
+ĐẦU VÀO
+    nhân vật: #1 Boss (la_boss), #2 SEO, #3 Content
+    việc: SEO có 1 'dang_thuc_hien' + 1 'cho_duyet'; Content có 1 'cho_duyet' + 1 'hoan_thanh'; Boss không có việc
+
+KỲ VỌNG
+    Boss    : (x 0, y -3), trạng thái "2 báo cáo chờ duyệt" (Boss rảnh nên hiện số báo cáo chờ mình duyệt)
+    SEO     : (x -3, y 1), "Đang làm việc" (đang làm được ưu tiên hơn chờ duyệt)
+    Content : (x 0, y 1), "Chờ Boss duyệt"
+    so_viec : đếm đủ 5 trạng thái cho từng người
+
+VÌ SAO QUAN TRỌNG
+    Giao diện chỉ vẽ theo kết quả hàm này; giữ phần tính toán ngoài NiceGUI để test được.

@@ -1,0 +1,13 @@
+[
+  {
+    "stop_reason": "refusal",
+    "stop_details": {
+      "category": "gia_lap",
+      "explanation": "phản hồi giả lập"
+    },
+    "usage": {
+      "input_tokens": 800,
+      "output_tokens": 0
+    }
+  }
+]

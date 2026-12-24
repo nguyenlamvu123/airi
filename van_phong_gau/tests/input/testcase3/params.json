@@ -1,0 +1,50 @@
+{
+  "kind": "kich_ban",
+  "buoc": [
+    {
+      "t": "2026-12-24T09:00:00",
+      "lam": "them_nhan_vat",
+      "ten": "Social",
+      "vai_tro": "Mạng xã hội",
+      "mau": "#f5c518"
+    },
+    {
+      "t": "2026-12-24T09:10:00",
+      "lam": "giao_viec",
+      "nhan_vat_id": 1,
+      "tieu_de": "Lên lịch đăng bài tuần 52"
+    },
+    {
+      "t": "2026-12-24T09:20:00",
+      "lam": "bat_dau",
+      "viec_id": 1
+    },
+    {
+      "t": "2026-12-24T09:30:00",
+      "lam": "bao_cao",
+      "viec_id": 1,
+      "noi_dung": "Lịch 5 bài",
+      "chi_phi_usd": 0.01,
+      "mo_hinh": "claude-opus-5-6"
+    },
+    {
+      "t": "2026-12-24T09:40:00",
+      "lam": "tra_lai",
+      "viec_id": 1,
+      "ly_do": "Thiếu bài cho thứ Bảy"
+    },
+    {
+      "t": "2026-12-24T09:50:00",
+      "lam": "bao_cao",
+      "viec_id": 1,
+      "noi_dung": "Lịch 6 bài, thêm thứ Bảy",
+      "chi_phi_usd": 0.005,
+      "mo_hinh": "claude-opus-5-6"
+    },
+    {
+      "t": "2026-12-24T10:00:00",
+      "lam": "duyet",
+      "viec_id": 1
+    }
+  ]
+}
