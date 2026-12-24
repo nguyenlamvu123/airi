@@ -7,7 +7,8 @@ Bear Office có các bé gấu 3D, bấm vào để xem thông tin, giao việc,
 - **Phạm vi:**
   - cảnh 3D có bé gấu cử động (một file JS duy nhất là `van_phong/gau.js`);
   - nhân vật và nhiệm vụ lưu SQLite;
-  - nhân viên làm việc bằng OpenCode, Claude Code, Claude API hoặc giả lập.
+  - nhân viên làm việc bằng OpenCode, Claude Code, Claude API hoặc giả lập;
+  - hai cánh cửa trên tường sau: một dẫn tới AIRI, một dẫn tới trò chơi lịch sử "Loạn thế phân tranh".
 - **Ngoài phạm vi:** đăng nhập, Boss tự giao việc bằng Claude.
 
 **Dùng khi** cần thử nhanh giao diện văn phòng agent trên một máy.
@@ -32,6 +33,13 @@ CLI nào chưa cài thì khung ghi "(chưa cài)", và khi bấm "Làm việc" s
 | Claude Code | `claude -p --output-format json` trong thư mục việc | Claude Code đã đăng nhập; tốn hạn mức của tài khoản đó |
 | Claude API | một lời gọi Messages API (`claude-opus-5-6`) | `ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart` |
 | Giả lập | báo cáo dựng sẵn | không cần gì, không tốn tiền |
+
+**Không có AI nào (chưa cài opencode, Claude Code, không có khoá API) văn phòng vẫn chạy đủ:**
+- cảnh 3D, bé gấu cử động, giao việc, duyệt / trả lại, lịch sử;
+- hai cánh cửa và trò chơi lịch sử (trò chơi không dùng LLM).
+
+Chỉ nút "Làm việc" cần một nhân viên: chọn "Giả lập" ở khung "Nhân viên làm bằng", hoặc khai `NHAN_VIEN=gia_lap` để khung chọn sẵn.
+Nếu khung để OpenCode mà máy chưa cài thì bấm "Làm việc" chỉ hiện lệnh cài; việc dừng ở "Đang thực hiện" cho tới khi đổi nhân viên và bấm lại.
 
 - **Thư mục việc:** mỗi việc có một thư mục riêng `THU_MUC_VIEC/<mã việc>/`, mặc định `~/.local/share/van_phong_gau/viec`.
   - CLI chạy trong thư mục đó và để tệp kết quả ở đó; báo cáo liệt kê các tệp này.
@@ -67,6 +75,20 @@ Hoạt ảnh chạy hoàn toàn trong trình duyệt. Python chỉ ra lệnh, kh
 - **Tự sinh hoạt** (công tắc ở thanh trên): gấu rảnh thỉnh thoảng tự vươn vai, uống nước, đi pha cà phê, ra sofa.
 - **Mô hình `.glb`:** chỉ đi lại, nhún, nhảy. Nếu file có animation clip thì `gau.js` chọn clip theo tên (walk, idle, wave…).
 
+### Hai cánh cửa
+
+Bấm vào cửa trên tường sau, hoặc hai nút biểu tượng trên thanh trên: cánh cửa mở ra rồi trang chuyển sang nơi cửa dẫn tới.
+Muốn quay lại văn phòng thì bấm nút Lùi của trình duyệt.
+
+- **Cửa AIRI (tím):** dẫn tới `AIRI_URL`, mặc định là AIRI web chính thức https://airi.moeru.ai.
+  - Văn phòng không tự phát AIRI web: `apps/stage-web` dùng `createWebHistory()` và không đặt `base`, nên AIRI phải chạy ở gốc tên miền riêng.
+  - Muốn dùng bản AIRI của mình thì chạy nó ở cổng khác, rồi đặt `AIRI_URL`.
+- **Cửa trò chơi lịch sử (nâu):** trò chơi trước đây nằm trong AIRI web (`/game?embed=airi`, nhánh `feat/history-game-web`). Giờ nó đứng riêng sau cửa này và tự phát giọng đọc.
+  - Có `GAME_URL`: cửa dẫn tới địa chỉ đó, ví dụ server riêng của vir_pet đang mở công khai qua ngrok.
+  - Không có `GAME_URL`: văn phòng nạp gói `lichsu` từ `GAME_DIR` (repo vir_pet), hoặc từ thư mục `vir_pet` nằm cạnh `van_phong_gau`. Bản checkout chính của airi có sẵn thư mục này; worktree thì không. Văn phòng gắn `/game` vào chính tiến trình của mình (một tiến trình, một cổng) và bỏ route `/` mà `dung_server` của vir_pet tự thêm.
+  - Không tìm thấy trò chơi, hoặc nạp lỗi: cửa ghi "(chưa có)", bấm vào thì hiện cách khai; văn phòng vẫn chạy.
+- **Đừng mở văn phòng ra Internet (ngrok) chỉ để người chơi vào trò chơi.** Văn phòng chưa có đăng nhập, và có nút cho tác tử CLI làm việc trên máy này. Trò chơi công khai thì để chạy bằng server riêng của vir_pet, rồi trỏ `GAME_URL` tới đó.
+
 ## Cấu hình (`.env` cạnh `chay.py` hoặc biến môi trường, đều tuỳ chọn)
 
 Xem đủ trong `.env.example`. Giá trị sai thì báo lỗi ngay lúc khởi động.
@@ -80,6 +102,9 @@ Xem đủ trong `.env.example`. Giá trị sai thì báo lỗi ngay lúc khởi 
 | `TAC_TU_TIMEOUT` | `900` | số giây tối đa một lần chạy CLI, quá thì dừng |
 | `THU_MUC_VIEC` | `~/.local/share/van_phong_gau/viec` | thư mục việc của tác tử CLI |
 | `CLAUDE_MODEL`, `CLAUDE_EFFORT` | `claude-opus-5-6`, `medium` | cho Claude API |
+| `AIRI_URL` | `https://airi.moeru.ai` | cửa AIRI dẫn tới đâu (http/https) |
+| `GAME_URL` | trống | trò chơi chạy ở nơi khác (http/https hoặc đường dẫn bắt đầu bằng `/`); có thì không nạp vir_pet |
+| `GAME_DIR` | thư mục `vir_pet` cạnh `van_phong_gau` | repo vir_pet để gắn `/game` vào văn phòng; khai sai thì báo lỗi lúc khởi động |
 | `HOST`, `PORT` | `127.0.0.1`, `8080` | chưa có đăng nhập nên mặc định chỉ nghe trên máy mình |
 | `VAN_PHONG_DB` | `du_lieu/van_phong.db` | file SQLite |
 | `MO_HINH_GAU` | trống | tên file `.glb` trong `mo_hinh/`; trống thì bé gấu dựng bằng khối cầu |
@@ -94,6 +119,9 @@ van_phong/tac_tu.py     NhanVienClaudeCode, NhanVienOpenCode: chạy CLI trong t
 van_phong/bo_tri.py     vị trí bàn, chữ trạng thái, hành động gốc của từng bé gấu (thuần Python, có test)
 van_phong/hinh_gau.py   lớp Gau (Object3D) gửi lệnh cho gau.js
 van_phong/gau.js        bé gấu có khớp và hoạt ảnh (three.js qua "nicegui-scene")
+van_phong/cua.py        cau_hinh_cua, gan_tro_choi, chuan_bi_cua: hai cánh cửa, gắn /game của vir_pet
+van_phong/hinh_cua.py   lớp Cua (Object3D) gửi lệnh mở / đóng cho cua.js
+van_phong/cua.js        cánh cửa có bản lề, tấm sáng phía sau
 van_phong/giao_dien.py  NiceGUI: cảnh 3D + bảng Nhân vật / Nhiệm vụ / Lịch sử (không có unittest)
 tests/                  golden-file: input/testcaseN, expect/testcaseN, runner test_van_phong.py
 ```
@@ -104,11 +132,12 @@ tests/                  golden-file: input/testcaseN, expect/testcaseN, runner t
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
-Có 24 testcase, mỗi testcase là một thư mục kèm `mota.txt` mô tả bằng tiếng Việt. Không gọi mạng, không chạy CLI thật:
+Có 30 testcase, mỗi testcase là một thư mục kèm `mota.txt` mô tả bằng tiếng Việt. Không gọi mạng, không chạy CLI thật:
 - client Anthropic được thay bằng client giả, chạy theo `responses.json`;
-- `subprocess.run` được thay bằng tiến trình giả, chạy theo `tien_trinh.json`.
+- `subprocess.run` được thay bằng tiến trình giả, chạy theo `tien_trinh.json`;
+- vir_pet là bản giả nằm trong `tests/input/testcaseN/airi/vir_pet`, còn `nicegui.app` được thay bằng app giả.
 
-`gau.js`, `hinh_gau.py`, `giao_dien.py` không có unittest; các phần này được kiểm bằng tay qua Chrome headless (mục dưới).
+`gau.js`, `hinh_gau.py`, `cua.js`, `hinh_cua.py`, `giao_dien.py` không có unittest; các phần này được kiểm bằng tay qua Chrome headless (mục dưới).
 
 ## Đã kiểm và chưa kiểm (24/12/2026, NiceGUI 4.1.0, Claude Code 2.1.358)
 
@@ -122,6 +151,10 @@ Cách kiểm: Chrome headless điều khiển qua DevTools Protocol. Script bấ
   - Việc chờ duyệt thì gấu chống cằm, Boss cúi đọc. Duyệt thì gấu nhảy mừng.
   - Chế độ tự sinh hoạt tự đi pha cà phê.
   - Chọn OpenCode khi máy chưa cài: hiện lỗi kèm lệnh cài. Đổi sang Giả lập: việc đi trọn tới Hoàn thành.
+  - Cửa (24/12/2026, với vir_pet thật):
+    - Bấm cửa trò chơi: cánh cửa mở rồi trang sang `/game`, chơi được ván "Nhập môn"; `/` vẫn là văn phòng; repo vir_pet không đổi file nào.
+    - Lùi về văn phòng, bấm cửa AIRI: sang `AIRI_URL` (lần kiểm trỏ tới một trang giả trên máy).
+    - Không có vir_pet: `/game` trả 404, bấm cửa chỉ hiện gợi ý.
 - **Chưa kiểm:**
   - **Chưa chạy `claude -p` và `opencode run` thật.** Cả hai chỉ chạy với tiến trình giả trong test.
     - Claude Code: dạng JSON lấy theo output thật của Claude Code 2.1.312 lưu trong AIRI.

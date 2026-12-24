@@ -10,6 +10,10 @@ mesh con vẫn về đúng bé gấu (find_object_with_id trong nicegui/elements
 Khung "Nhân viên làm bằng" chọn ai làm việc khi bấm "Làm việc": OpenCode (mặc định), Claude Code, Claude API,
 Giả lập. Nhân viên dựng lần đầu khi được dùng rồi giữ lại cho mọi tab.
 
+Bức tường sau có hai cánh cửa (cua.py, hinh_cua.Cua + cua.js): bấm vào thì cửa mở rồi chuyển trang sang AIRI hoặc
+trò chơi lịch sử (/game, gắn vào cùng tiến trình). Cửa "chua_co" chỉ hiện gợi ý cách khai. Hai nút trên thanh trên
+làm việc y như bấm cửa, phòng khi xoay camera không thấy cửa.
+
 Nhiều tab trình duyệt dùng chung một file SQLite; mỗi tab tự dò thay đổi 2 giây một lần để vẽ lại.
 """
 import math
@@ -20,6 +24,7 @@ from nicegui import app, run, ui
 
 from .bo_tri import bo_tri
 from .du_lieu import TEN_TRANG_THAI, TRANG_THAI, LoiVanPhong
+from .hinh_cua import Cua
 from .hinh_gau import DI_TOI, HANH_DONG_TAY, Gau
 from .nhan_vien import LOAI_NHAN_VIEN, chon_nhan_vien, lam_viec, thu_muc_viec_mac_dinh
 
@@ -31,6 +36,9 @@ TEN_LOAI = {"opencode": "OpenCode", "claudecode": "Claude Code", "claude": "Clau
             "gia_lap": "Giả lập (không tốn tiền)"}
 LENH_CLI = {"opencode": "opencode", "claudecode": "claude"}
 DIEM = {"sofa": [7.5, -1.0], "ca_phe": [-7.5, -1.2]}     # chỗ gấu đứng trước sofa / máy cà phê (toạ độ thế giới)
+# cửa: (khoá trong cấu hình cửa, x trên tường sau, màu cánh, màu tấm sáng phía sau, biểu tượng nút)
+CUA = (("airi", -4.5, "#7e57c2", "#f3e5f5", "face_3"), ("tro_choi", 4.5, "#8d6e63", "#f4ecdc", "castle"))
+TUONG_Y = 7.5
 
 
 def _nhan_loai(loai):
@@ -56,8 +64,10 @@ def _ve_trang_tri(scene):
             scene.sphere(0.6).move(0, 0, 1.1).material("#66bb6a")
 
 
-def dung_trang(vp, env, thu_muc_viec=None, thu_muc_mo_hinh=None, mo_hinh_gau=None):
-    """Đăng ký trang '/'. env: biến môi trường cho chon_nhan_vien (NHAN_VIEN là lựa chọn mặc định của khung)."""
+def dung_trang(vp, env, thu_muc_viec=None, thu_muc_mo_hinh=None, mo_hinh_gau=None, cua=None):
+    """Đăng ký trang '/'. env: biến môi trường cho chon_nhan_vien (NHAN_VIEN là lựa chọn mặc định của khung).
+    cua: kết quả cua.chuan_bi_cua ({"airi": ..., "tro_choi": ...}); None = không vẽ cửa."""
+    cua = cua or {}
     url_glb = ""
     if thu_muc_mo_hinh and mo_hinh_gau and (Path(thu_muc_mo_hinh) / mo_hinh_gau).is_file():
         app.add_static_files("/mo_hinh", thu_muc_mo_hinh)
@@ -157,6 +167,17 @@ def dung_trang(vp, env, thu_muc_viec=None, thu_muc_mo_hinh=None, mo_hinh_gau=Non
             if thu(vp.duyet, v["id"], bao=f"Đã duyệt {v['ma']}") and v["nhan_vat_id"] in gau_map:
                 gau_map[v["nhan_vat_id"]]["gau"].lam("nhay_mung", 3)
 
+        cua_3d = {}
+
+        def qua_cua(ten):
+            c = cua[ten]
+            if c["kieu"] == "chua_co":
+                ui.notify(f"Cửa {c['nhan']}: {c['goi_y']}", type="warning", multi_line=True)
+                return
+            cua_3d[ten].mo()
+            ui.notify(f"Mở cửa {c['nhan']}…")
+            ui.timer(0.9, lambda: ui.navigate.to(c["url"]), once=True)   # chờ cánh cửa mở xong
+
         def bat_tu_song(e):
             trang_thai["tu_song"] = e.value
             for g in gau_map.values():
@@ -170,6 +191,10 @@ def dung_trang(vp, env, thu_muc_viec=None, thu_muc_mo_hinh=None, mo_hinh_gau=Non
                                   value=mac_dinh if mac_dinh in LOAI_NHAN_VIEN else "opencode",
                                   label="Nhân viên làm bằng").props("dark dense outlined").classes("w-60")
             ui.switch("Tự sinh hoạt", value=True, on_change=bat_tu_song).props("dark color=amber")
+            for ten, _x, _mau, _sau, bieu_tuong in CUA:
+                if ten in cua:
+                    ui.button(icon=bieu_tuong, on_click=lambda ten=ten: qua_cua(ten)).props("flat round color=white") \
+                        .tooltip(f"Cửa {cua[ten]['nhan']}")
             nhan_tien = ui.label()
             ui.button("Giao việc", icon="add_task", on_click=lambda: mo_giao(trang_thai["chon"])) \
                 .props("color=white text-color=brown-10")
@@ -213,6 +238,15 @@ def dung_trang(vp, env, thu_muc_viec=None, thu_muc_mo_hinh=None, mo_hinh_gau=Non
 
         with scene:
             _ve_trang_tri(scene)
+            if cua:
+                scene.box(22, 0.2, 3.2).move(0, TUONG_Y + 0.25, 1.6).material("#efe4d2")      # tường sau
+            for ten, x, mau, mau_sau, _bieu_tuong in CUA:
+                if ten not in cua:
+                    continue
+                c = cua[ten]
+                with Cua(mau, mau_sau).move(x, TUONG_Y, 0).with_name(f"cua:{ten}") as cua_3d[ten]:
+                    scene.text(f"🚪 {c['nhan']}" + ("\n(chưa có)" if c["kieu"] == "chua_co" else ""), KIEU_NHAN) \
+                        .move(0, 0, 2.95)
 
         # ------------------------------------------------------------ cảnh 3D: giữ gấu, chỉ cập nhật phần đổi
         def tao_gau(o):
@@ -257,6 +291,9 @@ def dung_trang(vp, env, thu_muc_viec=None, thu_muc_mo_hinh=None, mo_hinh_gau=Non
 
         def khi_bam(e):
             for hit in e.hits:
+                if (hit.object_name or "").startswith("cua:"):
+                    qua_cua(hit.object_name[4:])
+                    return
                 if (hit.object_name or "").startswith("nv:"):
                     trang_thai["chon"] = int(hit.object_name[3:])
                     tabs.value = tab_nv
@@ -404,6 +441,6 @@ def dung_trang(vp, env, thu_muc_viec=None, thu_muc_mo_hinh=None, mo_hinh_gau=Non
             if dau_van() != trang_thai["dau_van"]:
                 lam_moi()
 
-        scene.move_camera(x=0, y=-11, z=8, look_at_x=0, look_at_y=0.5, look_at_z=0.8, duration=0)
+        scene.move_camera(x=0, y=-11, z=8.5, look_at_x=0, look_at_y=1.5, look_at_z=0.8, duration=0)
         lam_moi()
         ui.timer(2.0, do_thay_doi)
