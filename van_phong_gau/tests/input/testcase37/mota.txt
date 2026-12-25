@@ -1,0 +1,19 @@
+testcase37 — Ghép tuyendung bằng include và cấu hình nginx cho AIRI
+=================================================================
+
+MỤC ĐÍCH
+    Chốt compose.tuyendung.yml: chỉ include NGUYÊN file compose của repo tuyendung (../../tuyendung, cạnh repo airi),
+    không chép lại dịch vụ; và docker/airi-nginx.conf: AIRI web là SPA (createWebHistory) nên đường dẫn không phải
+    file phải trả index.html.
+
+ĐẦU VÀO
+    van_phong_gau/compose.tuyendung.yml, van_phong_gau/docker/airi-nginx.conf (file thật)
+
+KỲ VỌNG
+    include [{path: ../../tuyendung/docker-compose.yml}]; nginx: listen 80, root /usr/share/nginx/html,
+    try_files $uri $uri/ $uri.html /index.html
+
+VÌ SAO QUAN TRỌNG
+    Chép dịch vụ của tuyendung sang đây thì hai nơi lệch nhau dần (repo tuyendung đã chốt mongo trong compose, web
+    nghe 127.0.0.1:8000, container cào chạy tay). Thiếu try_files thì mở thẳng <AIRI>/settings/providers (hướng dẫn
+    cấu hình AIRI dùng đường dẫn này) sẽ ra 404.

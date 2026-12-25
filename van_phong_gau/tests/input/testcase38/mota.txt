@@ -1,0 +1,17 @@
+testcase38 — Mọi biến compose đều được ghi trong .env.example
+=============================================================
+
+MỤC ĐÍCH
+    Chốt rằng biến nào docker-compose.yml / compose.tuyendung.yml đọc (${...}) cũng có dòng giải thích trong
+    .env.example, để người dùng biết chỗ chỉnh.
+
+ĐẦU VÀO
+    van_phong_gau/docker-compose.yml, compose.tuyendung.yml, .env.example (file thật)
+
+KỲ VỌNG
+    bien_compose = [AIRI_IMAGE, AIRI_URL_DOCKER, GAU_GID, GAU_UID, NHAN_VIEN_DOCKER, OLLAMA_IMAGE, PORT, TUYENDUNG_URL,
+    VAN_PHONG_HOST, VIR_PET_DIR]; thieu_trong_env_example = []
+
+VÌ SAO QUAN TRỌNG
+    GAU_UID / GAU_GID sai là container không ghi được du_lieu/; VIR_PET_DIR sai là mất cửa trò chơi. Biến không
+    được ghi lại thì chỉ đọc YAML mới biết.

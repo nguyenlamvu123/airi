@@ -1,0 +1,18 @@
+testcase36 — Dockerfile và .dockerignore: image chỉ chứa thứ cần để chạy
+====================================================================
+
+MỤC ĐÍCH
+    Chốt image của văn phòng: python:3.12-slim, cài requirements.txt, chỉ chép chay.py và van_phong/, chạy bằng
+    user không phải root, giá trị mặc định an toàn (127.0.0.1, Giả lập, dữ liệu dưới /data); .dockerignore loại
+    .env, .venv, dữ liệu, test, tài liệu, công cụ.
+
+ĐẦU VÀO
+    van_phong_gau/Dockerfile, van_phong_gau/.dockerignore (file thật)
+
+KỲ VỌNG
+    compose.json.dockerfile: đúng thứ tự FROM, ENV, WORKDIR, COPY requirements, RUN pip, COPY chay.py, COPY
+    van_phong, USER 1000:1000, CMD ["python", "chay.py"]; dockerignore có .env, .venv/, du_lieu/, *.db, tests/...
+
+VÌ SAO QUAN TRỌNG
+    .env có thể chứa ANTHROPIC_API_KEY: lọt vào image là lộ khoá khi đẩy image đi đâu. Chạy root trong container
+    thì file sinh ra trong du_lieu/ và vir_pet thành của root trên máy.

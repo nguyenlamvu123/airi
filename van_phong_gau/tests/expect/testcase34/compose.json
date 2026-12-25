@@ -1,0 +1,55 @@
+{
+  "name": "van-phong-gau",
+  "volumes": [
+    "ollama"
+  ],
+  "dich_vu": {
+    "van-phong": {
+      "image": "van-phong-gau",
+      "build": ".",
+      "network_mode": "host",
+      "user": "${GAU_UID:-1000}:${GAU_GID:-1000}",
+      "restart": "unless-stopped",
+      "env_file": [
+        {
+          "path": ".env",
+          "required": false
+        }
+      ],
+      "volumes": [
+        "./du_lieu:/data",
+        "${VIR_PET_DIR:-../vir_pet}:/app/vir_pet",
+        "./mo_hinh:/app/van_phong_gau/mo_hinh:ro"
+      ],
+      "healthcheck": true
+    },
+    "airi": {
+      "image": "${AIRI_IMAGE:-airi-fork:local}",
+      "ports": [
+        "127.0.0.1:8070:80"
+      ],
+      "profiles": [
+        "airi"
+      ],
+      "restart": "unless-stopped",
+      "volumes": [
+        "./docker/airi-nginx.conf:/etc/nginx/conf.d/default.conf:ro"
+      ],
+      "healthcheck": false
+    },
+    "ollama": {
+      "image": "${OLLAMA_IMAGE:-ollama/ollama:latest}",
+      "ports": [
+        "127.0.0.1:11434:11434"
+      ],
+      "profiles": [
+        "ollama"
+      ],
+      "restart": "unless-stopped",
+      "volumes": [
+        "ollama:/root/.ollama"
+      ],
+      "healthcheck": false
+    }
+  }
+}

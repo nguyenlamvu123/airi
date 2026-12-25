@@ -36,6 +36,10 @@ File này KHÔNG chứa test case nào. Test case nằm trong dữ liệu:
     kind "con_song"        cua.con_song(url) cho từng url với urllib.request.urlopen GIẢ theo params.kich_ban
                            [{status} | {raise: "HTTPError", code} | {raise: "URLError", ly_do} | {raise: "TimeoutError"}]
                            -> expect/con_song.json [true|false], expect/mo_url.json (url, timeout từng lần mở)
+    kind "compose"         đọc file đóng gói THẬT trong van_phong_gau/ (docker-compose.yml, compose.tuyendung.yml, Dockerfile,
+                           .dockerignore, docker/airi-nginx.conf, .env.example) và rút các điểm phải giữ theo
+                           params.phan: dich_vu | moi_truong | dockerfile | tuyendung_nginx | bien -> expect/compose.json
+                           (cần PyYAML: requirements-dev.txt)
     kind "chuan_bi_cua"    cua.chuan_bi_cua(env, goc) với nicegui.app GIẢ (routes có sẵn "/" của văn phòng);
                            lichsu/web.py của vir_pet giả ghi lời gọi dung_server và thêm route như bản thật
                            -> expect/cua.json, routes.json ([path, name] sau khi gắn), dung_server.json
@@ -86,6 +90,46 @@ def dump(path, data):
 
 def doc_json(path, mac_dinh=None):
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else mac_dinh
+
+
+def tom_tat_compose(phan):
+    """Rút các điểm phải giữ của phần đóng gói Docker (cổng, mạng, biến môi trường, nội dung image...)."""
+    import re
+
+    import yaml
+
+    def doc(ten):
+        return (ROOT / ten).read_text(encoding="utf-8")
+
+    def dong_that(chu):
+        return [" ".join(d.split()) for d in chu.splitlines() if d.strip() and not d.strip().startswith("#")]
+
+    compose = yaml.safe_load(doc("docker-compose.yml"))
+    if phan == "dich_vu":
+        giu = ("image", "build", "network_mode", "user", "ports", "profiles", "restart", "env_file", "volumes",
+               "depends_on")
+        return {"name": compose["name"], "volumes": sorted(compose.get("volumes") or {}),
+                "dich_vu": {ten: {**{k: dv[k] for k in giu if k in dv}, "healthcheck": "healthcheck" in dv}
+                            for ten, dv in compose["services"].items()}}
+    if phan == "moi_truong":
+        return {ten: dv.get("environment", {}) for ten, dv in compose["services"].items()}
+    if phan == "dockerfile":
+        lenh, gop = [], []
+        for d in dong_that(doc("Dockerfile")):
+            if d.endswith("\\"):
+                gop.append(d[:-1].strip())
+                continue
+            lenh.append(" ".join(gop + [d]))
+            gop = []
+        return {"dockerfile": lenh, "dockerignore": dong_that(doc(".dockerignore"))}
+    if phan == "tuyendung_nginx":
+        return {"compose.tuyendung.yml": yaml.safe_load(doc("compose.tuyendung.yml")),
+                "airi-nginx.conf": dong_that(doc("docker/airi-nginx.conf"))}
+    if phan == "bien":
+        dung = sorted(set(re.findall(r"\$\{([A-Z_][A-Z0-9_]*)", doc("docker-compose.yml") + doc("compose.tuyendung.yml"))))
+        co = set(re.findall(r"^#?\s*([A-Z_][A-Z0-9_]*)=", doc(".env.example"), flags=re.M))
+        return {"bien_compose": dung, "thieu_trong_env_example": [b for b in dung if b not in co]}
+    raise AssertionError(f"phan lạ: {phan}")
 
 
 def thay_env(env, inp):
@@ -223,6 +267,8 @@ def run_case(name):
                 except ValueError as e:
                     kq.append({"loi": str(e)})
             dump(out / "cua.json", ve_input(kq, inp))
+        elif params["kind"] == "compose":
+            dump(out / "compose.json", tom_tat_compose(params["phan"]))
         elif params["kind"] == "con_song":
             from van_phong import cua as mo_dun_cua
             kich, mo_url = list(params["kich_ban"]), []

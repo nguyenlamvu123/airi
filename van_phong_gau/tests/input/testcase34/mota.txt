@@ -1,0 +1,19 @@
+testcase34 — Docker compose: các dịch vụ, mạng, cổng chỉ nghe trên 127.0.0.1
+==========================================================================
+
+MỤC ĐÍCH
+    Chốt bố cục docker-compose.yml: van-phong (build từ Dockerfile, mạng host, chạy bằng uid người dùng,
+    mount du_lieu / vir_pet / mo_hinh, có healthcheck), airi (chỉ khi bật profile "airi": image tự build airi-fork:local,
+    cổng 127.0.0.1:8070, nginx có cấu hình SPA; image ghcr.io/moeru-ai/airi không kéo công khai được), ollama (chỉ chạy khi bật profile "ollama", cổng 127.0.0.1:11434).
+
+ĐẦU VÀO
+    van_phong_gau/docker-compose.yml (file thật)
+
+KỲ VỌNG
+    compose.json: name van-phong-gau; volumes [ollama]; từng dịch vụ đúng image/build, network_mode, user,
+    ports, profiles, env_file (.env không bắt buộc), volumes, healthcheck
+
+VÌ SAO QUAN TRỌNG
+    Văn phòng chưa có đăng nhập và có nút cho tác tử làm việc: không cổng nào được nghe ngoài 127.0.0.1.
+    Văn phòng phải ở mạng host vì cửa hỏi thử trang trên máy (tuyendung 127.0.0.1:8000, AIRI :8070) và
+    tuyendung (mạng host) cũng nằm ở đó. Chạy đúng uid người dùng thì mới ghi được du_lieu/ và vir_pet.

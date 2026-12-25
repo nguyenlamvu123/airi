@@ -1,0 +1,19 @@
+{
+  "compose.tuyendung.yml": {
+    "include": [
+      {
+        "path": "../../tuyendung/docker-compose.yml"
+      }
+    ]
+  },
+  "airi-nginx.conf": [
+    "server {",
+    "listen 80;",
+    "root /usr/share/nginx/html;",
+    "index index.html;",
+    "location / {",
+    "try_files $uri $uri/ $uri.html /index.html;",
+    "}",
+    "}"
+  ]
+}
