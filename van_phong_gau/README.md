@@ -94,6 +94,35 @@ Muốn quay lại văn phòng thì bấm nút Lùi của trình duyệt.
   - Không tìm thấy trò chơi, hoặc nạp lỗi: cửa ghi "(chưa có)", bấm vào thì hiện cách khai; văn phòng vẫn chạy.
 - **Đừng mở văn phòng ra Internet (ngrok) chỉ để người chơi vào trò chơi.** Văn phòng chưa có đăng nhập, và có nút cho tác tử CLI làm việc trên máy này. Trò chơi công khai thì để chạy bằng server riêng của vir_pet, rồi trỏ `GAME_URL` tới đó.
 
+## Chạy bằng Docker Compose
+
+Cần Docker Engine và Docker Compose bản 2.24 trở lên. Lần đầu, trong thư mục `van_phong_gau/`:
+
+```bash
+mkdir -p du_lieu                                                    # dữ liệu (SQLite...) nằm ở đây, cùng chỗ với bản chạy trực tiếp
+printf 'GAU_UID=%s\nGAU_GID=%s\n' "$(id -u)" "$(id -g)" >> .env     # container chạy bằng uid của mình -> ghi được du_lieu/, vir_pet
+docker compose up -d --build                                        # mở http://127.0.0.1:8080
+```
+
+Lệnh trên chạy **văn phòng kèm trò chơi lịch sử**. Repo vir_pet được mount từ `VIR_PET_DIR`, mặc định là `../vir_pet`, nằm sẵn trong bản checkout chính của airi.
+Các phần còn lại tuỳ chọn:
+
+| Muốn thêm | Làm gì |
+| --- | --- |
+| **tuyendung** (MongoDB + web ở `127.0.0.1:8000`) | `docker compose -f docker-compose.yml -f compose.tuyendung.yml up -d --build` (hoặc đặt `COMPOSE_FILE=docker-compose.yml:compose.tuyendung.yml` trong `.env`). Dùng nguyên file compose của repo tuyendung, nên repo đó phải có `.env` riêng (`MONGO_DATA_DIR`…, xem README của tuyendung). Trước đó tắt stack tuyendung đang chạy riêng (`docker compose down` trong thư mục tuyendung), vì hai bên trùng cổng MongoDB 27017 và web 8000; dữ liệu MongoDB nằm ở `MONGO_DATA_DIR` nên không mất |
+| **Ollama** (mô hình chạy trên máy cho AIRI) | `docker compose --profile ollama up -d`, rồi tải mô hình: `docker compose exec ollama ollama pull qwen2.5:7b` (ví dụ). `OLLAMA_ORIGINS` đã đặt sẵn cho AIRI chính thức và AIRI tự build. Trong AIRI chọn Ollama, URL cơ sở `http://localhost:11434/v1/` |
+| **AIRI web tự build** từ repo này | Image `ghcr.io/moeru-ai/airi` không kéo công khai được, nên phải tự build: `git -C .. archive HEAD \| docker build -t airi-fork:local -f apps/stage-web/Dockerfile -`. `git archive` chỉ gửi file git theo dõi; build thẳng thư mục airi sẽ gửi cả node_modules, `.git` và các thư mục khác, hàng chục GB. Bản build này **rất nặng** (RAM, thời gian), chưa chạy thử trên máy dev. Xong thì đặt `AIRI_URL_DOCKER=http://127.0.0.1:8070/` trong `.env` rồi chạy `docker compose --profile airi up -d` |
+
+- **Trong container chỉ có Giả lập và Claude API**, không có Claude Code / OpenCode; mặc định `NHAN_VIEN_DOCKER=gia_lap`. Dùng Claude API thì đặt `NHAN_VIEN_DOCKER=claude` và `ANTHROPIC_API_KEY` trong `.env`. `.env` không vào image (`.dockerignore`) và không được commit.
+- **Cửa AIRI** mặc định trỏ AIRI web chính thức (`AIRI_URL_DOCKER`).
+- **Biến môi trường:** `.env` của bản chạy trực tiếp cũng được nạp vào container. Các đường dẫn của máy (`VAN_PHONG_DB`, `THU_MUC_VIEC`, `GAME_DIR`) bị compose đè bằng đường dẫn trong container.
+- **Cổng:** chỉ nghe trên `127.0.0.1`. Văn phòng chạy mạng host để cửa hỏi thử được các trang trên máy.
+- **Vận hành:**
+  - Dừng: `docker compose down`; dữ liệu trong `du_lieu/` giữ nguyên.
+  - Xem log: `docker compose logs -f van-phong`.
+  - Container đặt `restart: unless-stopped` nên tự chạy lại sau khi khởi động máy, cho tới khi `docker compose down`.
+- **Không có thư mục ở `VIR_PET_DIR`:** Docker tự tạo một thư mục rỗng (thuộc root) ở đó, và cửa trò chơi hiện "(chưa có)".
+
 ## Cấu hình (`.env` cạnh `chay.py` hoặc biến môi trường, đều tuỳ chọn)
 
 Xem đủ trong `.env.example`. Giá trị sai thì báo lỗi ngay lúc khởi động.
@@ -130,6 +159,11 @@ van_phong/hinh_cua.py   lớp Cua (Object3D) gửi lệnh mở / đóng cho cua.
 van_phong/cua.js        cánh cửa có bản lề, tấm sáng phía sau
 van_phong/giao_dien.py  NiceGUI: cảnh 3D + bảng Nhân vật / Nhiệm vụ / Lịch sử (không có unittest)
 tools/kiem_giao_dien.py kiểm giao diện bằng Chrome headless qua CDP (công cụ thử tay, xem docstring)
+Dockerfile              image văn phòng (python:3.12-slim, không root); .dockerignore: chỉ chay.py, van_phong/, requirements
+docker-compose.yml      van-phong (mạng host) + profile airi (AIRI tự build, 127.0.0.1:8070) + profile ollama (127.0.0.1:11434)
+compose.tuyendung.yml   include nguyên compose của repo tuyendung (../../tuyendung)
+docker/airi-nginx.conf  nginx cho AIRI web (SPA: đường dẫn lạ trả index.html)
+requirements-dev.txt    PyYAML, chỉ để chạy test
 docs/ban-giao.md        tài liệu bàn giao; docs/cau-hinh-mo-hinh-airi.md: cấu hình mô hình trong AIRI
 tests/                  golden-file: input/testcaseN, expect/testcaseN, runner test_van_phong.py
 ```
@@ -140,7 +174,7 @@ tests/                  golden-file: input/testcaseN, expect/testcaseN, runner t
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
-Có 33 testcase, mỗi testcase là một thư mục kèm `mota.txt` mô tả bằng tiếng Việt. Không gọi mạng, không chạy CLI thật:
+Có 38 testcase (cần `.venv/bin/pip install -r requirements-dev.txt` cho testcase 34–38), mỗi testcase là một thư mục kèm `mota.txt` mô tả bằng tiếng Việt. Không gọi mạng, không chạy CLI thật:
 - client Anthropic được thay bằng client giả, chạy theo `responses.json`;
 - `subprocess.run` được thay bằng tiến trình giả, chạy theo `tien_trinh.json`;
 - vir_pet là bản giả nằm trong `tests/input/testcaseN/airi/vir_pet`, còn `nicegui.app` được thay bằng app giả.

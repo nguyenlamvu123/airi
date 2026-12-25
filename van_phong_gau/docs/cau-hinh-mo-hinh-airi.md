@@ -28,6 +28,7 @@
 - Không có máy chủ nào giữ hộ cấu hình. Vì vậy:
   - đổi trình duyệt, dùng cửa sổ ẩn danh, hay xoá dữ liệu duyệt web thì phải cấu hình lại;
   - đổi `AIRI_URL` của văn phòng sang địa chỉ khác (ví dụ bản AIRI tự chạy) cũng phải cấu hình lại, vì mỗi địa chỉ có localStorage riêng.
+- Chạy văn phòng bằng Docker Compose với profile `airi` thì cửa AIRI dẫn tới bản tự build ở `http://127.0.0.1:8070/`. Đó là một địa chỉ khác, nên phải cấu hình riêng. Bản này mở thẳng được `/settings/...`, vì nginx đã cấu hình trả `index.html` cho các đường dẫn đó.
 - Khi trò chuyện, AIRI gọi thẳng nhà cung cấp **từ trình duyệt**. Ví dụ với Anthropic, AIRI gửi kèm header `anthropic-dangerous-direct-browser-access`. Khoá API vì vậy nằm trong trình duyệt và trang AIRI đọc được nó. Chỉ nhập khoá trên AIRI mà anh/chị tin: trang chính thức, hoặc bản tự chạy từ repo của mình.
 
 ## Bước 1: lần đầu mở AIRI
@@ -68,6 +69,7 @@ Bấm **"Bỏ qua"** thì có thể làm sau bằng bước 2 và bước 3.
 ### Ollama (miễn phí, chạy trên máy)
 
 1. **Cài Ollama** theo hướng dẫn ở https://ollama.com. Trên Linux, bộ cài tạo service `ollama` chạy nền.
+   - Chạy bằng Docker Compose của văn phòng thì không cần cài: dùng `docker compose --profile ollama up -d`, tải mô hình bằng `docker compose exec ollama ollama pull <mô hình>`. Bước 3 bên dưới đã được làm sẵn trong compose (`OLLAMA_ORIGINS` gồm AIRI chính thức và `http://127.0.0.1:8070`).
 2. **Tải một mô hình vừa RAM.** Máy dev có 15 GB RAM và từng treo vì hết RAM. Nên chọn mô hình 3–8 tỷ tham số, bản lượng tử hoá: chừng 2–5 GB RAM, cộng thêm phần trình duyệt chạy cảnh 3D. Ví dụ:
    ```bash
    ollama pull qwen2.5:7b      # ví dụ; xem danh sách ở https://ollama.com/library

@@ -1,0 +1,7 @@
+# Thêm dự án tuyendung (MongoDB + web ở 127.0.0.1:8000) vào cùng lệnh compose, dùng NGUYÊN file compose của repo tuyendung
+# (không chép dịch vụ sang đây). Đường dẫn tính từ thư mục này: airi/van_phong_gau -> ../../tuyendung, tức repo airi và
+# repo tuyendung nằm cạnh nhau. Repo tuyendung cần có .env của nó (MONGO_DATA_DIR...), xem README của tuyendung.
+#
+#   docker compose -f docker-compose.yml -f compose.tuyendung.yml up -d --build
+include:
+  - path: ../../tuyendung/docker-compose.yml

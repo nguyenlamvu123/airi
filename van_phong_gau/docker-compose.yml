@@ -1,0 +1,80 @@
+# Văn phòng gấu + AIRI web (+ Ollama tuỳ chọn). Thêm tuyendung: -f compose.tuyendung.yml (xem README, mục Docker).
+#
+#   docker compose up -d --build                      # văn phòng (kèm trò chơi lịch sử); cửa AIRI -> AIRI web chính thức
+#   docker compose --profile ollama up -d             # thêm Ollama (mô hình chạy trên máy cho AIRI)
+#   docker compose --profile airi up -d               # thêm AIRI web tự build (image airi-fork:local, README)
+#
+# Mọi cổng chỉ nghe trên 127.0.0.1: văn phòng chưa có đăng nhập và có nút cho tác tử làm việc.
+# Văn phòng chạy mạng host để cửa hỏi thử được trang trên máy (tuyendung 127.0.0.1:8000, AIRI 127.0.0.1:8070) và để
+# cùng mạng với tuyendung (compose của tuyendung cũng dùng mạng host).
+# Cấu hình đọc từ .env cạnh file này (cùng file với bản chạy trực tiếp); biến dành riêng cho Docker có đuôi _DOCKER.
+name: van-phong-gau
+
+x-log: &log
+  logging:
+    driver: json-file
+    options:
+      max-size: "10m"
+      max-file: "3"
+
+services:
+  van-phong:
+    <<: *log
+    build: .
+    image: van-phong-gau
+    network_mode: host
+    user: "${GAU_UID:-1000}:${GAU_GID:-1000}"
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      HOST: ${VAN_PHONG_HOST:-127.0.0.1}
+      PORT: ${PORT:-8080}
+      # đường dẫn của máy trong .env (VAN_PHONG_DB, THU_MUC_VIEC, GAME_DIR) không dùng được trong container: đè lại
+      VAN_PHONG_DB: /data/van_phong.db
+      THU_MUC_VIEC: /data/viec
+      NICEGUI_STORAGE_PATH: /data/.nicegui
+      NHAN_VIEN: ${NHAN_VIEN_DOCKER:-gia_lap}
+      AIRI_URL: ${AIRI_URL_DOCKER:-https://airi.moeru.ai}   # bật profile airi thì đặt http://127.0.0.1:8070/
+      TUYENDUNG_URL: ${TUYENDUNG_URL:-http://127.0.0.1:8000/}
+      GAME_DIR: ""
+    volumes:
+      - ./du_lieu:/data
+      - ${VIR_PET_DIR:-../vir_pet}:/app/vir_pet
+      - ./mo_hinh:/app/van_phong_gau/mo_hinh:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os, urllib.request; urllib.request.urlopen('http://127.0.0.1:' + os.environ.get('PORT', '8080') + '/', timeout=4)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  airi:
+    <<: *log
+    # Image ghcr.io/moeru-ai/airi không kéo công khai được (25/12/2026), nên AIRI web là image TỰ BUILD từ repo airi:
+    #   git -C <repo airi> archive HEAD | docker build -t airi-fork:local -f apps/stage-web/Dockerfile -
+    # (git archive chỉ gửi file git theo dõi; build trực tiếp thư mục airi sẽ gửi cả node_modules, .git, thư mục khác)
+    image: ${AIRI_IMAGE:-airi-fork:local}
+    profiles: ["airi"]
+    ports:
+      - "127.0.0.1:8070:80"     # đổi cổng thì đổi cả AIRI_URL_DOCKER và OLLAMA_ORIGINS
+    volumes:
+      - ./docker/airi-nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    restart: unless-stopped
+
+  ollama:
+    <<: *log
+    image: ${OLLAMA_IMAGE:-ollama/ollama:latest}
+    profiles: ["ollama"]
+    ports:
+      - "127.0.0.1:11434:11434"
+    environment:
+      # trang AIRI gọi Ollama từ trình duyệt (CORS): AIRI web chính thức và AIRI tự build ở cổng 8070
+      OLLAMA_ORIGINS: https://airi.moeru.ai,http://127.0.0.1:8070,http://localhost:8070
+    volumes:
+      - ollama:/root/.ollama
+    restart: unless-stopped
+
+volumes:
+  ollama:

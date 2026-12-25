@@ -1,0 +1,12 @@
+# Chỉ requirements.txt, chay.py, van_phong/ vào image. .env có thể chứa khoá API: tuyệt đối không chép vào image.
+.env
+*.db
+.venv/
+__pycache__/
+du_lieu/
+.thu/
+mo_hinh/
+tests/
+docs/
+tools/
+docker/

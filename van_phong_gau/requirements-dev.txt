@@ -1,0 +1,2 @@
+# Chỉ cần để chạy test (kind "compose" đọc docker-compose.yml): .venv/bin/pip install -r requirements-dev.txt
+PyYAML==6.0.5

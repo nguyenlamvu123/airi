@@ -4,7 +4,7 @@
 - **Người đọc:** AI nhận việc (Claude Code, OpenCode…), người dùng (chủ dự án).
 - **Phạm vi:** thư mục `van_phong_gau/` trong repo airi (fork của moeru-ai/airi) và các điểm nối với vir_pet
   (trò chơi lịch sử), tuyendung (trang tuyển dụng), AIRI web. Không bao gồm mã TypeScript của AIRI.
-- **Cập nhật:** 24/12/2026. Hướng dẫn chạy và cấu hình chi tiết nằm ở `README.md`; cấu hình mô hình trong AIRI nằm ở
+- **Cập nhật:** 25/12/2026 (đóng gói Docker Compose); 24/12/2026. Hướng dẫn chạy và cấu hình chi tiết nằm ở `README.md`; cấu hình mô hình trong AIRI nằm ở
   `docs/cau-hinh-mo-hinh-airi.md`. Tài liệu này không chép lại hai tài liệu đó.
 
 ## 1. Dự án là gì
@@ -14,18 +14,19 @@
 - **Công việc:** giao việc, nhân viên làm và nộp báo cáo, Boss duyệt hoặc trả lại. Dữ liệu lưu SQLite.
 - **Nhân viên:** OpenCode (mặc định), Claude Code, Claude API hoặc Giả lập.
 - **Ba cánh cửa trên tường sau:** AIRI, Tuyển dụng (dự án tuyendung), Trò chơi lịch sử (vir_pet, gắn vào cùng tiến trình).
+- **Docker Compose:** văn phòng kèm trò chơi; tuỳ chọn thêm tuyendung, Ollama, AIRI web tự build (README, mục Docker).
 
 Người dùng **chỉ đọc và viết được Python**. Lý do có JS (`gau.js`, `cua.js`): NiceGUI không có hoạt ảnh nhân vật, nên người dùng đồng ý "viết thêm một ít JavaScript" cho riêng phần đó.
 
 Không có AI nào thì văn phòng vẫn chạy đủ, chỉ nút "Làm việc" ra báo cáo giả lập (README, mục "Ai làm việc").
 
-## 2. Trạng thái git (24/12/2026)
+## 2. Trạng thái git (25/12/2026)
 
 | Nơi | Nội dung |
 | --- | --- |
-| `main` của airi, commit `326f0104f` | Đã có: bản thử, gấu cử động, nhân viên CLI, hai cửa (AIRI, trò chơi). **Có 4 testcase đỏ** (25, 27, 28, 29): vir_pet giả không vào commit, xem mục 5 |
-| Nhánh `nguyenlamvu123/feat/van-phong-cua-tuyendung`, worktree `/media/vunl/craw/airi-van-phong-tuyendung` | Thêm lại vir_pet giả (sửa 4 testcase đỏ), cửa Tuyển dụng, kiểm trang có chạy trước khi mở cửa, công cụ `tools/kiem_giao_dien.py`, tài liệu này và hướng dẫn AIRI. 33/33 testcase xanh. **Chưa push, chưa merge** |
-| Các nhánh cũ `nguyenlamvu123/feat/van-phong-gau*`, `…/van-phong-cua*` | Đã merge vào `main`, chỉ còn tên nhánh |
+| `main` của airi, commit `65227766d` | Đã có mọi thứ tới ba cánh cửa, tài liệu này (bản 24/12), `tools/kiem_giao_dien.py`. 33/33 testcase xanh |
+| Nhánh `nguyenlamvu123/feat/van-phong-docker`, worktree `/media/vunl/craw/airi-van-phong-docker` | Đóng gói Docker Compose (Dockerfile, docker-compose.yml, compose.tuyendung.yml, docker/airi-nginx.conf), testcase 34–38. 38/38 xanh. **Chưa push, chưa merge** |
+| Các nhánh cũ `nguyenlamvu123/feat/van-phong-*` | Đã merge vào `main`, chỉ còn tên nhánh |
 
 Mọi commit ở airi đều phải dùng `SKIP_SIMPLE_GIT_HOOKS=1`. Lý do: pre-commit hook gọi `pnpm nano-staged`, mà máy dev không có pnpm. Ghi lý do này trong commit message.
 
@@ -51,6 +52,7 @@ chay.py
 | `van_phong/cua.js` + `hinh_cua.py` | cánh cửa có bản lề | không, kiểm bằng CDP |
 | `van_phong/giao_dien.py` | cảnh 3D, bảng Nhân vật / Nhiệm vụ / Lịch sử, khung chọn nhân viên, cửa | không, kiểm bằng CDP |
 | `tools/kiem_giao_dien.py` | điều khiển Chrome headless qua CDP để bấm thử và chụp ảnh | là công cụ thử |
+| `Dockerfile`, `docker-compose.yml`, `compose.tuyendung.yml`, `docker/airi-nginx.conf` | đóng gói Docker | testcase 34–38 đọc chính các file này |
 
 Những điểm dễ sai khi sửa:
 
@@ -58,6 +60,10 @@ Những điểm dễ sai khi sửa:
 - **Sau `await` trong handler phải dùng `with trang_nay:`.** Nút bấm nằm trong khung được vẽ lại; quên điều này thì `ui.notify` ném "parent element … deleted". Lỗi này từng xảy ra một lần.
 - **Thứ tự route.** Starlette chọn route khớp đầu tiên. `gan_tro_choi` bỏ route `/` mà `dung_server` của vir_pet tự thêm; thiếu bước này thì trang chủ có thể thành trò chơi.
 - **AIRI web không chạy được dưới đường dẫn con.** Nó dùng `createWebHistory()` và không đặt `base`, nên cửa AIRI chỉ dẫn tới một địa chỉ (`AIRI_URL`).
+- **Docker:**
+  - Văn phòng chạy mạng host, `user: GAU_UID:GAU_GID`, bind `./du_lieu:/data`, mount vir_pet ở `/app/vir_pet`. Văn phòng tự tìm vir_pet vì thư mục đó nằm cạnh `/app/van_phong_gau`; vì thế `GAME_DIR` để rỗng.
+  - `.env` của bản chạy trực tiếp cũng được nạp vào container; `environment:` đè các đường dẫn của máy. Biến riêng cho container có đuôi `_DOCKER`.
+  - Image `ghcr.io/moeru-ai/airi` không kéo công khai được (registry trả "denied", 25/12/2026), nên AIRI là profile tự build. Build AIRI phải đi qua `git archive`, vì gốc repo airi có `doanchuyennganh1` 30 GB và `.dockerignore` gốc không loại thư mục này.
 - **Thư mục việc của tác tử CLI cố ý nằm ngoài repo** (`~/.local/share/van_phong_gau/viec`). Lý do: Claude Code và OpenCode đọc `CLAUDE.md` / `AGENTS.md` của các thư mục cha.
 
 ## 4. Quyết định đã chốt với người dùng
@@ -68,6 +74,7 @@ Những điểm dễ sai khi sửa:
 | 24/12 | Gấu cử động thật bằng một ít JS; có khung chọn nhân viên, **mặc định OpenCode** |
 | 24/12 | Cửa AIRI và cửa trò chơi lịch sử; trò chơi **bỏ ra khỏi AIRI**, đặt sau cánh cửa. Tích hợp cũ trong AIRI web chỉ còn ở nhánh `feat/history-game-web`; không xoá |
 | 24/12 | Cửa thứ ba dẫn tới dự án tuyendung (`/media/vunl/craw/tuyendung`) |
+| 25/12 | "Đóng gói tất cả vào docker compose"; người dùng tự cài Docker trên máy dev (Docker 29.10.2, Compose v5.8.1) |
 
 Những thứ Claude tự chọn, người dùng chưa duyệt từng điểm:
 - tên biến môi trường;
@@ -80,10 +87,10 @@ Những thứ Claude tự chọn, người dùng chưa duyệt từng điểm:
 ## 5. Test
 
 ```bash
-cd van_phong_gau && .venv/bin/python -m unittest discover -s tests -v      # 33 testcase, khoảng 13 giây
+cd van_phong_gau && .venv/bin/pip install -r requirements-dev.txt && .venv/bin/python -m unittest discover -s tests -v   # 38 testcase, khoảng 15 giây
 ```
 
-- **Golden-file:** mỗi testcase có `tests/input/testcaseN/` (`mota.txt` tiếng Việt, `params.json`, dữ liệu giả) và `tests/expect/testcaseN/`. `tests/actual/` sinh ra mỗi lần chạy và nằm trong `.gitignore`. Runner `tests/test_van_phong.py` không chứa testcase; nó quét thư mục và chọn kịch bản theo `params.kind`. Docstring đầu file liệt kê các loại kịch bản: `kich_ban`, `bo_tri`, `chon_nhan_vien`, `cua`, `con_song`, `chuan_bi_cua`.
+- **Golden-file:** mỗi testcase có `tests/input/testcaseN/` (`mota.txt` tiếng Việt, `params.json`, dữ liệu giả) và `tests/expect/testcaseN/`. `tests/actual/` sinh ra mỗi lần chạy và nằm trong `.gitignore`. Runner `tests/test_van_phong.py` không chứa testcase; nó quét thư mục và chọn kịch bản theo `params.kind`. Docstring đầu file liệt kê các loại kịch bản: `kich_ban`, `bo_tri`, `chon_nhan_vien`, `cua`, `con_song`, `chuan_bi_cua`, `compose`.
 - **Nhóm testcase:**
 
   | Testcase | Nội dung |
@@ -95,6 +102,7 @@ cd van_phong_gau && .venv/bin/python -m unittest discover -s tests -v      # 33 
   | 17–19 | Claude Code |
   | 20–22 | OpenCode |
   | 25–33 | cửa |
+  | 34–38 | đóng gói Docker (đọc file thật, chốt cổng / mạng / biến / nội dung image) |
 
 - **Không có mạng thật, không chạy CLI thật:** `anthropic.Anthropic`, `subprocess.run`, `urllib.request.urlopen` và `nicegui.app` đều bị thay bằng bản giả.
 - **Bẫy đã gặp:** `.git/info/exclude` của máy dev có dòng `vir_pet/`. Mẫu này không neo gốc repo nên khớp cả `tests/input/testcaseN/airi/vir_pet/`, và file vir_pet giả lặng lẽ không vào commit. Thêm file loại này bằng `git add -f` (trừ `__pycache__`). Runner có kiểm: `params.vir_pet_gia: true` mà thiếu thư mục thì fail kèm lời nhắc.
@@ -115,7 +123,9 @@ cd van_phong_gau && .venv/bin/python -m unittest discover -s tests -v      # 33 
   - ba cửa, với vir_pet thật, trang AIRI giả và trang tuyển dụng giả trên máy.
 - **Chưa từng chạy thật:**
   - `claude -p` và `opencode run`: máy dev chưa cài opencode. Định dạng OpenCode lấy theo tài liệu và mã nguồn V2; tên flag của `run` chưa được xác nhận.
-  - Dự án tuyendung thật: máy dev không có MongoDB lẫn Docker.
+  - Dự án tuyendung thật: repo tuyendung chưa có `.env`. Bản ghép compose mới kiểm bằng `docker compose config`.
+  - Profile `airi` (build AIRI web nặng) và `ollama` (image lớn) mới kiểm cấu hình, chưa build / chưa kéo image.
+- **Đã chạy thật bằng Docker (25/12):** build image văn phòng (371 MB), container `healthy` với uid 1001 và vir_pet thật. `/` và `/game` trả 200; cửa Tuyển dụng hiện gợi ý; cửa trò chơi chuyển đúng; luồng giao → làm (Giả lập) → duyệt chạy được; vir_pet không đổi file nào.
 - **Giới hạn đã biết:**
   - gấu đi thẳng nên có thể xuyên qua bàn;
   - quá `TAC_TU_TIMEOUT` thì chỉ tiến trình CLI chính bị dừng;
@@ -158,7 +168,8 @@ Tóm tắt từ hướng dẫn chung của người dùng; bản đầy đủ �
 
 - **Hệ thống:** Ubuntu 24.04, GNOME 46, Python 3.12, NiceGUI 4.1.0 (cùng phiên bản với vir_pet), anthropic 2.25.0. Venv ở `van_phong_gau/.venv`; worktree mới phải tạo lại venv.
 - **Đã có:** Claude Code 2.1.358, `google-chrome` (cho CDP).
-- **Chưa có:** opencode, Node / pnpm, Docker, MongoDB.
+- **Đã có từ 25/12:** Docker 29.10.2 + Compose v5.8.1. Phiên đăng nhập cũ chưa nhận nhóm `docker` thì chạy lệnh qua `sg docker -c "..."`.
+- **Chưa có:** opencode, Node / pnpm, MongoDB (ngoài container).
 - **Phần cứng:** 15 GB RAM; máy từng treo cứng vì hết RAM và vì bộ nhớ GPU i915.
   - Cảnh 3D để `fps=30`, đừng tăng.
   - Firefox đã tắt tăng tốc phần cứng.
@@ -171,7 +182,8 @@ Tóm tắt từ hướng dẫn chung của người dùng; bản đầy đủ �
 
 | Việc | Ai | Hạn |
 | --- | --- | --- |
-| Duyệt rồi merge nhánh `feat/van-phong-cua-tuyendung` vào `main` (sửa luôn 4 testcase đỏ đang có trên `main`), gỡ worktree | người dùng | chưa đặt |
+| Duyệt rồi merge nhánh `feat/van-phong-docker` vào `main`, gỡ worktree | người dùng | chưa đặt |
+| Muốn chạy tuyendung bằng compose: tạo `.env` cho repo tuyendung; muốn AIRI trên máy: build `airi-fork:local` (nặng) | người dùng | chưa đặt |
 | Trả lời hai đề nghị ở mục 6 | người dùng | chưa đặt |
 | Chọn nhà cung cấp cho AIRI (Ollama hay Anthropic) rồi cấu hình theo `docs/cau-hinh-mo-hinh-airi.md` | người dùng | chưa đặt |
 | Việc tiếp theo trên văn phòng: đọc README, tài liệu này, chạy 33 testcase; mở worktree mới tách từ `main` | AI nhận việc | khi được giao |
