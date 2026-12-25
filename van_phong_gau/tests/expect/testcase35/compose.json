@@ -1,0 +1,17 @@
+{
+  "van-phong": {
+    "HOST": "${VAN_PHONG_HOST:-127.0.0.1}",
+    "PORT": "${PORT:-8080}",
+    "VAN_PHONG_DB": "/data/van_phong.db",
+    "THU_MUC_VIEC": "/data/viec",
+    "NICEGUI_STORAGE_PATH": "/data/.nicegui",
+    "NHAN_VIEN": "${NHAN_VIEN_DOCKER:-gia_lap}",
+    "AIRI_URL": "${AIRI_URL_DOCKER:-https://airi.moeru.ai}",
+    "TUYENDUNG_URL": "${TUYENDUNG_URL:-http://127.0.0.1:8000/}",
+    "GAME_DIR": ""
+  },
+  "airi": {},
+  "ollama": {
+    "OLLAMA_ORIGINS": "https://airi.moeru.ai,http://127.0.0.1:8070,http://localhost:8070"
+  }
+}

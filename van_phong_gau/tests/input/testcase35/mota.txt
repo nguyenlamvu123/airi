@@ -1,0 +1,22 @@
+testcase35 — Docker compose: biến môi trường của container văn phòng và Ollama
+=============================================================================
+
+MỤC ĐÍCH
+    Chốt phần environment: đường dẫn dữ liệu trong container (/data), nhân viên mặc định Giả lập (trong container
+    không có Claude Code / OpenCode), cửa AIRI mặc định trỏ AIRI web chính thức (https://airi.moeru.ai), GAME_DIR rỗng để văn
+    phòng tự tìm vir_pet đã mount ở /app/vir_pet, Ollama cho phép trang AIRI ở :8070 gọi vào.
+
+ĐẦU VÀO
+    van_phong_gau/docker-compose.yml (file thật)
+
+KỲ VỌNG
+    van-phong: VAN_PHONG_HOST/PORT/NHAN_VIEN_DOCKER/AIRI_URL_DOCKER/TUYENDUNG_URL có mặc định; VAN_PHONG_DB,
+    THU_MUC_VIEC, NICEGUI_STORAGE_PATH cố định dưới /data; GAME_DIR = ""
+    ollama: OLLAMA_ORIGINS = https://airi.moeru.ai,http://127.0.0.1:8070,http://localhost:8070 (AIRI chính thức
+    và cổng của airi tự build ở testcase34)
+
+VÌ SAO QUAN TRỌNG
+    .env của bản chạy trực tiếp trên máy được nạp vào container (env_file) và có thể chứa đường dẫn của máy
+    (GAME_DIR, VAN_PHONG_DB...) hay HOST/NHAN_VIEN khác: environment phải đè các giá trị không dùng được trong
+    container. Biến riêng *_DOCKER tránh đè cấu hình của bản chạy trực tiếp. Không đặt OLLAMA_ORIGINS thì AIRI
+    không gọi được Ollama (CORS).

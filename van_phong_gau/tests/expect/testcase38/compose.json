@@ -1,0 +1,15 @@
+{
+  "bien_compose": [
+    "AIRI_IMAGE",
+    "AIRI_URL_DOCKER",
+    "GAU_GID",
+    "GAU_UID",
+    "NHAN_VIEN_DOCKER",
+    "OLLAMA_IMAGE",
+    "PORT",
+    "TUYENDUNG_URL",
+    "VAN_PHONG_HOST",
+    "VIR_PET_DIR"
+  ],
+  "thieu_trong_env_example": []
+}
